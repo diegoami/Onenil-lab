@@ -4,13 +4,13 @@
 
 A visitor should be able to choose a side, set up a team, play a complete match against the bot and reach the official result. The opponent should be competent enough to punish an exposed flank and fallible enough to be outplayed. Start with one **Normal** difficulty. A replay, a desktop-only controller or a strong batch score cannot satisfy this goal.
 
-This repository contains planning only. The first implementation session starts with #2. Keep the existing careers intact. No new arena run is scheduled.
+Phase A starts with the intervention proof in #2. Keep the existing careers intact. No new arena run is scheduled.
 
 ## What we know
 
 The planning reference is [onenil b2248f0](https://github.com/diegoami/onenil/tree/b2248f0eeb8a559253f9e5faee110a68f1384c89). Recheck the live head before implementation.
 
-* The [watched web preview](https://github.com/diegoami/onenil/blob/b2248f0eeb8a559253f9e5faee110a68f1384c89/tools/play_watched.py#L192-L240) prepares match frames in advance. It exposes two lineup choices and two seed choices. These make useful smoke cases. They cannot establish general playing strength. Inspect the [other preview](https://github.com/diegoami/onenil/blob/b2248f0eeb8a559253f9e5faee110a68f1384c89/tools/play_match.py) too. The eventual web host and route are still to be confirmed.
+* The [watched web preview](https://github.com/diegoami/onenil/blob/b2248f0eeb8a559253f9e5faee110a68f1384c89/tools/play_watched.py#L192-L240) prepares match frames in advance. It exposes two lineup choices and two seed choices. These make useful smoke cases. They cannot establish general playing strength. Inspect the [other preview](https://github.com/diegoami/onenil/blob/b2248f0eeb8a559253f9e5faee110a68f1384c89/tools/play_match.py) too. The intended deployed host is still to be confirmed. The [local live exhibition](evidence/issue-2/LIVE-WEB.md) now supports a verified halftime choice in one bundled fixture.
 * [Expanded substitutions](https://github.com/diegoami/onenil/pull/627) already merged upstream. The [launch instructions](https://github.com/diegoami/onenil/blob/b2248f0eeb8a559253f9e5faee110a68f1384c89/README.md#L44-L48) describe an opt-in desktop rule. Web support is unverified.
 * The [Palace](https://github.com/diegoami/onenil-arena/tree/main/crystal-palace/season7) and [Juventus](https://github.com/diegoami/onenil-arena/tree/main/juventus/season1) reports are failure cases. There is no compulsory formation, sweeper or marking scheme. No shape has been shown superior by controlled tests.
 
@@ -36,11 +36,11 @@ The policy can see only information available to a human in the same mode. No fu
 
 | Mode | Expected behaviour | Required boundary tests |
 | --- | --- | --- |
-| Original default | Derive the original allowance, eligible slots and timing from the engine’s tests. | Prove baseline parity with the option off. Never assume a fixed bench in the bot. |
+| Original 96 | Derive the original allowance, eligible slots and timing from the engine’s tests. | Select the original profile explicitly in desktop comparisons. Never assume a fixed bench in the bot. |
 | Expanded competitive | Five per side across the entire match, including extra time. Only the first six reserves are candidates, subject to eligibility. | Accept the fifth, reject the sixth, and carry the used count into extra time. Test each side independently. |
 | Expanded friendly | No numerical cap. All nine bench positions are available subject to eligibility. | Allow a legal sixth and all remaining eligible reserves. A substituted player cannot return. |
 
-The desktop option is `ONENIL_EXPANDED_SUBSTITUTIONS=1` and must be reapplied on resume. The web adapter must obtain the actual rule profile from the engine, validate it on reconnect and display it. Track eligible identities, pending and completed changes and remaining opportunities. Do not invent extra stoppage limits. Test a reduced bench, injury, red card, cancellation, duplicate acknowledgement and exhausted options. Confirm parity between watched and batch paths. Weigh fatigue, tactical benefit, injury risk and the cost of spending cover. Do not use every substitution by default.
+The upstream desktop launch now defaults to expanded substitutions. Set `ONENIL_EXPANDED_SUBSTITUTIONS=0` when launching or resuming an original-rules desktop comparison. The localhost web fixture explicitly uses original friendly rules. The web adapter must obtain the actual rule profile from the engine, validate it on reconnect and display it. Track eligible identities, pending and completed changes and remaining opportunities. Do not invent extra stoppage limits. Test a reduced bench, injury, red card, cancellation, duplicate acknowledgement and exhausted options. Confirm parity between watched and batch paths. Weigh fatigue, tactical benefit, injury risk and the cost of spending cover. Do not use every substitution by default. [Desktop default change](https://github.com/diegoami/onenil/pull/630) · [Local web fixture](evidence/issue-2/LIVE-WEB.md)
 
 ## How to measure Normal difficulty
 

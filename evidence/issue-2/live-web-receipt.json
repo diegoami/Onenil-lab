@@ -1,0 +1,468 @@
+{
+  "upstream": "c65c0d184ca5655d20c7515def725a54e4b930a3",
+  "engine_binary_sha256": "4b0632a33998497cc10c87d0cf0555c673551e8ef1fbf3ccb8a9611330f7d064",
+  "chromium": "156.0.8078.79",
+  "route": "/",
+  "fixture": "blackburn-psg",
+  "rules": {
+    "profile": "original",
+    "match_type": "friendly"
+  },
+  "club_order": [
+    "Blackburn R",
+    "P St Germain"
+  ],
+  "halftime": {
+    "steps": 1765,
+    "score": [
+      1,
+      1
+    ],
+    "step_responses": 221,
+    "history_sha256": "13006cbd9e464de68874f70ee034fad0673cef5e7d89e1b13e8655fdd1dc2dff"
+  },
+  "hold": {
+    "applied": {
+      "type": "hold"
+    },
+    "xi": [
+      2581,
+      2582,
+      2583,
+      2584,
+      2585,
+      2586,
+      2587,
+      2588,
+      2589,
+      2590,
+      2591
+    ],
+    "substitutions_left": 7,
+    "first_resumed": {
+      "steps": 1766,
+      "view": {
+        "clock": 46,
+        "score": [
+          1,
+          1
+        ],
+        "ball": {
+          "x": -9,
+          "y": -1
+        },
+        "players": [
+          {
+            "scene": 1,
+            "player": 2581,
+            "club": 130,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 2,
+            "player": 2582,
+            "club": 130,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 3,
+            "player": 2583,
+            "club": 130,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 4,
+            "player": 2584,
+            "club": 130,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 5,
+            "player": 2585,
+            "club": 130,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 6,
+            "player": 2586,
+            "club": 130,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 7,
+            "player": 2587,
+            "club": 130,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 8,
+            "player": 2588,
+            "club": 130,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 9,
+            "player": 2589,
+            "club": 130,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 10,
+            "player": 2590,
+            "club": 130,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 11,
+            "player": 2591,
+            "club": 130,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 12,
+            "player": 321,
+            "club": 17,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 13,
+            "player": 322,
+            "club": 17,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 14,
+            "player": 323,
+            "club": 17,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 15,
+            "player": 324,
+            "club": 17,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 16,
+            "player": 325,
+            "club": 17,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 17,
+            "player": 326,
+            "club": 17,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 18,
+            "player": 327,
+            "club": 17,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 19,
+            "player": 333,
+            "club": 17,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 20,
+            "player": 329,
+            "club": 17,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 21,
+            "player": 330,
+            "club": 17,
+            "focus": true,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 22,
+            "player": 331,
+            "club": 17,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          }
+        ]
+      },
+      "scene_2_rendered_player": 2582
+    },
+    "full_time": {
+      "steps": 3825,
+      "score": [
+        1,
+        4
+      ],
+      "native_return": "0AB9:EBE2"
+    }
+  },
+  "substitution": {
+    "applied": {
+      "type": "substitute",
+      "outgoing": 2582,
+      "incoming": 2592,
+      "boundary": "0AB9:7E4F"
+    },
+    "xi": [
+      2581,
+      2592,
+      2583,
+      2584,
+      2585,
+      2586,
+      2587,
+      2588,
+      2589,
+      2590,
+      2591
+    ],
+    "substitutions_left": 6,
+    "first_resumed": {
+      "steps": 1766,
+      "view": {
+        "clock": 46,
+        "score": [
+          1,
+          1
+        ],
+        "ball": {
+          "x": -9,
+          "y": -1
+        },
+        "players": [
+          {
+            "scene": 1,
+            "player": 2581,
+            "club": 130,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 2,
+            "player": 2592,
+            "club": 130,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 3,
+            "player": 2583,
+            "club": 130,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 4,
+            "player": 2584,
+            "club": 130,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 5,
+            "player": 2585,
+            "club": 130,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 6,
+            "player": 2586,
+            "club": 130,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 7,
+            "player": 2587,
+            "club": 130,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 8,
+            "player": 2588,
+            "club": 130,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 9,
+            "player": 2589,
+            "club": 130,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 10,
+            "player": 2590,
+            "club": 130,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 11,
+            "player": 2591,
+            "club": 130,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 12,
+            "player": 321,
+            "club": 17,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 13,
+            "player": 322,
+            "club": 17,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 14,
+            "player": 323,
+            "club": 17,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 15,
+            "player": 324,
+            "club": 17,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 16,
+            "player": 325,
+            "club": 17,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 17,
+            "player": 326,
+            "club": 17,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 18,
+            "player": 327,
+            "club": 17,
+            "focus": false,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 19,
+            "player": 333,
+            "club": 17,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 20,
+            "player": 329,
+            "club": 17,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          },
+          {
+            "scene": 21,
+            "player": 330,
+            "club": 17,
+            "focus": true,
+            "x": -9,
+            "y": 0
+          },
+          {
+            "scene": 22,
+            "player": 331,
+            "club": 17,
+            "focus": false,
+            "x": -8,
+            "y": 0
+          }
+        ]
+      },
+      "scene_2_rendered_player": 2592
+    },
+    "full_time": {
+      "steps": 3672,
+      "score": [
+        1,
+        2
+      ],
+      "native_return": "0AB9:EBE2"
+    }
+  },
+  "wrong_side_and_stale_submission_status": 409
+}
