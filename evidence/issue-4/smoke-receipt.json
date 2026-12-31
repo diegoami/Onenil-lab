@@ -1,0 +1,111 @@
+{
+  "schema": "onenil-lab/headless-smoke/1",
+  "provenance": {
+    "checkout": "c65c0d184ca5655d20c7515def725a54e4b930a3",
+    "tree": "1d9d1670254045ffb85a4c87aa59b1efc6b9b2df",
+    "extension_sha256": "4b0632a33998497cc10c87d0cf0555c673551e8ef1fbf3ccb8a9611330f7d064",
+    "fixture_sha256": "22cb1c248240ea32317714fdf48ccff8146a06a308e2f38a1303a2ffdc2923ce",
+    "runner_sha256": "c4d90c7747fe3cb181c13ded1a15fd5fed3e9028e12ac561057f2209052479cf"
+  },
+  "outcome_sha256": "25dc4df15ff90ae104122d0ee0b663c86a52f90b693fd7429e466e380ee380da",
+  "prefix_sha256": "fdae884d179dd8b31e2871f009fd485c3a659e8f5d645695f57cb04d1e460db6",
+  "replay_cases": 4,
+  "stock_hold_trace_sha256": "3d95677ff22495f090d8b1266d5815ffcb014e6a5bca6d013d93cd88d2d5837f",
+  "rejected_requests": [
+    "side-unavailable",
+    "wrong-phase",
+    "stale-revision",
+    "action-unavailable",
+    "decision-already-applied"
+  ],
+  "desktop_worker": {
+    "binary_sha256": "f2c3e83012f9ee1cfc377eacb835a5d2e73f63bbd76765ce5941f8ff1230965b",
+    "fixture_sha256": "ee2c410b19ce006abcc42782830bb6016b0de3a5af2f6c14ca38900cba990a3c",
+    "checkpoint_sha256": {
+      "hold": {
+        "kickoff": "2304c46717992bd7da29537011528988c45847b914c55d0d9003c4141cddc453",
+        "halftime": "3fd4ef4a34f48a915eaaea3daac741bc7242139efb5948c3bb11fc82bf153b39",
+        "first_resumed": "aa4718d611485198dad027813a76515ab008cbe38387020dbe7a0ea8a6f7e1b8",
+        "full_time": "5f9ee84b059da8856cb9171fba175b524ba5d7969069d801c46b51f945756b5d"
+      },
+      "exchange": {
+        "kickoff": "2304c46717992bd7da29537011528988c45847b914c55d0d9003c4141cddc453",
+        "halftime": "3fd4ef4a34f48a915eaaea3daac741bc7242139efb5948c3bb11fc82bf153b39",
+        "first_resumed": "1f062805bd77817637a9cf35bddab3bc4d1b11e9abc2c133ce1909895fce70f1",
+        "full_time": "0478749c98a3fb3bc8aa17b13e690a39d15f7eff00c63e1429e9b93197fbae97"
+      }
+    }
+  },
+  "pair": [
+    {
+      "id": "hold",
+      "rules": {
+        "profile": "original",
+        "match_type": "friendly"
+      },
+      "seed": 59,
+      "halftime_frames": 1765,
+      "halftime_score": [
+        1,
+        1
+      ],
+      "first_resumed_frame": 1766,
+      "resumed_scene_2": 2582,
+      "remaining_substitutions": 7,
+      "final_score": [
+        1,
+        4
+      ],
+      "final_minute": 91,
+      "final_frame": 3825,
+      "native_return": "0AB9:EBE2",
+      "events": 749,
+      "observations": {
+        "shot_commentary_events": {
+          "130": 2,
+          "17": 9
+        },
+        "official_attempts": null,
+        "official_on_target_attempts": null,
+        "booking_events": [],
+        "substitution_events": [],
+        "instructions": "Native bytes only for the two managed bench-screen players at halftime"
+      }
+    },
+    {
+      "id": "exchange",
+      "rules": {
+        "profile": "original",
+        "match_type": "friendly"
+      },
+      "seed": 59,
+      "halftime_frames": 1765,
+      "halftime_score": [
+        1,
+        1
+      ],
+      "first_resumed_frame": 1766,
+      "resumed_scene_2": 2592,
+      "remaining_substitutions": 6,
+      "final_score": [
+        1,
+        2
+      ],
+      "final_minute": 91,
+      "final_frame": 3672,
+      "native_return": "0AB9:EBE2",
+      "events": 744,
+      "observations": {
+        "shot_commentary_events": {
+          "130": 2,
+          "17": 6
+        },
+        "official_attempts": null,
+        "official_on_target_attempts": null,
+        "booking_events": [],
+        "substitution_events": [],
+        "instructions": "Native bytes only for the two managed bench-screen players at halftime"
+      }
+    }
+  ]
+}

@@ -4,13 +4,14 @@ Build a fair, beatable manager for a live web demo. Measure its decisions before
 
 [Plan and release checks](PLAN.md) · [Tracking issue](https://github.com/diegoami/Onenil-lab/issues/1) · [Goal2 planning prompt](GOAL2-PROMPT.md)
 
-**Phase A.** The [live browser test](evidence/issue-2/LIVE-WEB.md) verified one engine-applied halftime intervention in the localhost exhibition. The [desktop baseline](evidence/issue-2/DESKTOP.md) verified the same fixture and exchange. The next lab task is the [visible state and legal action contract](https://github.com/diegoami/Onenil-lab/issues/3).
+**Phase A.** The [headless runner](headless/README.md) runs and replays the native Blackburn–PSG fixture from a batch manifest. It verifies the headless path against the [desktop baseline](evidence/issue-2/DESKTOP.md). Current work is the [runner and replay checks](https://github.com/diegoami/Onenil-lab/issues/4) and [either-side engine control](https://github.com/diegoami/Onenil-lab/issues/17). The [visible state and legal action contract](https://github.com/diegoami/Onenil-lab/issues/3) remains a dependency for connecting policy code.
 
 | Phase | Issue | Depends on |
 | --- | --- | --- |
 | A | [#2 Trace demo ownership and prove one live decision changes play](https://github.com/diegoami/Onenil-lab/issues/2) | [onenil #628](https://github.com/diegoami/onenil/issues/628) |
 | A | [#3 Define the bot’s visible state and legal action contract](https://github.com/diegoami/Onenil-lab/issues/3) | [#2](https://github.com/diegoami/Onenil-lab/issues/2) |
-| A | [#4 Build an engine-backed headless match runner and replay checks](https://github.com/diegoami/Onenil-lab/issues/4) | [#3](https://github.com/diegoami/Onenil-lab/issues/3) |
+| A | [#4 Build an engine-backed headless match runner and replay checks](https://github.com/diegoami/Onenil-lab/issues/4) | [#3](https://github.com/diegoami/Onenil-lab/issues/3), [#17](https://github.com/diegoami/Onenil-lab/issues/17) for either-side controls |
+| A | [#17 Define headless debug control of either side](https://github.com/diegoami/Onenil-lab/issues/17) | [onenil #632](https://github.com/diegoami/onenil/issues/632) |
 | A | [#5 Make bench selection and substitutions rules-aware](https://github.com/diegoami/Onenil-lab/issues/5) | [#3](https://github.com/diegoami/Onenil-lab/issues/3) |
 | A | [#6 Benchmark the native AI and audit Palace and Juventus decisions](https://github.com/diegoami/Onenil-lab/issues/6) | [#4](https://github.com/diegoami/Onenil-lab/issues/4), [#5](https://github.com/diegoami/Onenil-lab/issues/5) |
 | B | [#7 Connect a scripted bot to the live web demo](https://github.com/diegoami/Onenil-lab/issues/7) | [#3](https://github.com/diegoami/Onenil-lab/issues/3), [#4](https://github.com/diegoami/Onenil-lab/issues/4), [#5](https://github.com/diegoami/Onenil-lab/issues/5) |
@@ -23,4 +24,4 @@ Build a fair, beatable manager for a live web demo. Measure its decisions before
 
 ## Next-session prompt
 
-> Work in diegoami/Onenil-lab. Read PLAN.md, issues #1 through #3 and the live browser receipt. Execute #3 only. Define a reusable side-scoped decision contract over human-visible data and the engine’s effective action readback. Test ownership, revision handling, and that hidden data cannot affect a choice. Publish the contract, examples and tests. Leave tactic tuning and careers for later issues.
+> Work on headless One-Nil. Read Onenil-lab issues #4 and #17, upstream onenil issue #632, and the headless smoke receipt. Expose one isolated native watched match with engine-owned rules and a verified halftime exchange for either side. Use disposable fixtures, verify original and expanded profiles, and reproduce the hold and change runs from identical starts. Publish evidence and update the tracking issues. Defer browser work, tactic tuning and careers.

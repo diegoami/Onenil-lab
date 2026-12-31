@@ -16,7 +16,7 @@ The planning reference is [onenil b2248f0](https://github.com/diegoami/onenil/tr
 
 ## Order of work
 
-1. **Phase A, prove the controls.** #2 identifies the real demo and shows one applied intervention. #3 defines the visible state and action contract. #4 and #5 can then proceed together. #6 establishes trustworthy comparisons. Stop policy tuning if commands fail to reach the engine.
+1. **Phase A, prove the controls.** #2 identifies the real demo and shows one applied intervention. Establish the native headless baseline in #4 and the either-side capability in #17 before resuming browser work. #3 defines the policy-facing state and action contract for #4 and #5. #6 establishes trustworthy comparisons. Stop policy tuning if commands fail to reach the engine.
 2. **Phase B, deliver a playable opponent.** #7 puts a scripted opponent in the browser as soon as the runner and rules work. #8 studies a small number of tactical questions after #6. #9 turns defensible findings into decisions. #10 evaluates the same policy in batch and browser. #11 publishes a playable build and its evidence. Do not wait for large tactical sweeps before testing the browser.
 3. **Phase C, extend to club management.** #12 studies week-to-week decisions and #13 benchmarks seasons. If the confirmed demo requires a club week, bring the necessary part of #12 into Phase B and test the complete web loop before release. Otherwise keep career work off the demo’s critical path.
 

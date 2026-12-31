@@ -1,0 +1,32 @@
+{
+  "schema": "onenil-lab/headless-manifest/1",
+  "engine": "6a58d86cebb377b33b3fc228a49788772b8aec19",
+  "fixture": "blackburn-psg",
+  "rules": {"profile": "original", "match_type": "friendly"},
+  "cases": [
+    {
+      "id": "hold",
+      "requests": [
+        {"phase": "half-time", "revision": 0, "club": 130, "action": {"type": "hold"}}
+      ]
+    },
+    {
+      "id": "exchange",
+      "requests": [
+        {"phase": "half-time", "revision": 0, "club": 130, "action": {"type": "substitute", "outgoing": 2582, "incoming": 2592}}
+      ]
+    },
+    {
+      "id": "exchange-with-rejected-requests",
+      "requests": [
+        {"phase": "half-time", "revision": 0, "club": 17, "action": {"type": "substitute", "outgoing": 2582, "incoming": 2592}},
+        {"phase": "open-play", "revision": 0, "club": 130, "action": {"type": "hold"}},
+        {"phase": "half-time", "revision": 1, "club": 130, "action": {"type": "hold"}},
+        {"phase": "half-time", "revision": 0, "club": 130, "action": {"type": "substitute", "outgoing": 2582, "incoming": 2593}},
+        {"phase": "half-time", "revision": 0, "club": 130, "action": {"type": "substitute", "outgoing": 2582, "incoming": 2592}},
+        {"phase": "half-time", "revision": 0, "club": 130, "action": {"type": "substitute", "outgoing": 2582, "incoming": 2592}}
+      ]
+    },
+    {"id": "default-hold", "requests": []}
+  ]
+}
