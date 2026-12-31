@@ -1,0 +1,1543 @@
+{
+  "provenance": {
+    "blackburn-psg": {
+      "checkout": "08c9de98fa836da3b679b56cdb852b14d303f2a5",
+      "extension_sha256": "8ff0e026386e7392aacd81aec04e1eb303206f9d4bd8bc29758eae10fb7bbb6e",
+      "fixture_sha256": "22cb1c248240ea32317714fdf48ccff8146a06a308e2f38a1303a2ffdc2923ce",
+      "runner_sha256": {
+        "debug.py": "80785848d24db77f6b420aef8cb29996108991d7619b70b915e25c006c973acb",
+        "run.py": "b421cd04ba77dc50c7eb133eabaa9c78cae4eac97992b56cd2e3fbd7e8c99295"
+      },
+      "source_files": {
+        "engine/tests/fixtures/fresh_preparation/admission.json": "a8ae81c300a36835d3554687ef7ef87d12f4b563d560ec85f77a6e5abb9ecdad",
+        "engine/tests/fixtures/fresh_watched/incoming.json": "e47131f606129cdae8491f53465b6e5456da90c835b5402d4bf5d565657995bf",
+        "engine/tests/fixtures/halftime_replacement/incoming.json": "7c2b1f6854f639f26f793ab90548f2be111846bd36e49f4f632eb025ac44dda4"
+      },
+      "tree": "b8b8108d8f70abecae1f300739d468041d19a9b5"
+    }
+  },
+  "outcome_sha256": "11c29541fc0c6c772796b12e51127e0a7a524fd4fa3be57ca9fb3f177957b911",
+  "cases": [
+    {
+      "id": "both-native",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "native",
+        "17": "native"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "fdae884d179dd8b31e2871f009fd485c3a659e8f5d645695f57cb04d1e460db6",
+      "native_trace_sha256": "3d95677ff22495f090d8b1266d5815ffcb014e6a5bca6d013d93cd88d2d5837f",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": true,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1765,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "first_resumed": {
+        "frame": 1766,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "full_time": {
+        "frame": 3825,
+        "minute": 91,
+        "score": [
+          1,
+          4
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 2,
+          "17": 9
+        },
+        "official_on_target_attempts": {
+          "130": 2,
+          "17": 8
+        },
+        "shot_commentary_events": {
+          "130": 2,
+          "17": 9
+        },
+        "substitution_events": []
+      },
+      "setup": {
+        "before": {
+          "17": {
+            "xi": [
+              321,
+              322,
+              323,
+              324,
+              325,
+              326,
+              327,
+              333,
+              329,
+              330,
+              331
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          },
+          "130": {
+            "xi": [
+              2581,
+              2582,
+              2583,
+              2584,
+              2585,
+              2586,
+              2587,
+              2588,
+              2589,
+              2590,
+              2591
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          }
+        },
+        "effective": {
+          "17": {
+            "xi": [
+              321,
+              322,
+              323,
+              324,
+              325,
+              326,
+              327,
+              333,
+              329,
+              330,
+              331
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          },
+          "130": {
+            "xi": [
+              2581,
+              2582,
+              2583,
+              2584,
+              2585,
+              2586,
+              2587,
+              2588,
+              2589,
+              2590,
+              2591
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          }
+        },
+        "decisions": []
+      },
+      "readbacks": [
+        {
+          "tick": 1,
+          "teams": {
+            "17": {
+              "xi": [
+                321,
+                322,
+                323,
+                324,
+                325,
+                326,
+                327,
+                333,
+                329,
+                330,
+                331
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            },
+            "130": {
+              "xi": [
+                2581,
+                2582,
+                2583,
+                2584,
+                2585,
+                2586,
+                2587,
+                2588,
+                2589,
+                2590,
+                2591
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            }
+          }
+        },
+        {
+          "tick": 1766,
+          "teams": {
+            "17": {
+              "xi": [
+                321,
+                322,
+                323,
+                324,
+                325,
+                326,
+                327,
+                333,
+                329,
+                330,
+                331
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            },
+            "130": {
+              "xi": [
+                2581,
+                2582,
+                2583,
+                2584,
+                2585,
+                2586,
+                2587,
+                2588,
+                2589,
+                2590,
+                2591
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "setup-130",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "8d4a899a1afce879c702368cc10797020e3a6c565e651ead8cee9de0a9657cbf",
+      "native_trace_sha256": "6028016eb402171d06d515a63a633261703db6cd67d6664870a85755628608ea",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1910,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "first_resumed": {
+        "frame": 1911,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "full_time": {
+        "frame": 4011,
+        "minute": 91,
+        "score": [
+          2,
+          0
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 3,
+          "17": 1
+        },
+        "official_on_target_attempts": {
+          "130": 3,
+          "17": 0
+        },
+        "shot_commentary_events": {
+          "130": 3,
+          "17": 1
+        },
+        "substitution_events": [
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 58,
+            "player": 337,
+            "secondary": 325,
+            "tick": 2419
+          },
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 73,
+            "player": 336,
+            "secondary": 329,
+            "tick": 3197
+          },
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 73,
+            "player": 335,
+            "secondary": 323,
+            "tick": 3197
+          }
+        ]
+      },
+      "setup": {
+        "before": {
+          "17": {
+            "xi": [
+              321,
+              322,
+              323,
+              324,
+              325,
+              326,
+              327,
+              333,
+              329,
+              330,
+              331
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          },
+          "130": {
+            "xi": [
+              2581,
+              2582,
+              2583,
+              2584,
+              2585,
+              2586,
+              2587,
+              2588,
+              2589,
+              2590,
+              2591
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          }
+        },
+        "effective": {
+          "17": {
+            "xi": [
+              321,
+              322,
+              323,
+              324,
+              325,
+              326,
+              327,
+              333,
+              329,
+              330,
+              331
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          },
+          "130": {
+            "xi": [
+              2581,
+              2592,
+              2583,
+              2584,
+              2585,
+              2586,
+              2587,
+              2588,
+              2589,
+              2590,
+              2591
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          }
+        },
+        "decisions": [
+          {
+            "applied": {
+              "club": 130,
+              "incoming": 2592,
+              "outgoing": 2582,
+              "scene": 2
+            },
+            "request": {
+              "action": {
+                "incoming": 2592,
+                "outgoing": 2582,
+                "type": "starter"
+              },
+              "club": 130,
+              "decision": "setup-130/setup/130",
+              "id": "edit",
+              "phase": "setup",
+              "revision": 0
+            },
+            "revision": 1,
+            "status": "accepted"
+          }
+        ]
+      },
+      "readbacks": [
+        {
+          "tick": 1,
+          "teams": {
+            "17": {
+              "xi": [
+                321,
+                322,
+                323,
+                324,
+                325,
+                326,
+                327,
+                333,
+                329,
+                330,
+                331
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            },
+            "130": {
+              "xi": [
+                2581,
+                2592,
+                2583,
+                2584,
+                2585,
+                2586,
+                2587,
+                2588,
+                2589,
+                2590,
+                2591
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            }
+          }
+        },
+        {
+          "tick": 1911,
+          "teams": {
+            "17": {
+              "xi": [
+                321,
+                322,
+                323,
+                324,
+                325,
+                326,
+                327,
+                333,
+                329,
+                330,
+                331
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            },
+            "130": {
+              "xi": [
+                2581,
+                2592,
+                2583,
+                2584,
+                2585,
+                2586,
+                2587,
+                2588,
+                2589,
+                2590,
+                2591
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "setup-17",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "native",
+        "17": "script"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "2c1dd5ceaf456dc67583696aba9d3885a674d704f8d982a7c8dc8f7459951052",
+      "native_trace_sha256": "5a24cddd63ee98e9be48a30ad87d5fcdb1579e9c45b58cc655045935e6decbff",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1777,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "first_resumed": {
+        "frame": 1778,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "full_time": {
+        "frame": 3702,
+        "minute": 91,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            335,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            335,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 4,
+          "17": 9
+        },
+        "official_on_target_attempts": {
+          "130": 2,
+          "17": 6
+        },
+        "shot_commentary_events": {
+          "130": 4,
+          "17": 9
+        },
+        "substitution_events": [
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 59,
+            "player": 323,
+            "secondary": 335,
+            "tick": 2302
+          },
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 71,
+            "player": 328,
+            "secondary": 333,
+            "tick": 2781
+          },
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 89,
+            "player": 337,
+            "secondary": 325,
+            "tick": 3484
+          }
+        ]
+      },
+      "setup": {
+        "before": {
+          "17": {
+            "xi": [
+              321,
+              322,
+              323,
+              324,
+              325,
+              326,
+              327,
+              333,
+              329,
+              330,
+              331
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          },
+          "130": {
+            "xi": [
+              2581,
+              2582,
+              2583,
+              2584,
+              2585,
+              2586,
+              2587,
+              2588,
+              2589,
+              2590,
+              2591
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          }
+        },
+        "effective": {
+          "17": {
+            "xi": [
+              321,
+              322,
+              335,
+              324,
+              325,
+              326,
+              327,
+              333,
+              329,
+              330,
+              331
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          },
+          "130": {
+            "xi": [
+              2581,
+              2582,
+              2583,
+              2584,
+              2585,
+              2586,
+              2587,
+              2588,
+              2589,
+              2590,
+              2591
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          }
+        },
+        "decisions": [
+          {
+            "applied": {
+              "club": 17,
+              "incoming": 335,
+              "outgoing": 323,
+              "scene": 14
+            },
+            "request": {
+              "action": {
+                "incoming": 335,
+                "outgoing": 323,
+                "type": "starter"
+              },
+              "club": 17,
+              "decision": "setup-17/setup/17",
+              "id": "edit",
+              "phase": "setup",
+              "revision": 0
+            },
+            "revision": 1,
+            "status": "accepted"
+          }
+        ]
+      },
+      "readbacks": [
+        {
+          "tick": 1,
+          "teams": {
+            "17": {
+              "xi": [
+                321,
+                322,
+                335,
+                324,
+                325,
+                326,
+                327,
+                333,
+                329,
+                330,
+                331
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            },
+            "130": {
+              "xi": [
+                2581,
+                2582,
+                2583,
+                2584,
+                2585,
+                2586,
+                2587,
+                2588,
+                2589,
+                2590,
+                2591
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            }
+          }
+        },
+        {
+          "tick": 1778,
+          "teams": {
+            "17": {
+              "xi": [
+                321,
+                322,
+                335,
+                324,
+                325,
+                326,
+                327,
+                333,
+                329,
+                330,
+                331
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            },
+            "130": {
+              "xi": [
+                2581,
+                2582,
+                2583,
+                2584,
+                2585,
+                2586,
+                2587,
+                2588,
+                2589,
+                2590,
+                2591
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "both-setup",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "script",
+        "17": "script"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "aa4caaca7c94a6dfae430e569a9eedd02585626328ed51c31c2c6f5b4c337cf0",
+      "native_trace_sha256": "0c48d9468cb75991d9637a599f089ef73239220093fa5c0135b0d97701689588",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1884,
+        "minute": 46,
+        "score": [
+          0,
+          1
+        ]
+      },
+      "first_resumed": {
+        "frame": 1885,
+        "minute": 46,
+        "score": [
+          0,
+          1
+        ]
+      },
+      "full_time": {
+        "frame": 3961,
+        "minute": 91,
+        "score": [
+          0,
+          2
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            335,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            335,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "item": 3,
+              "player": 2584,
+              "type": "player-instruction",
+              "value": true
+            },
+            "club": 130,
+            "decision": "both-setup/half-time/130",
+            "id": "fixed/blackburn-passing/half-time",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "before": 85,
+            "club": 130,
+            "effective": 85,
+            "item": 3,
+            "player": 2584,
+            "value": true
+          }
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 3,
+          "17": 7
+        },
+        "official_on_target_attempts": {
+          "130": 2,
+          "17": 5
+        },
+        "shot_commentary_events": {
+          "130": 3,
+          "17": 7
+        },
+        "substitution_events": [
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 58,
+            "player": 323,
+            "secondary": 335,
+            "tick": 2361
+          },
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 88,
+            "player": 328,
+            "secondary": 333,
+            "tick": 3688
+          }
+        ]
+      },
+      "tactical_lifetime": [
+        {
+          "expected": 2,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 2
+            },
+            {
+              "matches": false,
+              "readback": "half-time",
+              "value": 0
+            },
+            {
+              "matches": false,
+              "readback": "frame-1885",
+              "value": 0
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "psg-team"
+        },
+        {
+          "expected": 68,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 68
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 68
+            },
+            {
+              "matches": true,
+              "readback": "frame-1885",
+              "value": 68
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 68
+            }
+          ],
+          "request": "fixed/blackburn-passing/setup"
+        },
+        {
+          "expected": 68,
+          "phase": "half-time",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1885",
+              "value": 68
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 68
+            }
+          ],
+          "request": "fixed/blackburn-passing/half-time"
+        }
+      ],
+      "setup": {
+        "before": {
+          "17": {
+            "xi": [
+              321,
+              322,
+              323,
+              324,
+              325,
+              326,
+              327,
+              333,
+              329,
+              330,
+              331
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          },
+          "130": {
+            "xi": [
+              2581,
+              2582,
+              2583,
+              2584,
+              2585,
+              2586,
+              2587,
+              2588,
+              2589,
+              2590,
+              2591
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          }
+        },
+        "effective": {
+          "17": {
+            "xi": [
+              321,
+              322,
+              335,
+              324,
+              325,
+              326,
+              327,
+              333,
+              329,
+              330,
+              331
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          },
+          "130": {
+            "xi": [
+              2581,
+              2592,
+              2583,
+              2584,
+              2585,
+              2586,
+              2587,
+              2588,
+              2589,
+              2590,
+              2591
+            ],
+            "remaining": 7,
+            "keeper_bonus": false
+          }
+        },
+        "decisions": [
+          {
+            "applied": {
+              "club": 130,
+              "incoming": 2592,
+              "outgoing": 2582,
+              "scene": 2
+            },
+            "request": {
+              "action": {
+                "incoming": 2592,
+                "outgoing": 2582,
+                "type": "starter"
+              },
+              "club": 130,
+              "decision": "both-setup/setup/130",
+              "id": "blackburn",
+              "phase": "setup",
+              "revision": 0
+            },
+            "revision": 1,
+            "status": "accepted"
+          },
+          {
+            "reason": "incoming player is outside the eligible bench",
+            "request": {
+              "action": {
+                "incoming": 2592,
+                "outgoing": 323,
+                "type": "starter"
+              },
+              "club": 17,
+              "decision": "both-setup/setup/17",
+              "id": "wrong-player",
+              "phase": "setup",
+              "revision": 0
+            },
+            "status": "rejected",
+            "applied": {}
+          },
+          {
+            "applied": {
+              "club": 17,
+              "incoming": 335,
+              "outgoing": 323,
+              "scene": 14
+            },
+            "request": {
+              "action": {
+                "incoming": 335,
+                "outgoing": 323,
+                "type": "starter"
+              },
+              "club": 17,
+              "decision": "both-setup/setup/17",
+              "id": "psg",
+              "phase": "setup",
+              "revision": 0
+            },
+            "revision": 1,
+            "status": "accepted"
+          },
+          {
+            "applied": {
+              "before": 225,
+              "club": 17,
+              "effective": 227,
+              "enabled": true,
+              "item": 2
+            },
+            "request": {
+              "action": {
+                "enabled": true,
+                "item": 2,
+                "type": "team-instruction"
+              },
+              "club": 17,
+              "decision": "both-setup/setup/17",
+              "id": "psg-team",
+              "phase": "setup",
+              "revision": 1
+            },
+            "revision": 2,
+            "status": "accepted"
+          },
+          {
+            "applied": {
+              "before": 17,
+              "club": 130,
+              "effective": 85,
+              "item": 3,
+              "player": 2584,
+              "value": true
+            },
+            "request": {
+              "action": {
+                "item": 3,
+                "player": 2584,
+                "type": "player-instruction",
+                "value": true
+              },
+              "club": 130,
+              "decision": "both-setup/setup/130",
+              "id": "fixed/blackburn-passing/setup",
+              "phase": "setup",
+              "revision": 1
+            },
+            "revision": 2,
+            "status": "accepted"
+          }
+        ]
+      },
+      "readbacks": [
+        {
+          "tick": 1,
+          "teams": {
+            "17": {
+              "xi": [
+                321,
+                322,
+                335,
+                324,
+                325,
+                326,
+                327,
+                333,
+                329,
+                330,
+                331
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            },
+            "130": {
+              "xi": [
+                2581,
+                2592,
+                2583,
+                2584,
+                2585,
+                2586,
+                2587,
+                2588,
+                2589,
+                2590,
+                2591
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            }
+          }
+        },
+        {
+          "tick": 1885,
+          "teams": {
+            "17": {
+              "xi": [
+                321,
+                322,
+                335,
+                324,
+                325,
+                326,
+                327,
+                333,
+                329,
+                330,
+                331
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            },
+            "130": {
+              "xi": [
+                2581,
+                2592,
+                2583,
+                2584,
+                2585,
+                2586,
+                2587,
+                2588,
+                2589,
+                2590,
+                2591
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

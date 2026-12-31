@@ -1,0 +1,1997 @@
+{
+  "provenance": {
+    "blackburn-psg": {
+      "checkout": "08c9de98fa836da3b679b56cdb852b14d303f2a5",
+      "extension_sha256": "8ff0e026386e7392aacd81aec04e1eb303206f9d4bd8bc29758eae10fb7bbb6e",
+      "fixture_sha256": "22cb1c248240ea32317714fdf48ccff8146a06a308e2f38a1303a2ffdc2923ce",
+      "runner_sha256": {
+        "debug.py": "80785848d24db77f6b420aef8cb29996108991d7619b70b915e25c006c973acb",
+        "run.py": "b421cd04ba77dc50c7eb133eabaa9c78cae4eac97992b56cd2e3fbd7e8c99295"
+      },
+      "source_files": {
+        "engine/tests/fixtures/fresh_preparation/admission.json": "a8ae81c300a36835d3554687ef7ef87d12f4b563d560ec85f77a6e5abb9ecdad",
+        "engine/tests/fixtures/fresh_watched/incoming.json": "e47131f606129cdae8491f53465b6e5456da90c835b5402d4bf5d565657995bf",
+        "engine/tests/fixtures/halftime_replacement/incoming.json": "7c2b1f6854f639f26f793ab90548f2be111846bd36e49f4f632eb025ac44dda4"
+      },
+      "tree": "b8b8108d8f70abecae1f300739d468041d19a9b5"
+    },
+    "newcastle-blackburn": {
+      "checkout": "08c9de98fa836da3b679b56cdb852b14d303f2a5",
+      "extension_sha256": "8ff0e026386e7392aacd81aec04e1eb303206f9d4bd8bc29758eae10fb7bbb6e",
+      "fixture_sha256": "487e927d6153f6ffb1b4ec8553cc0a88f5b64f3ca42d1951a85033043cf972b9",
+      "runner_sha256": {
+        "debug.py": "80785848d24db77f6b420aef8cb29996108991d7619b70b915e25c006c973acb",
+        "run.py": "b421cd04ba77dc50c7eb133eabaa9c78cae4eac97992b56cd2e3fbd7e8c99295"
+      },
+      "source_files": {
+        "engine/tests/fixtures/league_preparation/admission.json": "299043edb15c57bca74b4f38c8deb4b827322b4714cd0ae3ca5a73943d4a6e0a",
+        "engine/tests/fixtures/league_watched/incoming.json": "da7d8e74d1f26d0b2282efff39e823b49fddfbafa33bfba3f788a5de903a74fb"
+      },
+      "tree": "b8b8108d8f70abecae1f300739d468041d19a9b5"
+    }
+  },
+  "scenario_outcome_sha256": "a0bd75a9612d824f04d7e939531a930678701a80d1ce24bff05e7ca50a66ab7e",
+  "dismissal_outcome_sha256": "af821f66dfe3921a6065f8abb83b4edd5dc016fca7d01f43dedb56b4d1500e8d",
+  "cases": [
+    {
+      "id": "psg-late-lead",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "native",
+        "17": "native"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "fdae884d179dd8b31e2871f009fd485c3a659e8f5d645695f57cb04d1e460db6",
+      "native_trace_sha256": "3d95677ff22495f090d8b1266d5815ffcb014e6a5bca6d013d93cd88d2d5837f",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": true,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1765,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "first_resumed": {
+        "frame": 1766,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "full_time": {
+        "frame": 3825,
+        "minute": 91,
+        "score": [
+          1,
+          4
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 2,
+          "17": 9
+        },
+        "official_on_target_attempts": {
+          "130": 2,
+          "17": 8
+        },
+        "shot_commentary_events": {
+          "130": 2,
+          "17": 9
+        },
+        "substitution_events": []
+      },
+      "scenario": {
+        "kind": "late-lead",
+        "observed": {
+          "frame": 3095,
+          "minute": 75,
+          "pitch": [
+            [
+              1,
+              130,
+              2581
+            ],
+            [
+              2,
+              130,
+              2582
+            ],
+            [
+              3,
+              130,
+              2583
+            ],
+            [
+              4,
+              130,
+              2584
+            ],
+            [
+              5,
+              130,
+              2585
+            ],
+            [
+              6,
+              130,
+              2586
+            ],
+            [
+              7,
+              130,
+              2587
+            ],
+            [
+              8,
+              130,
+              2588
+            ],
+            [
+              9,
+              130,
+              2589
+            ],
+            [
+              10,
+              130,
+              2590
+            ],
+            [
+              11,
+              130,
+              2591
+            ],
+            [
+              12,
+              17,
+              321
+            ],
+            [
+              13,
+              17,
+              322
+            ],
+            [
+              14,
+              17,
+              323
+            ],
+            [
+              15,
+              17,
+              324
+            ],
+            [
+              16,
+              17,
+              325
+            ],
+            [
+              17,
+              17,
+              326
+            ],
+            [
+              18,
+              17,
+              327
+            ],
+            [
+              19,
+              17,
+              333
+            ],
+            [
+              20,
+              17,
+              329
+            ],
+            [
+              21,
+              17,
+              330
+            ],
+            [
+              22,
+              17,
+              331
+            ]
+          ],
+          "score": [
+            1,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "id": "blackburn-injury",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "native",
+        "17": "native"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "d8407a922e5e8ac48ef43b5ce27a5983ac1c29f7230d041cf2405c367c0d65a9",
+      "native_trace_sha256": "24228df004d1da2a85481d3f6ac52105fcf0e60870ce3e84ea1a98ff530dac47",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1992,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "first_resumed": {
+        "frame": 1993,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "full_time": {
+        "frame": 4071,
+        "minute": 93,
+        "score": [
+          2,
+          1
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [],
+      "observations": {
+        "booking_events": [
+          {
+            "club": 17,
+            "code": 50,
+            "kind": "booking",
+            "minute": 66,
+            "player": 323,
+            "secondary": 331,
+            "tick": 2928
+          }
+        ],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 10,
+          "17": 5
+        },
+        "official_on_target_attempts": {
+          "130": 9,
+          "17": 3
+        },
+        "shot_commentary_events": {
+          "130": 10,
+          "17": 5
+        },
+        "substitution_events": [
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 58,
+            "player": 337,
+            "secondary": 325,
+            "tick": 2531
+          },
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 81,
+            "player": 328,
+            "secondary": 333,
+            "tick": 3532
+          }
+        ]
+      },
+      "prompts": [
+        {
+          "default": "let-notice-expire",
+          "phase": "Notice",
+          "tick": 3532
+        },
+        {
+          "default": "let-notice-expire",
+          "phase": "Notice",
+          "tick": 3667
+        },
+        {
+          "default": "let-notice-expire",
+          "phase": "Notice",
+          "tick": 3839
+        }
+      ],
+      "scenario": {
+        "kind": "injury",
+        "observed": {
+          "club": 130,
+          "code": 52,
+          "kind": "injury",
+          "minute": 81,
+          "player": 2591,
+          "secondary": 0,
+          "tick": 3532
+        },
+        "team_readback": {
+          "tick": 3532,
+          "pending_replacement": null,
+          "teams": {
+            "17": {
+              "xi": [
+                321,
+                322,
+                323,
+                324,
+                337,
+                326,
+                327,
+                328,
+                329,
+                330,
+                331
+              ],
+              "remaining": 5,
+              "keeper_bonus": false
+            },
+            "130": {
+              "xi": [
+                2581,
+                2582,
+                2583,
+                2584,
+                2585,
+                2586,
+                2587,
+                2588,
+                2589,
+                2590,
+                2591
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            }
+          },
+          "affected": [
+            {
+              "club_role": 13,
+              "eligible": false,
+              "fitness": 0,
+              "id": 2591,
+              "instructions": 0,
+              "role": 13,
+              "status": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "original-keeper-cover",
+      "status": "complete",
+      "fixture": "newcastle-blackburn",
+      "rules": {
+        "match_type": "competitive",
+        "profile": "original"
+      },
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "club_order": [
+        122,
+        130
+      ],
+      "prefix_sha256": "33f58004eada25fb8a6137d2051063d1b73fe6ddb6eb3b8c4f2d94e93efeea8c",
+      "native_trace_sha256": "53b2ff74e7f70750c04a0404b5c9e5f3f59a2a1c63de598f358c6835988b1701",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1789,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "first_resumed": {
+        "frame": 1790,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "full_time": {
+        "frame": 3781,
+        "minute": 91,
+        "score": [
+          0,
+          2
+        ]
+      },
+      "before": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 0,
+          "keeper_bonus": true
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 2,
+          "keeper_bonus": true
+        }
+      },
+      "effective": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 0,
+          "keeper_bonus": true
+        },
+        "122": {
+          "xi": [
+            2421,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "incoming": 2421,
+              "outgoing": 2438,
+              "type": "substitute"
+            },
+            "club": 122,
+            "decision": "original-keeper-cover/half-time/122",
+            "id": "edit",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 122,
+            "incoming": 2421,
+            "outgoing": 2438,
+            "scene": 1
+          },
+          "resumed_player": 2421
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "122": 5,
+          "130": 3
+        },
+        "official_on_target_attempts": {
+          "122": 3,
+          "130": 2
+        },
+        "shot_commentary_events": {
+          "122": 5,
+          "130": 3
+        },
+        "substitution_events": [
+          {
+            "club": 122,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 46,
+            "player": 2421,
+            "secondary": 2438,
+            "tick": 1789
+          }
+        ]
+      }
+    },
+    {
+      "id": "expanded-competitive-limit",
+      "status": "complete",
+      "fixture": "newcastle-blackburn",
+      "rules": {
+        "match_type": "competitive",
+        "profile": "expanded"
+      },
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "club_order": [
+        122,
+        130
+      ],
+      "prefix_sha256": "33f58004eada25fb8a6137d2051063d1b73fe6ddb6eb3b8c4f2d94e93efeea8c",
+      "native_trace_sha256": "a1f5fd4caa32f8a4be0cf93f006ea1622b2d0573a0af14c66dce4b0c6f2a1543",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1789,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "first_resumed": {
+        "frame": 1790,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "full_time": {
+        "frame": 3761,
+        "minute": 91,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "before": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2421,
+            2422,
+            2423,
+            2424,
+            2425,
+            2434,
+            2427,
+            2432,
+            2433,
+            2430,
+            2436
+          ],
+          "remaining": 0,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "incoming": 2421,
+              "outgoing": 2438,
+              "type": "substitute"
+            },
+            "club": 122,
+            "decision": "expanded-competitive-limit/half-time/122",
+            "id": "sub-1",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 122,
+            "incoming": 2421,
+            "outgoing": 2438,
+            "scene": 1
+          },
+          "resumed_player": 2421
+        },
+        {
+          "request": {
+            "action": {
+              "incoming": 2423,
+              "outgoing": 2435,
+              "type": "substitute"
+            },
+            "club": 122,
+            "decision": "expanded-competitive-limit/half-time/122",
+            "id": "sub-2",
+            "phase": "half-time",
+            "revision": 1
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 122,
+            "incoming": 2423,
+            "outgoing": 2435,
+            "scene": 3
+          },
+          "resumed_player": 2423
+        },
+        {
+          "request": {
+            "action": {
+              "incoming": 2434,
+              "outgoing": 2426,
+              "type": "substitute"
+            },
+            "club": 122,
+            "decision": "expanded-competitive-limit/half-time/122",
+            "id": "sub-3",
+            "phase": "half-time",
+            "revision": 2
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 122,
+            "incoming": 2434,
+            "outgoing": 2426,
+            "scene": 6
+          },
+          "resumed_player": 2434
+        },
+        {
+          "request": {
+            "action": {
+              "incoming": 2432,
+              "outgoing": 2428,
+              "type": "substitute"
+            },
+            "club": 122,
+            "decision": "expanded-competitive-limit/half-time/122",
+            "id": "sub-4",
+            "phase": "half-time",
+            "revision": 3
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 122,
+            "incoming": 2432,
+            "outgoing": 2428,
+            "scene": 8
+          },
+          "resumed_player": 2432
+        },
+        {
+          "request": {
+            "action": {
+              "incoming": 2433,
+              "outgoing": 2429,
+              "type": "substitute"
+            },
+            "club": 122,
+            "decision": "expanded-competitive-limit/half-time/122",
+            "id": "sub-5",
+            "phase": "half-time",
+            "revision": 4
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 122,
+            "incoming": 2433,
+            "outgoing": 2429,
+            "scene": 9
+          },
+          "resumed_player": 2433
+        },
+        {
+          "request": {
+            "action": {
+              "incoming": 2437,
+              "outgoing": 2425,
+              "type": "substitute"
+            },
+            "club": 122,
+            "decision": "expanded-competitive-limit/half-time/122",
+            "id": "sub-6",
+            "phase": "half-time",
+            "revision": 5
+          },
+          "status": "rejected",
+          "reason": "side has no remaining allowance for this exchange"
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "122": 5,
+          "130": 4
+        },
+        "official_on_target_attempts": {
+          "122": 2,
+          "130": 3
+        },
+        "shot_commentary_events": {
+          "122": 5,
+          "130": 4
+        },
+        "substitution_events": [
+          {
+            "club": 122,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 46,
+            "player": 2421,
+            "secondary": 2438,
+            "tick": 1789
+          },
+          {
+            "club": 122,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 46,
+            "player": 2423,
+            "secondary": 2435,
+            "tick": 1789
+          },
+          {
+            "club": 122,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 46,
+            "player": 2434,
+            "secondary": 2426,
+            "tick": 1789
+          },
+          {
+            "club": 122,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 46,
+            "player": 2432,
+            "secondary": 2428,
+            "tick": 1789
+          },
+          {
+            "club": 122,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 46,
+            "player": 2433,
+            "secondary": 2429,
+            "tick": 1789
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackburn-dismissal",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "script",
+        "17": "script"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "b7b85b5fbbfc99e2e441be5435e158986f5272aa4cb03722bc6ae7bfa18b8381",
+      "native_trace_sha256": "2ffe9a5a47d4023845ad9fb947ba8af4bfbcf434fe7b39bd80242e258e20f6b0",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1858,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "first_resumed": {
+        "frame": 1859,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "full_time": {
+        "frame": 3986,
+        "minute": 93,
+        "score": [
+          1,
+          0
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [],
+      "observations": {
+        "booking_events": [
+          {
+            "club": 130,
+            "code": 51,
+            "kind": "dismissal",
+            "minute": 65,
+            "player": 2590,
+            "secondary": 2591,
+            "tick": 2790
+          }
+        ],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 10,
+          "17": 3
+        },
+        "official_on_target_attempts": {
+          "130": 8,
+          "17": 1
+        },
+        "shot_commentary_events": {
+          "130": 10,
+          "17": 3
+        },
+        "substitution_events": [
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 65,
+            "player": 337,
+            "secondary": 325,
+            "tick": 2746
+          },
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 65,
+            "player": 336,
+            "secondary": 331,
+            "tick": 2790
+          },
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 71,
+            "player": 334,
+            "secondary": 327,
+            "tick": 3090
+          }
+        ]
+      },
+      "tactical_lifetime": [
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 136
+            }
+          ],
+          "request": "hard-tackling-2581"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 136
+            }
+          ],
+          "request": "hard-tackling-2582"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 136
+            }
+          ],
+          "request": "hard-tackling-2583"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 136
+            }
+          ],
+          "request": "hard-tackling-2584"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 136
+            }
+          ],
+          "request": "hard-tackling-2585"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 136
+            }
+          ],
+          "request": "hard-tackling-2586"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 136
+            }
+          ],
+          "request": "hard-tackling-2587"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 136
+            }
+          ],
+          "request": "hard-tackling-2588"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 136
+            }
+          ],
+          "request": "hard-tackling-2589"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 136
+            }
+          ],
+          "request": "hard-tackling-2590"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 136
+            }
+          ],
+          "request": "hard-tackling-2591"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": false,
+              "readback": "frame-2790",
+              "value": 128
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 128
+            }
+          ],
+          "request": "hard-tackling-321"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "hard-tackling-322"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "hard-tackling-323"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "hard-tackling-324"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "hard-tackling-325"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "hard-tackling-326"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "hard-tackling-327"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "hard-tackling-333"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "hard-tackling-329"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "hard-tackling-330"
+        },
+        {
+          "expected": 136,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-1859",
+              "value": 136
+            },
+            {
+              "matches": true,
+              "readback": "frame-2790",
+              "value": 136
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "hard-tackling-331"
+        }
+      ],
+      "scenario": {
+        "kind": "dismissal",
+        "observed": {
+          "club": 130,
+          "code": 51,
+          "kind": "dismissal",
+          "minute": 65,
+          "player": 2590,
+          "secondary": 2591,
+          "tick": 2790
+        },
+        "team_readback": {
+          "tick": 2790,
+          "pending_replacement": null,
+          "teams": {
+            "17": {
+              "xi": [
+                321,
+                322,
+                323,
+                324,
+                337,
+                326,
+                327,
+                333,
+                329,
+                330,
+                336
+              ],
+              "remaining": 5,
+              "keeper_bonus": false
+            },
+            "130": {
+              "xi": [
+                2581,
+                2582,
+                2583,
+                2584,
+                2585,
+                2586,
+                2587,
+                2588,
+                2589,
+                2591,
+                2590
+              ],
+              "remaining": 7,
+              "keeper_bonus": false
+            }
+          },
+          "affected": [
+            {
+              "club_role": 12,
+              "eligible": false,
+              "fitness": 19,
+              "id": 2590,
+              "instructions": 136,
+              "role": 12,
+              "status": 32
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

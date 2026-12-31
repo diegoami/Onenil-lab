@@ -1,0 +1,81 @@
+{
+  "schema": "onenil-lab/debug-manifest/1",
+  "engine": "2338f030e695848f375433e4abb768a7d1694ad8",
+  "cases": [
+    {
+      "id": "injury-notice-hold",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "start_seed": 17,
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "requests": [],
+      "expect": {
+        "kind": "injury"
+      },
+      "pair": {
+        "club": 130,
+        "arm": "hold",
+        "stop": "notice"
+      }
+    },
+    {
+      "id": "injury-notice-personnel",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "start_seed": 17,
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "requests": [],
+      "expect": {
+        "kind": "injury"
+      },
+      "pair": {
+        "club": 130,
+        "arm": "personnel",
+        "stop": "notice"
+      },
+      "notices": [
+        {
+          "club": 130,
+          "tick": 3532,
+          "outgoing": 2591,
+          "incoming": 2596
+        }
+      ]
+    },
+    {
+      "id": "synthetic-keeper-injury",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "requests": [],
+      "keeper_injury": {
+        "club": 130,
+        "player": 2581
+      },
+      "setup": [
+        {
+          "id": "keeper-cover",
+          "decision": "synthetic-keeper-injury/setup/130",
+          "phase": "setup",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "starter",
+            "outgoing": 2581,
+            "incoming": 2598
+          }
+        }
+      ],
+      "start_seed": 49333
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+name: Headless runner
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests -v
+      - name: Check that the lab tracks no original game files
+        run: |
+          if git ls-files | rg -i '\.(exe|dat|pif|bat|pal|tfn|1-0|sav|com|ovl)$'; then
+            exit 1
+          fi
+
+  live:
+    strategy:
+      matrix:
+        include:
+          - manifest: headless/debug-halftime.json
+            command: scenario
+            case: psg-atomic-rejections
+          - manifest: headless/debug-live.json
+            command: batch
+            case: ''
+          - manifest: headless/debug-roles.json
+            command: batch
+            case: ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build the pinned Rust engine and replay the watched cases
+        env:
+          MANIFEST: ${{ matrix.manifest }}
+          RUN_COMMAND: ${{ matrix.command }}
+          CASE: ${{ matrix.case }}
+        run: |
+          engine=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["engine"])' "$MANIFEST")
+          upstream="$RUNNER_TEMP/onenil"
+          git clone --no-checkout https://github.com/diegoami/onenil.git "$upstream"
+          git -C "$upstream" checkout --detach "$engine"
+          python -m venv "$RUNNER_TEMP/runner"
+          . "$RUNNER_TEMP/runner/bin/activate"
+          python -m pip install maturin==1.16.0
+          maturin develop --manifest-path "$upstream/engine/Cargo.toml" --features python --release --locked
+          options=()
+          if [[ -n "$CASE" ]]; then
+            options+=(--case "$CASE")
+          fi
+          python headless/run.py "$RUN_COMMAND" "$MANIFEST" "${options[@]}" \
+            --debug --upstream "$upstream" > "$RUNNER_TEMP/control.json"
+          python headless/run.py replay "$RUNNER_TEMP/control.json" \
+            --debug --upstream "$upstream" > "$RUNNER_TEMP/replay.json"
+          cmp "$RUNNER_TEMP/control.json" "$RUNNER_TEMP/replay.json"

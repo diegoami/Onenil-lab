@@ -251,21 +251,53 @@ def verify_replay(recorded, actual):
 
 
 def main(argv=None):
+    if __package__ in (None, ''):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from headless import debug
+
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('run', 'replay'))
+    parser.add_argument('command', choices=('run', 'replay', 'scenario', 'batch'))
     parser.add_argument('input', type=Path, help='manifest for run, receipt for replay')
     parser.add_argument('--upstream', type=Path, required=True, help='pinned One-Nil checkout')
+    parser.add_argument('--debug', action='store_true', help='enable local two-club evaluator authority')
+    parser.add_argument('--case', help='case ID for a single scenario')
+    parser.add_argument('--timeout', type=float, help='debug worker deadline in seconds')
+    parser.add_argument('--jobs', type=int, default=1, help='concurrent debug workers')
     args = parser.parse_args(argv)
     try:
         source = read_json(args.input)
         recorded = source if args.command == 'replay' else None
-        manifest = validate_manifest(source if recorded is None else recorded['manifest'])
-        result = run_batch(manifest, args.upstream.resolve())
-        if recorded is not None:
-            verify_replay(recorded, result)
+        manifest = source if recorded is None else recorded['manifest']
+        if args.debug:
+            manifest = debug.validate(manifest)
+            if args.command == 'scenario':
+                selected = [case for case in manifest['cases'] if case['id'] == args.case]
+                require(len(selected) == 1, 'Select one scenario using --case')
+                manifest = {**manifest, 'cases': selected}
+            elif args.case is not None:
+                raise ValueError('--case requires the scenario command')
+            timeout = args.timeout if args.timeout is not None else (recorded or {}).get('execution', {}).get('timeout', 180)
+            require(0 < timeout <= 3600 and 1 <= args.jobs <= 16, 'Invalid debug timeout or worker count')
+            result = debug.run_manifest(manifest, args.upstream.resolve(), timeout, args.jobs)
+            if recorded is not None:
+                require(recorded['schema'] == debug.RECEIPT, 'Unsupported debug receipt')
+                require(recorded['outcome_sha256'] == digest(recorded['cases']), 'Invalid debug outcome digest')
+                require(recorded['cases'] == result['cases'], 'Debug replay differs')
+                require(recorded['comparison'] == result['comparison'], 'Debug comparison differs')
+                fixtures = lambda receipt: {key: value['fixture_sha256']
+                                            for key, value in receipt['provenance'].items()}
+                require(fixtures(recorded) == fixtures(result), 'Debug fixture digests differ')
+
+        else:
+            require(args.command in ('run', 'replay') and args.case is None,
+                    'Scenario and batch commands require --debug')
+            result = run_batch(validate_manifest(manifest), args.upstream.resolve())
+            if recorded is not None:
+                verify_replay(recorded, result)
         json.dump(result, sys.stdout, indent=2, allow_nan=False)
         print()
-        return int(any(case['status'] != 'complete' for case in result['cases']))
+        return int(any(case['status'] != 'complete' or case.get('unreached_notices')
+                       or (case.get('scenario') or {}).get('unreached') for case in result['cases']))
     except (ImportError, OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
         print(f'headless: {error}', file=sys.stderr)
         return 1

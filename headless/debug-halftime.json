@@ -1,0 +1,354 @@
+{
+  "schema": "onenil-lab/debug-manifest/1",
+  "engine": "a523473d3babca2805b41029d2e3029a9b810551",
+  "cases": [
+    {
+      "id": "blackburn-psg-130-hold",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "blackburn-psg-130-hold/half-time/130",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "hold"
+          }
+        }
+      ],
+      "pair": {
+        "club": 130,
+        "arm": "hold"
+      }
+    },
+    {
+      "id": "blackburn-psg-130-personnel",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "blackburn-psg-130-personnel/half-time/130",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2582,
+            "incoming": 2592
+          }
+        }
+      ],
+      "pair": {
+        "club": 130,
+        "arm": "personnel"
+      }
+    },
+    {
+      "id": "blackburn-psg-17-hold",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "native",
+        "17": "script"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "blackburn-psg-17-hold/half-time/17",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 17,
+          "action": {
+            "type": "hold"
+          }
+        }
+      ],
+      "pair": {
+        "club": 17,
+        "arm": "hold"
+      }
+    },
+    {
+      "id": "blackburn-psg-17-personnel",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "native",
+        "17": "script"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "blackburn-psg-17-personnel/half-time/17",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 17,
+          "action": {
+            "type": "substitute",
+            "outgoing": 323,
+            "incoming": 335
+          }
+        }
+      ],
+      "pair": {
+        "club": 17,
+        "arm": "personnel"
+      }
+    },
+    {
+      "id": "newcastle-blackburn-122-hold",
+      "fixture": "newcastle-blackburn",
+      "rules": "expanded",
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "newcastle-blackburn-122-hold/half-time/122",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 122,
+          "action": {
+            "type": "hold"
+          }
+        }
+      ],
+      "pair": {
+        "club": 122,
+        "arm": "hold"
+      }
+    },
+    {
+      "id": "newcastle-blackburn-122-personnel",
+      "fixture": "newcastle-blackburn",
+      "rules": "expanded",
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "newcastle-blackburn-122-personnel/half-time/122",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2435,
+            "incoming": 2423
+          }
+        }
+      ],
+      "pair": {
+        "club": 122,
+        "arm": "personnel"
+      }
+    },
+    {
+      "id": "newcastle-blackburn-130-hold",
+      "fixture": "newcastle-blackburn",
+      "rules": "expanded",
+      "controllers": {
+        "122": "native",
+        "130": "script"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "newcastle-blackburn-130-hold/half-time/130",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "hold"
+          }
+        }
+      ],
+      "pair": {
+        "club": 130,
+        "arm": "hold"
+      }
+    },
+    {
+      "id": "newcastle-blackburn-130-personnel",
+      "fixture": "newcastle-blackburn",
+      "rules": "expanded",
+      "controllers": {
+        "122": "native",
+        "130": "script"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "newcastle-blackburn-130-personnel/half-time/130",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2591,
+            "incoming": 2596
+          }
+        }
+      ],
+      "pair": {
+        "club": 130,
+        "arm": "personnel"
+      }
+    },
+    {
+      "id": "stock-debug-hold",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "native",
+        "17": "native"
+      },
+      "requests": []
+    },
+    {
+      "id": "both-scripted",
+      "fixture": "blackburn-psg",
+      "rules": "expanded",
+      "controllers": {
+        "130": "script",
+        "17": "script"
+      },
+      "requests": [
+        {
+          "id": "psg",
+          "decision": "both-scripted/half-time/17",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 17,
+          "action": {
+            "type": "substitute",
+            "outgoing": 323,
+            "incoming": 335
+          }
+        },
+        {
+          "id": "blackburn",
+          "decision": "both-scripted/half-time/130",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2582,
+            "incoming": 2592
+          }
+        }
+      ]
+    },
+    {
+      "id": "psg-atomic-rejections",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "native",
+        "17": "script"
+      },
+      "requests": [
+        {
+          "id": "native-side",
+          "decision": "psg-atomic-rejections/half-time/130",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2582,
+            "incoming": 2592
+          }
+        },
+        {
+          "id": "wrong-phase",
+          "decision": "psg-atomic-rejections/half-time/17",
+          "phase": "kickoff",
+          "revision": 0,
+          "club": 17,
+          "action": {
+            "type": "substitute",
+            "outgoing": 323,
+            "incoming": 335
+          }
+        },
+        {
+          "id": "stale",
+          "decision": "psg-atomic-rejections/half-time/17",
+          "phase": "half-time",
+          "revision": 1,
+          "club": 17,
+          "action": {
+            "type": "substitute",
+            "outgoing": 323,
+            "incoming": 335
+          }
+        },
+        {
+          "id": "foreign-player",
+          "decision": "psg-atomic-rejections/half-time/17",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 17,
+          "action": {
+            "type": "substitute",
+            "outgoing": 323,
+            "incoming": 2592
+          }
+        },
+        {
+          "id": "edit",
+          "decision": "psg-atomic-rejections/half-time/17",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 17,
+          "action": {
+            "type": "substitute",
+            "outgoing": 323,
+            "incoming": 335
+          }
+        },
+        {
+          "id": "edit",
+          "decision": "psg-atomic-rejections/half-time/17",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 17,
+          "action": {
+            "type": "substitute",
+            "outgoing": 323,
+            "incoming": 335
+          }
+        },
+        {
+          "id": "reentry",
+          "decision": "psg-atomic-rejections/half-time/17",
+          "phase": "half-time",
+          "revision": 1,
+          "club": 17,
+          "action": {
+            "type": "substitute",
+            "outgoing": 335,
+            "incoming": 323
+          }
+        }
+      ]
+    }
+  ]
+}

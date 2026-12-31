@@ -1,0 +1,443 @@
+{
+  "schema": "onenil-lab/debug-manifest/1",
+  "engine": "08c9de98fa836da3b679b56cdb852b14d303f2a5",
+  "cases": [
+    {
+      "id": "psg-late-lead",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "native",
+        "17": "native"
+      },
+      "requests": [],
+      "expect": {
+        "kind": "late-lead",
+        "minute": 75,
+        "club": 17
+      }
+    },
+    {
+      "id": "blackburn-injury",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "native",
+        "17": "native"
+      },
+      "requests": [],
+      "start_seed": 17,
+      "expect": {
+        "kind": "injury"
+      }
+    },
+    {
+      "id": "original-keeper-cover",
+      "fixture": "newcastle-blackburn",
+      "rules": "original",
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "original-keeper-cover/half-time/122",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2438,
+            "incoming": 2421
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded-competitive-limit",
+      "fixture": "newcastle-blackburn",
+      "rules": "expanded",
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "requests": [
+        {
+          "id": "sub-1",
+          "decision": "expanded-competitive-limit/half-time/122",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2438,
+            "incoming": 2421
+          }
+        },
+        {
+          "id": "sub-2",
+          "decision": "expanded-competitive-limit/half-time/122",
+          "phase": "half-time",
+          "revision": 1,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2435,
+            "incoming": 2423
+          }
+        },
+        {
+          "id": "sub-3",
+          "decision": "expanded-competitive-limit/half-time/122",
+          "phase": "half-time",
+          "revision": 2,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2426,
+            "incoming": 2434
+          }
+        },
+        {
+          "id": "sub-4",
+          "decision": "expanded-competitive-limit/half-time/122",
+          "phase": "half-time",
+          "revision": 3,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2428,
+            "incoming": 2432
+          }
+        },
+        {
+          "id": "sub-5",
+          "decision": "expanded-competitive-limit/half-time/122",
+          "phase": "half-time",
+          "revision": 4,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2429,
+            "incoming": 2433
+          }
+        },
+        {
+          "id": "sub-6",
+          "decision": "expanded-competitive-limit/half-time/122",
+          "phase": "half-time",
+          "revision": 5,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2425,
+            "incoming": 2437
+          }
+        }
+      ]
+    },
+    {
+      "id": "blackburn-dismissal",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "script",
+        "17": "script"
+      },
+      "start_seed": 52,
+      "requests": [],
+      "expect": {
+        "kind": "dismissal"
+      },
+      "setup": [
+        {
+          "id": "hard-tackling-2581",
+          "decision": "blackburn-dismissal/setup/130",
+          "phase": "setup",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "player-instruction",
+            "player": 2581,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-2582",
+          "decision": "blackburn-dismissal/setup/130",
+          "phase": "setup",
+          "revision": 1,
+          "club": 130,
+          "action": {
+            "type": "player-instruction",
+            "player": 2582,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-2583",
+          "decision": "blackburn-dismissal/setup/130",
+          "phase": "setup",
+          "revision": 2,
+          "club": 130,
+          "action": {
+            "type": "player-instruction",
+            "player": 2583,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-2584",
+          "decision": "blackburn-dismissal/setup/130",
+          "phase": "setup",
+          "revision": 3,
+          "club": 130,
+          "action": {
+            "type": "player-instruction",
+            "player": 2584,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-2585",
+          "decision": "blackburn-dismissal/setup/130",
+          "phase": "setup",
+          "revision": 4,
+          "club": 130,
+          "action": {
+            "type": "player-instruction",
+            "player": 2585,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-2586",
+          "decision": "blackburn-dismissal/setup/130",
+          "phase": "setup",
+          "revision": 5,
+          "club": 130,
+          "action": {
+            "type": "player-instruction",
+            "player": 2586,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-2587",
+          "decision": "blackburn-dismissal/setup/130",
+          "phase": "setup",
+          "revision": 6,
+          "club": 130,
+          "action": {
+            "type": "player-instruction",
+            "player": 2587,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-2588",
+          "decision": "blackburn-dismissal/setup/130",
+          "phase": "setup",
+          "revision": 7,
+          "club": 130,
+          "action": {
+            "type": "player-instruction",
+            "player": 2588,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-2589",
+          "decision": "blackburn-dismissal/setup/130",
+          "phase": "setup",
+          "revision": 8,
+          "club": 130,
+          "action": {
+            "type": "player-instruction",
+            "player": 2589,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-2590",
+          "decision": "blackburn-dismissal/setup/130",
+          "phase": "setup",
+          "revision": 9,
+          "club": 130,
+          "action": {
+            "type": "player-instruction",
+            "player": 2590,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-2591",
+          "decision": "blackburn-dismissal/setup/130",
+          "phase": "setup",
+          "revision": 10,
+          "club": 130,
+          "action": {
+            "type": "player-instruction",
+            "player": 2591,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-321",
+          "decision": "blackburn-dismissal/setup/17",
+          "phase": "setup",
+          "revision": 0,
+          "club": 17,
+          "action": {
+            "type": "player-instruction",
+            "player": 321,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-322",
+          "decision": "blackburn-dismissal/setup/17",
+          "phase": "setup",
+          "revision": 1,
+          "club": 17,
+          "action": {
+            "type": "player-instruction",
+            "player": 322,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-323",
+          "decision": "blackburn-dismissal/setup/17",
+          "phase": "setup",
+          "revision": 2,
+          "club": 17,
+          "action": {
+            "type": "player-instruction",
+            "player": 323,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-324",
+          "decision": "blackburn-dismissal/setup/17",
+          "phase": "setup",
+          "revision": 3,
+          "club": 17,
+          "action": {
+            "type": "player-instruction",
+            "player": 324,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-325",
+          "decision": "blackburn-dismissal/setup/17",
+          "phase": "setup",
+          "revision": 4,
+          "club": 17,
+          "action": {
+            "type": "player-instruction",
+            "player": 325,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-326",
+          "decision": "blackburn-dismissal/setup/17",
+          "phase": "setup",
+          "revision": 5,
+          "club": 17,
+          "action": {
+            "type": "player-instruction",
+            "player": 326,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-327",
+          "decision": "blackburn-dismissal/setup/17",
+          "phase": "setup",
+          "revision": 6,
+          "club": 17,
+          "action": {
+            "type": "player-instruction",
+            "player": 327,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-333",
+          "decision": "blackburn-dismissal/setup/17",
+          "phase": "setup",
+          "revision": 7,
+          "club": 17,
+          "action": {
+            "type": "player-instruction",
+            "player": 333,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-329",
+          "decision": "blackburn-dismissal/setup/17",
+          "phase": "setup",
+          "revision": 8,
+          "club": 17,
+          "action": {
+            "type": "player-instruction",
+            "player": 329,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-330",
+          "decision": "blackburn-dismissal/setup/17",
+          "phase": "setup",
+          "revision": 9,
+          "club": 17,
+          "action": {
+            "type": "player-instruction",
+            "player": 330,
+            "item": 4,
+            "value": true
+          }
+        },
+        {
+          "id": "hard-tackling-331",
+          "decision": "blackburn-dismissal/setup/17",
+          "phase": "setup",
+          "revision": 10,
+          "club": 17,
+          "action": {
+            "type": "player-instruction",
+            "player": 331,
+            "item": 4,
+            "value": true
+          }
+        }
+      ]
+    }
+  ]
+}
