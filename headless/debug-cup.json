@@ -1,0 +1,11 @@
+{
+  "schema": "onenil-lab/cup-debug-manifest/1",
+  "engine": "0049df97e487e6072d64f689b6c3ca06e99dc50d",
+  "fixture": "t210-week-41",
+  "cases": [
+    {"id": "original-hold", "rules": "original", "order": []},
+    {"id": "original-swap-first-two", "rules": "original", "order": ["down", "return", "up", "return"]},
+    {"id": "expanded-hold", "rules": "expanded", "order": []},
+    {"id": "expanded-swap-first-two", "rules": "expanded", "order": ["down", "return", "up", "return"]}
+  ]
+}

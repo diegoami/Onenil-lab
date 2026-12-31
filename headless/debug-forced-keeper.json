@@ -1,0 +1,73 @@
+{
+  "schema": "onenil-lab/debug-manifest/1",
+  "engine": "88e0d3978ab9d1f52c0786e73ec5e8d5b3917c83",
+  "cases": [
+    {
+      "id": "live-keeper-required",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "start_seed": 17,
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "requests": [],
+      "live_keeper_injury": {
+        "club": 130,
+        "tick": 3532,
+        "player": 2581,
+        "decision": "required"
+      }
+    },
+    {
+      "id": "live-keeper-rejected",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "start_seed": 17,
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "requests": [],
+      "live_keeper_injury": {
+        "club": 130,
+        "tick": 3532,
+        "player": 2581,
+        "decision": "rejected"
+      },
+      "notices": [
+        {
+          "club": 130,
+          "tick": 3532,
+          "outgoing": 2581,
+          "incoming": 2596
+        }
+      ]
+    },
+    {
+      "id": "live-keeper-accepted",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "start_seed": 17,
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "requests": [],
+      "live_keeper_injury": {
+        "club": 130,
+        "tick": 3532,
+        "player": 2581,
+        "decision": "accepted"
+      },
+      "notices": [
+        {
+          "club": 130,
+          "tick": 3532,
+          "outgoing": 2581,
+          "incoming": 2598
+        }
+      ]
+    }
+  ]
+}

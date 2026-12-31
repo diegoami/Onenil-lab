@@ -56,3 +56,17 @@ class WorkerFailureTests(unittest.TestCase):
             result = run_manifest(manifest, Path('/fixture'), timeout=1)
         self.assertEqual([case['status'] for case in result['cases']], ['timeout', 'worker-lost'])
         self.assertEqual(result['cases'][1]['exit_code'], -9)
+
+
+class CupManifestTests(unittest.TestCase):
+    def test_native_hold_and_order_keys_are_explicit(self):
+        from headless import cup
+
+        hold = {'id': 'hold', 'rules': 'original', 'order': []}
+        trial = {'id': 'script', 'rules': 'original', 'order': ['down', 'return']}
+        manifest = {'schema': cup.SCHEMA, 'engine': 'a' * 40, 'fixture': 't210-week-41',
+                    'cases': [hold, trial]}
+        self.assertEqual(cup.validate(manifest), manifest)
+        for edit in ({'id': 'hold'}, {'order': ['invalid']}, {'rules': 'unknown'}):
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                cup.validate({**manifest, 'cases': [hold, {**trial, **edit}]})

@@ -253,7 +253,7 @@ def verify_replay(recorded, actual):
 def main(argv=None):
     if __package__ in (None, ''):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from headless import debug
+    from headless import cup, debug
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=('run', 'replay', 'scenario', 'batch'))
@@ -263,13 +263,21 @@ def main(argv=None):
     parser.add_argument('--case', help='case ID for a single scenario')
     parser.add_argument('--timeout', type=float, help='debug worker deadline in seconds')
     parser.add_argument('--jobs', type=int, default=1, help='concurrent debug workers')
+    parser.add_argument('--originals', type=Path, help='local original inputs for the T210 cup fixture')
+    parser.add_argument('--season-worker', type=Path, help='debug_cup example built from the pinned engine')
     args = parser.parse_args(argv)
     try:
         source = read_json(args.input)
+        require(isinstance(source, dict), 'Expected a manifest or receipt object')
         recorded = source if args.command == 'replay' else None
         manifest = source if recorded is None else recorded['manifest']
+        require(isinstance(manifest, dict), 'Expected a manifest object')
+        cup_mode = manifest.get('schema') == cup.SCHEMA
+        require(cup_mode or not (args.originals or args.season_worker),
+                'Originals and season worker options require a cup manifest')
         if args.debug:
-            manifest = debug.validate(manifest)
+            mode = cup if cup_mode else debug
+            manifest = mode.validate(manifest)
             if args.command == 'scenario':
                 selected = [case for case in manifest['cases'] if case['id'] == args.case]
                 require(len(selected) == 1, 'Select one scenario using --case')
@@ -278,15 +286,21 @@ def main(argv=None):
                 raise ValueError('--case requires the scenario command')
             timeout = args.timeout if args.timeout is not None else (recorded or {}).get('execution', {}).get('timeout', 180)
             require(0 < timeout <= 3600 and 1 <= args.jobs <= 16, 'Invalid debug timeout or worker count')
-            result = debug.run_manifest(manifest, args.upstream.resolve(), timeout, args.jobs)
+            if cup_mode:
+                require(args.originals and args.season_worker, 'Cup debug requires --originals and --season-worker')
+                result = cup.run_manifest(manifest, args.upstream.resolve(), args.originals.resolve(),
+                                          args.season_worker.resolve(), timeout, args.jobs)
+            else:
+                result = debug.run_manifest(manifest, args.upstream.resolve(), timeout, args.jobs)
             if recorded is not None:
-                require(recorded['schema'] == debug.RECEIPT, 'Unsupported debug receipt')
+                require(recorded['schema'] == mode.RECEIPT, 'Unsupported debug receipt')
                 require(recorded['outcome_sha256'] == digest(recorded['cases']), 'Invalid debug outcome digest')
                 require(recorded['cases'] == result['cases'], 'Debug replay differs')
                 require(recorded['comparison'] == result['comparison'], 'Debug comparison differs')
-                fixtures = lambda receipt: {key: value['fixture_sha256']
-                                            for key, value in receipt['provenance'].items()}
-                require(fixtures(recorded) == fixtures(result), 'Debug fixture digests differ')
+                if not cup_mode:
+                    fixtures = lambda receipt: {key: value['fixture_sha256']
+                                                for key, value in receipt['provenance'].items()}
+                    require(fixtures(recorded) == fixtures(result), 'Debug fixture digests differ')
 
         else:
             require(args.command in ('run', 'replay') and args.case is None,

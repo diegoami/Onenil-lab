@@ -33,7 +33,7 @@ def validate(manifest):
     for case in manifest['cases']:
         require({'id', 'fixture', 'rules', 'controllers', 'requests'} <= case.keys()
                 and case.keys() <= {'id', 'fixture', 'rules', 'controllers', 'requests', 'pair', 'expect',
-                                    'setup', 'start_seed', 'fixed', 'keeper_injury', 'notices'},
+                                    'setup', 'start_seed', 'fixed', 'keeper_injury', 'live_keeper_injury', 'notices'},
                 'Invalid debug case fields')
         identifier = case['id']
         require(isinstance(identifier, str) and identifier and identifier not in ids, 'Case IDs must be unique')
@@ -72,6 +72,15 @@ def validate(manifest):
                     and type(injury['club']) is int and injury['club'] in clubs
                     and type(injury['player']) is int and 1 <= injury['player'] <= 3920,
                     'Keeper injury requires a bundled Blackburn–PSG club and starting identity')
+        if 'live_keeper_injury' in case:
+            live = case['live_keeper_injury']
+            require(isinstance(live, dict) and set(live) == {'club', 'player', 'tick', 'decision'}
+                    and 'keeper_injury' not in case and case['fixture'] == 'blackburn-psg'
+                    and case['controllers'].get(str(live['club'])) == 'script'
+                    and type(live['player']) is int and 1 <= live['player'] <= 3920
+                    and type(live['tick']) is int and 1 <= live['tick'] <= 10000
+                    and live['decision'] in ('accepted', 'rejected', 'required'),
+                    'A live keeper scenario needs a scripted club, native tick, player and expected decision')
         for notice in case.get('notices', []):
             require(set(notice) == {'club', 'tick', 'outgoing', 'incoming'}
                     and all(type(value) is int for value in notice.values())
@@ -228,13 +237,16 @@ def run_case(engine, case, ledger):
     native, stock, fixture, names, clubs, club_by_player, project_frames, _ = engine
     session = native.open(fixture, case['fixture'], case['rules'])
     for field, capability in (('start_seed', 'set_start_seed'), ('keeper_injury', 'set_unfit_starting_keeper'),
-                              ('notices', 'queue_notice_exchange')):
+                              ('notices', 'queue_notice_exchange'), ('live_keeper_injury', 'queue_keeper_injury')):
         require(field not in case or hasattr(session, capability),
                 f'Pinned engine does not expose {field}')
     if 'start_seed' in case:
         session.set_start_seed(case['start_seed'])
     injury = case.get('keeper_injury')
     synthetic = json.loads(session.set_unfit_starting_keeper(**injury)) if injury else None
+    live = case.get('live_keeper_injury')
+    if live:
+        session.queue_keeper_injury(live['club'], live['tick'], live['player'])
     for notice in case.get('notices', []):
         session.queue_notice_exchange(**notice)
     before_setup = json.loads(session.kickoff())
@@ -256,6 +268,11 @@ def run_case(engine, case, ledger):
                 for club in decisions.clubs if club not in decisions.closed]
     packet = json.loads(session.finish())
     fault = packet.get('error')
+    forced = verify_forced_keeper(live, packet) if live else None
+    if live and live['decision'] != 'accepted':
+        return {'id': case['id'], 'status': 'complete', 'fixture': case['fixture'],
+                'rules': {'profile': case['rules']}, 'controllers': case['controllers'], 'pair': None,
+                'prefix_sha256': digest(history), 'scenario': forced, 'native_stop': fault['message']}
     require(fault is None, f'Native continuation failed: {fault and fault["message"]}')
     native_result = packet['ok']
     require(native_result['return'] == '0AB9:EBE2', 'Expected the native outer return')
@@ -278,7 +295,7 @@ def run_case(engine, case, ledger):
     require(any(e['kind'] == PHASE for e in events) and any(e['kind'] == 'full-time' for e in events),
             'Missing native interval or full-time event')
     parity = None
-    if ('start_seed' not in case and not injury and not case.get('notices') and case['rules'] == 'original'
+    if ('start_seed' not in case and not injury and not live and not case.get('notices') and case['rules'] == 'original'
             and all(item.get('applied', HOLD) == HOLD for item in setup_ledger + ledger)):
         parity = json.loads(stock(fixture).finish())['ok'] == native_result
         require(parity, 'Stock and debug hold traces differ')
@@ -291,8 +308,8 @@ def run_case(engine, case, ledger):
         info['official_on_target_attempts'] = {str(row['club']): row['on_target'] for row in stats}
     info['instructions'] = 'Native player instruction bytes at setup, live reads, interval and native return'
     readbacks = packet.get('readbacks')
-    scenario = (keeper_scenario(injury, kickoff, readbacks) if injury else
-                verify_scenario(case.get('expect'), frames, events, kickoff, clubs, readbacks))
+    scenario = forced or (keeper_scenario(injury, kickoff, readbacks) if injury else
+                          verify_scenario(case.get('expect'), frames, events, kickoff, clubs, readbacks))
     notices = notice_history(packet.get('notice_actions'), native_result)
     lifetime = tactical_lifetime(setup_ledger, ledger, pause, packet)
 
@@ -330,6 +347,39 @@ def run_case(engine, case, ledger):
         receipt['synthetic_input'] = synthetic
     return receipt
 
+
+
+def verify_forced_keeper(live, packet):
+    injected = {key: live[key] for key in ('club', 'player', 'tick')}
+    require(packet.get('synthetic_keeper_injury') == injected, 'Native keeper injection was not reached')
+    notice = next((entry for entry in packet['notice_actions']
+                   if entry['observed']['tick'] == live['tick'] and entry['observed']['club'] == live['club']), None)
+    require(notice and notice['observed']['forced']
+            and notice['decision']['status'] == live['decision'], 'Unexpected mandatory keeper decision')
+
+    def team(teams):
+        return next(t for t in teams if t['club'] == live['club'])
+
+    observed = notice['observed']
+    before = team(observed['teams'])
+    outgoing = next(p for p in before['xi'] if p['live_player'] == live['player'])
+    require(outgoing['selection']['role'] == 0 and not outgoing['selection']['eligible'],
+            'Mandatory offer requires an unavailable live keeper')
+    if live['decision'] != 'accepted':
+        require(packet.get('error') and packet['stopped_teams'] == observed['teams']
+                and packet['stopped_draws'] == observed['draws'],
+                'Required stop changed the lineup, allowance or random position')
+    else:
+        applied = notice['decision']['effective']
+        after = team(applied['teams'])
+        final = team(packet['final_teams'])
+        incoming = next(p for p in after['xi'] if p['live_player'] == applied['incoming'])
+        require(incoming['selection']['role'] == 0 and incoming['selection']['eligible']
+                and after['remaining'] == before['remaining'] - int(not before['keeper_bonus'])
+                and not after['keeper_bonus']
+                and all(p['live_player'] != live['player'] for p in final['xi']),
+                'Keeper cover, charged allowance or no-reentry check failed')
+    return {'kind': 'synthetic-live-keeper-injury', 'input': injected, 'notice': notice}
 
 
 def keeper_scenario(injury, kickoff, readbacks):
@@ -527,6 +577,14 @@ def compare(cases):
                            'hold': hold['id'], 'treatment': treatment['id'],
                            'goal_difference_delta': differentials[1] - differentials[0],
                            'first_differing_post_interval_draw_block': first})
+    forced = {}
+    for case in cases:
+        scenario = case.get('scenario') or {}
+        if scenario.get('kind') == 'synthetic-live-keeper-injury':
+            key = (case['rules']['profile'], digest(scenario['input']))
+            observation = (case['prefix_sha256'], scenario['notice']['observed'])
+            require(key not in forced or forced[key] == observation, 'Forced-keeper arms reached different stops')
+            forced[key] = observation
     independent = {}
     for pair in deltas:
         independent.setdefault(pair['arm'], {}).setdefault(pair['fixture'], []).append(pair['goal_difference_delta'])

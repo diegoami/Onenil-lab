@@ -131,3 +131,46 @@ averaging the reversed assignments within that start. A two-start standard
 error is descriptive evidence for the harness.
 
 [Capability matrix](CAPABILITIES.md) · [Halftime evidence](../evidence/issue-17/README.md)
+
+### Required live goalkeeper cover
+
+`debug-forced-keeper.json` uses Blackburn–PSG seed 17. At the already
+pending native injury stoppage on tick 3532, the fixture sets goalkeeper
+2581's fitness to zero. The game raises a required substitution prompt.
+The unanswered and wrong-role cases stop with the same XI, allowance, and
+draw count. The accepted case reads keeper 2598 in the first resumed scene
+and follows the match through the native result. The injury to the
+goalkeeper is synthetic.
+
+```sh
+python headless/run.py batch headless/debug-forced-keeper.json --debug --upstream "$FORCED_CHECKOUT" > forced.json
+python headless/run.py replay forced.json --debug --upstream "$FORCED_CHECKOUT" > forced-replay.json
+cmp forced.json forced-replay.json
+```
+
+Build and install the pinned engine binding in the runner's environment as
+for the other prepared debug manifests.
+
+### Watched cup week
+
+`debug-cup.json` pins the native T210 season route. It needs the
+user's locally authorized `SAVE1.1-0`, `ENGL-95.DAT`, and `1-0.EXE` in
+one directory. Use a clean checkout at the manifest revision to build the
+worker. The receipt includes hashes and observed game data. The runner
+checks that the originals stay byte-for-byte identical.
+
+```sh
+cargo build --manifest-path "$CUP_CHECKOUT/season/Cargo.toml" --release --locked --example debug_cup
+python headless/run.py batch headless/debug-cup.json --debug --upstream "$CUP_CHECKOUT" \
+  --originals "$ONENIL_ORIGINALS" --season-worker "$CUP_WORKER" --jobs 4 > cup.json
+python headless/run.py replay cup.json --debug --upstream "$CUP_CHECKOUT" \
+  --originals "$ONENIL_ORIGINALS" --season-worker "$CUP_WORKER" --jobs 4 > cup-replay.json
+cmp cup.json cup-replay.json
+```
+
+Set `CUP_WORKER` to `release/examples/debug_cup` under the Cargo target
+directory. `scenario --case expanded-swap-first-two` runs the scripted
+expanded case by itself. Each paired batch compares the entire native
+match prefix through both extra-time halves, then sends the kick-order
+keys for the human club. The receipt checks the published score and
+advancing club after the disposable season image is reloaded.

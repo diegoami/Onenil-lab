@@ -1,7 +1,7 @@
 # One-Nil debug capability matrix
 
-The backend is the retained Rust prepared watched caller through the local
-Python binding. The bilateral exchange checkpoint pins `a523473d`. The
+Regulation cases use the retained Rust prepared watched caller through the local
+Python binding. Cup cases use the Rust season match-week caller. The bilateral exchange checkpoint pins `a523473d`. The
 setup and factorial manifests pin `08c9de98`. The live notice and
 synthetic keeper manifests pin `2338f030`. The role and marking cases pin
 `e693bc11`.
@@ -17,9 +17,13 @@ synthetic keeper manifests pin `2338f030`. The role and marking cases pin
 | Blackburn–PSG, original and expanded friendly | Halftime substitutions and result | One or both sides may act in the same retained match. The edited allowance, no re-entry and first resumed pitch occupant are checked. Friendly capacity follows the eligible reserves. |
 | Newcastle–Blackburn, original and expanded competitive | Halftime substitutions and result | Expanded admits six reserve slots and caps ordinary allowance at five. The fixture has five for Newcastle and two for Blackburn. Original has a distinct keeper allowance. |
 | Blackburn–PSG, synthetic opening seed | During play, injury notice | Hold expires the optional notice. The queued personnel branch applies a legal Blackburn exchange at the same native notice and verifies the unchanged reached prefix, correct allowance and first resumed scene. |
-| Bundled friendly and league routes | Other live stops and required prompts | The admitted native substitution notice is a live stop. Arbitrary in-play edits and a forced keeper replacement during an actual match remain unverified. |
-| Bundled friendly and league routes | Extra time, shootout, direct player control | These fixtures finish in regulation. Those inputs and post-extra-time allowance carryover remain unverified. |
-| Bundled friendly and league routes | Official result and statistics | Native `0AB9:EBE2` and the official shots and on-target counts are read. The run has no season-week publication. |
+| Blackburn–PSG, original friendly with synthetic live injury | Required keeper offer | A pending native injury stoppage at tick 3532 triggers the mandatory offer after keeper 2581 loses fitness. No answer and outfield cover stop on the same XI and allowance. Keeper 2598 takes over and appears in the first resumed scene. |
+| T210 watched cup week, original and expanded | Extra time and penalties | Both extra halves run natively. Local keys can change the human club's penalty order. Paired arms agree through extra time. Extra-time substitutions, allowance carryover and scripting the CPU team's kick order remain unverified. |
+| T210 watched cup week, original and expanded | Season publication | The calendar score and advancing club survive an in-memory season reload. |
+| Bundled friendly and league routes | Official result and statistics | Native `0AB9:EBE2` and the official shots and on-target counts are read. Season publication is covered by the separate cup route. |
+| Other live stops | Tactics, direct player control and required prompts | Arbitrary in-play edits, direct player control and other mandatory prompt variants remain unverified. |
 | Lab scenarios | Late lead, keeper injury and dismissal | The PSG late lead reproduces. A seeded outfield injury and a separate dismissal reached the native result. An explicitly synthetic starting keeper injury requires fit cover before kickoff. A natural in-play keeper injury remains unverified. |
 
 [Halftime reads](../evidence/issue-17/halftime.json) · [Setup reads](../evidence/issue-20/setup.json) · [Role and marking reads](../evidence/issue-20/roles.json) · [Live notice and keeper evidence](../evidence/issue-21/live.json) · [Live management tracker](https://github.com/diegoami/Onenil-lab/issues/21)
+
+[Forced goalkeeper evidence](../evidence/issue-21/forced-keeper.json) · [Watched cup evidence](../evidence/issue-21/watch-cup.json)
