@@ -29,3 +29,23 @@ cargo test --manifest-path season/Cargo.toml --release --locked \
 ```
 
 [Live notice and keeper evidence](live.json) · [Other scenarios](scenarios.json) · [Capability matrix](../../headless/CAPABILITIES.md)
+
+## Mandatory keeper and cup follow-up
+
+The required keeper cases pin engine `88e0d397`. All three reached
+Blackburn’s mandatory notice at tick 3532 with 151009 draws. The unanswered
+and invalid cover actions left the snapshot intact. Keeper 2598 took scene
+1 on the resumed frame, charged the allowance from six to five, and
+Blackburn–PSG finished 3–1 through the native return.
+[Forced keeper receipt](forced-keeper.json)
+
+The cup cases pin `0049df97`. Each hold/script pair shared the trace through
+extra time. The original hold matched the T210 stock oracle with 250273
+draws and save digest prefix `be9cc134`. Original rules produced 2–4 and 7–8
+on penalties, both advancing club 112. Expanded rules produced 3–2 and
+2–4, advancing clubs 130 and 112 respectively. All four calendar entries
+agreed with the native result after reload.
+[Watched cup receipt](watch-cup.json)
+
+The [runner commands](../../headless/README.md) regenerate the full
+receipts and compare their replays byte-for-byte.

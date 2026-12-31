@@ -1,0 +1,189 @@
+{
+  "manifest": {
+    "schema": "onenil-lab/debug-manifest/1",
+    "engine": "88e0d3978ab9d1f52c0786e73ec5e8d5b3917c83",
+    "cases": [
+      {
+        "id": "live-keeper-required",
+        "fixture": "blackburn-psg",
+        "rules": "original",
+        "start_seed": 17,
+        "controllers": {
+          "130": "script",
+          "17": "native"
+        },
+        "requests": [],
+        "live_keeper_injury": {
+          "club": 130,
+          "tick": 3532,
+          "player": 2581,
+          "decision": "required"
+        }
+      },
+      {
+        "id": "live-keeper-rejected",
+        "fixture": "blackburn-psg",
+        "rules": "original",
+        "start_seed": 17,
+        "controllers": {
+          "130": "script",
+          "17": "native"
+        },
+        "requests": [],
+        "live_keeper_injury": {
+          "club": 130,
+          "tick": 3532,
+          "player": 2581,
+          "decision": "rejected"
+        },
+        "notices": [
+          {
+            "club": 130,
+            "tick": 3532,
+            "outgoing": 2581,
+            "incoming": 2596
+          }
+        ]
+      },
+      {
+        "id": "live-keeper-accepted",
+        "fixture": "blackburn-psg",
+        "rules": "original",
+        "start_seed": 17,
+        "controllers": {
+          "130": "script",
+          "17": "native"
+        },
+        "requests": [],
+        "live_keeper_injury": {
+          "club": 130,
+          "tick": 3532,
+          "player": 2581,
+          "decision": "accepted"
+        },
+        "notices": [
+          {
+            "club": 130,
+            "tick": 3532,
+            "outgoing": 2581,
+            "incoming": 2598
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "blackburn-psg": {
+      "checkout": "88e0d3978ab9d1f52c0786e73ec5e8d5b3917c83",
+      "extension_sha256": "c089a9d527bba8f13cae78073aadcc7a7f3081444ab83397b9034afe418102c7",
+      "fixture_sha256": "22cb1c248240ea32317714fdf48ccff8146a06a308e2f38a1303a2ffdc2923ce",
+      "runner_sha256": {
+        "debug.py": "7e7f0e65d67ccdd7412f237fed0a6615e0a285c312003788c3d690eb58551f0a",
+        "run.py": "8bc4bd37fceabe2ed32a153a7bab8e0d5f700d40e70df4b57934c711ae29dc17"
+      },
+      "source_files": {
+        "engine/tests/fixtures/fresh_preparation/admission.json": "a8ae81c300a36835d3554687ef7ef87d12f4b563d560ec85f77a6e5abb9ecdad",
+        "engine/tests/fixtures/fresh_watched/incoming.json": "e47131f606129cdae8491f53465b6e5456da90c835b5402d4bf5d565657995bf",
+        "engine/tests/fixtures/halftime_replacement/incoming.json": "7c2b1f6854f639f26f793ab90548f2be111846bd36e49f4f632eb025ac44dda4"
+      },
+      "tree": "c0371651f024ab979f4cafaea2ec7d6ec1ad94fb"
+    }
+  },
+  "outcome_sha256": "fd62ea0417ba99349c5f5661b2e63b953b0297be0f7acacf386af29950972708",
+  "cases": [
+    {
+      "id": "live-keeper-required",
+      "prefix_sha256": "d8407a922e5e8ac48ef43b5ce27a5983ac1c29f7230d041cf2405c367c0d65a9",
+      "input": {
+        "club": 130,
+        "player": 2581,
+        "tick": 3532
+      },
+      "mandatory": true,
+      "clock": [
+        81,
+        10
+      ],
+      "draw_count_at_stop": 151009,
+      "remaining_before": 7,
+      "keeper_before": {
+        "club_role": 0,
+        "eligible": false,
+        "fitness": 0,
+        "id": 2581,
+        "instructions": 17,
+        "role": 0,
+        "status": 1
+      },
+      "decision": "required",
+      "diagnostic": "prepared tick3532 draw151009: forced goalkeeper replacement requires a legal notice action",
+      "stop_state_unchanged": true
+    },
+    {
+      "id": "live-keeper-rejected",
+      "prefix_sha256": "d8407a922e5e8ac48ef43b5ce27a5983ac1c29f7230d041cf2405c367c0d65a9",
+      "input": {
+        "club": 130,
+        "player": 2581,
+        "tick": 3532
+      },
+      "mandatory": true,
+      "clock": [
+        81,
+        10
+      ],
+      "draw_count_at_stop": 151009,
+      "remaining_before": 7,
+      "keeper_before": {
+        "club_role": 0,
+        "eligible": false,
+        "fitness": 0,
+        "id": 2581,
+        "instructions": 17,
+        "role": 0,
+        "status": 1
+      },
+      "decision": "rejected",
+      "diagnostic": "prepared tick3532 draw151009: forced goalkeeper replacement rejected",
+      "stop_state_unchanged": true
+    },
+    {
+      "id": "live-keeper-accepted",
+      "prefix_sha256": "d8407a922e5e8ac48ef43b5ce27a5983ac1c29f7230d041cf2405c367c0d65a9",
+      "input": {
+        "club": 130,
+        "player": 2581,
+        "tick": 3532
+      },
+      "mandatory": true,
+      "clock": [
+        81,
+        10
+      ],
+      "draw_count_at_stop": 151009,
+      "remaining_before": 7,
+      "keeper_before": {
+        "club_role": 0,
+        "eligible": false,
+        "fitness": 0,
+        "id": 2581,
+        "instructions": 17,
+        "role": 0,
+        "status": 1
+      },
+      "decision": "accepted",
+      "first_resumed": {
+        "frame": 3532,
+        "player": 2598,
+        "scene": 1
+      },
+      "remaining_after": 6,
+      "native_return": "0AB9:EBE2",
+      "score_blackburn_psg": [
+        3,
+        1
+      ],
+      "reached_sha256": "0bb763ccdcf0b8791d89336e3f461b34d354b6d9ddc677eb41c4364ccd845694"
+    }
+  ]
+}

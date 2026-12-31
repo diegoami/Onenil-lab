@@ -32,6 +32,9 @@ jobs:
           - manifest: headless/debug-roles.json
             command: batch
             case: ''
+          - manifest: headless/debug-forced-keeper.json
+            command: batch
+            case: ''
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:

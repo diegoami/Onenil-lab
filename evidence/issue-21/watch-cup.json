@@ -1,0 +1,664 @@
+{
+  "manifest": {
+    "schema": "onenil-lab/cup-debug-manifest/1",
+    "engine": "0049df97e487e6072d64f689b6c3ca06e99dc50d",
+    "fixture": "t210-week-41",
+    "cases": [
+      {
+        "id": "original-hold",
+        "rules": "original",
+        "order": []
+      },
+      {
+        "id": "original-swap-first-two",
+        "rules": "original",
+        "order": [
+          "down",
+          "return",
+          "up",
+          "return"
+        ]
+      },
+      {
+        "id": "expanded-hold",
+        "rules": "expanded",
+        "order": []
+      },
+      {
+        "id": "expanded-swap-first-two",
+        "rules": "expanded",
+        "order": [
+          "down",
+          "return",
+          "up",
+          "return"
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "worker_sha256": "f5524bdf19fff95299b8cc4a6203699afba7ae216e863fa79e4b8c809b0e2a71",
+    "sources_unchanged": true
+  },
+  "outcome_sha256": "1525cb61a2110a9bb5c9775aba7518597f9ff89c60de463640ece011493b9bb8",
+  "comparison": [
+    {
+      "profile": "original",
+      "hold": "original-hold",
+      "script": "original-swap-first-two",
+      "prefix_sha256": "7d0b3cc99b944efa559d0d1709f8e4aac2751bb44aa6274119ff911899df2ada",
+      "shootouts": [
+        [
+          2,
+          4
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "published_winners": [
+        112,
+        112
+      ]
+    },
+    {
+      "profile": "expanded",
+      "hold": "expanded-hold",
+      "script": "expanded-swap-first-two",
+      "prefix_sha256": "a08e517d3966ff538c95f8da7212d4b2462047c416b9627d600efda48a7cde27",
+      "shootouts": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "published_winners": [
+        130,
+        112
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "original-hold",
+      "rules": "original",
+      "parts": [
+        "Half",
+        "Pause",
+        "Half",
+        "ExtraFirst",
+        "ExtraSecond",
+        "ShootOut",
+        "Slot",
+        "Pause",
+        "Best"
+      ],
+      "pre_shootout_sha256": "7d0b3cc99b944efa559d0d1709f8e4aac2751bb44aa6274119ff911899df2ada",
+      "trace_sha256": "94eb37eda2cf8c8228c5d1d5d3c8be46852620195812e99e5459c9e5f4a94a34",
+      "order": [
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "58d8cb7d059da2f327790fb5b788b158f2f64987b615f2ad06931247b0082c54"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "558cb87991c692d0d55b296a96295603d8ec4c012b4734cc6cc2c1c832d36fc9"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "3320172bfb7a03ee290ee053250bebf7406be3dcc9a3990ac8e24982152dce91"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "8686402e4f25efef8cbd79408a58b1f2515a18bb5f343f36df54097b717e4bbf"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "fb8cddf90601450ab764c20c4bb93080a4c7a8d23f61c13e216c8269ed03a8c3"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "2a9d1ddd94e2e76af9cf0230b8fecef75ca45a99b05c9fba359c051d0c51fe94"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "9f87a4e82872e75bbd5e516b947a4d205ec9343ee5cc300ead80dad724c5ddf3"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "0054ca6e52fa1a6361f674a8a48b7058b84775e1c6666c95794f450c172f87ba"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "a5059e2067b1ff4591315e7b11bd913ef75a08c27fcc454cc231aeed4b4694b3"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "237267098785214e8843fccd3c4b46d9345157923ce668ffa28b7c8f92f8f005"
+        }
+      ],
+      "result": {
+        "goals": [],
+        "score": [
+          0,
+          0
+        ],
+        "shootout": [
+          2,
+          4
+        ]
+      },
+      "publication": {
+        "reloaded": true,
+        "save_sha256": "be9cc13481e44a9cfd420e983a608d9f8ccea82c755bda54cb5dac64650dc696",
+        "score_bytes": [
+          0,
+          0
+        ],
+        "venues": [
+          64,
+          129
+        ],
+        "winner": 112
+      },
+      "draw_count": 250273,
+      "draws_sha256": "a2f69acf0075f127bf3a04e157f724b0fe2a3140000332d5dc862d3756c6757e"
+    },
+    {
+      "id": "original-swap-first-two",
+      "rules": "original",
+      "parts": [
+        "Half",
+        "Pause",
+        "Half",
+        "ExtraFirst",
+        "ExtraSecond",
+        "ShootOut",
+        "Slot",
+        "Pause",
+        "Best"
+      ],
+      "pre_shootout_sha256": "7d0b3cc99b944efa559d0d1709f8e4aac2751bb44aa6274119ff911899df2ada",
+      "trace_sha256": "ebf558fb5ba6cb0091270acaa79c64e06e3afd0b2b223f2034208a487df58c12",
+      "order": [
+        {
+          "answer": "Down",
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "58d8cb7d059da2f327790fb5b788b158f2f64987b615f2ad06931247b0082c54"
+        },
+        {
+          "answer": "Return",
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "af2f1ef623499fd8e74041076ad72475c0f1fdd19a8c881c0b8eb5d761c22c4f"
+        },
+        {
+          "answer": "Up",
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "633c18f406a0587d10715289b3db08da24cfbdc5b40f8fc83d919c25aca53cce"
+        },
+        {
+          "answer": "Return",
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "af663f5e13b2eef7d3cb3b4a232f92a264f21aeed1a7fc53bccc30f447f471c8"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "6f148d32b70b6225113a0219e917ccd90de45068993d8d545662452968d163a9"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "f2ef3b7f5ae76940344f80a165ef19b6594e1bc96b84508812b900f1ce64adb7"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "77e786cd20f869d238bdd1862b35339fa40913abf5c87f872476751a20b4f72a"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "1889124a9c285883252ac29120aa6f74bf52bc5281c8721ce41a19d851b2ce25"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "4ed15c9877cf31f2ffc63d72478a74260f0bd6908c346dc2e6da4e45ff0c7a6b"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "bd63e2481dbf85bcc3861ae5fef4c4a7f2a7b502fd8693d910c3024d1065abc9"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "993542d79870345a737383e8db7c08dc4850957a96511008cb03c5d7555eff35"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "65fa1207496071952c6af7af672bb3dddd8ea944a2137c19008c2f41d96323cb"
+        }
+      ],
+      "result": {
+        "goals": [],
+        "score": [
+          0,
+          0
+        ],
+        "shootout": [
+          7,
+          8
+        ]
+      },
+      "publication": {
+        "reloaded": true,
+        "save_sha256": "7b748290118421afc2e325e529108f1cf5b05e43774a31964c9f8202cc7f0287",
+        "score_bytes": [
+          0,
+          0
+        ],
+        "venues": [
+          64,
+          129
+        ],
+        "winner": 112
+      },
+      "draw_count": 252581,
+      "draws_sha256": "5f2964124a2b9c7fcaa8261f76e85147f4fd2e95e59e5e1a6e8a7928ba01bf8c"
+    },
+    {
+      "id": "expanded-hold",
+      "rules": "expanded",
+      "parts": [
+        "Half",
+        "Pause",
+        "Half",
+        "ExtraFirst",
+        "ExtraSecond",
+        "ShootOut",
+        "Slot",
+        "Pause",
+        "Best"
+      ],
+      "pre_shootout_sha256": "a08e517d3966ff538c95f8da7212d4b2462047c416b9627d600efda48a7cde27",
+      "trace_sha256": "d25c097b70d114ea483aa8bad09795fec7c6230ee833f1891b0897b2bdf1c26a",
+      "order": [
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "58d8cb7d059da2f327790fb5b788b158f2f64987b615f2ad06931247b0082c54"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "558cb87991c692d0d55b296a96295603d8ec4c012b4734cc6cc2c1c832d36fc9"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "3320172bfb7a03ee290ee053250bebf7406be3dcc9a3990ac8e24982152dce91"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "8686402e4f25efef8cbd79408a58b1f2515a18bb5f343f36df54097b717e4bbf"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "fb8cddf90601450ab764c20c4bb93080a4c7a8d23f61c13e216c8269ed03a8c3"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "2a9d1ddd94e2e76af9cf0230b8fecef75ca45a99b05c9fba359c051d0c51fe94"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "9f87a4e82872e75bbd5e516b947a4d205ec9343ee5cc300ead80dad724c5ddf3"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "0054ca6e52fa1a6361f674a8a48b7058b84775e1c6666c95794f450c172f87ba"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "a5059e2067b1ff4591315e7b11bd913ef75a08c27fcc454cc231aeed4b4694b3"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "237267098785214e8843fccd3c4b46d9345157923ce668ffa28b7c8f92f8f005"
+        }
+      ],
+      "result": {
+        "goals": [],
+        "score": [
+          0,
+          0
+        ],
+        "shootout": [
+          3,
+          2
+        ]
+      },
+      "publication": {
+        "reloaded": true,
+        "save_sha256": "c2c6872d9394d2d484110f22f1671c7d8db21344a28a7c2aad65e1cd5e70e68a",
+        "score_bytes": [
+          0,
+          0
+        ],
+        "venues": [
+          128,
+          65
+        ],
+        "winner": 130
+      },
+      "draw_count": 235861,
+      "draws_sha256": "9f0f316b035a87a255b5f975b9708e143507580f0569e784a4917c3c5c224e28"
+    },
+    {
+      "id": "expanded-swap-first-two",
+      "rules": "expanded",
+      "parts": [
+        "Half",
+        "Pause",
+        "Half",
+        "ExtraFirst",
+        "ExtraSecond",
+        "ShootOut",
+        "Slot",
+        "Pause",
+        "Best"
+      ],
+      "pre_shootout_sha256": "a08e517d3966ff538c95f8da7212d4b2462047c416b9627d600efda48a7cde27",
+      "trace_sha256": "a075bef1d59cfaf9dce62add9e6d6de376ce7397c83cc0e85b87db7dcb041c84",
+      "order": [
+        {
+          "answer": "Down",
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "58d8cb7d059da2f327790fb5b788b158f2f64987b615f2ad06931247b0082c54"
+        },
+        {
+          "answer": "Return",
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "af2f1ef623499fd8e74041076ad72475c0f1fdd19a8c881c0b8eb5d761c22c4f"
+        },
+        {
+          "answer": "Up",
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "633c18f406a0587d10715289b3db08da24cfbdc5b40f8fc83d919c25aca53cce"
+        },
+        {
+          "answer": "Return",
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "af663f5e13b2eef7d3cb3b4a232f92a264f21aeed1a7fc53bccc30f447f471c8"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "6f148d32b70b6225113a0219e917ccd90de45068993d8d545662452968d163a9"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "f2ef3b7f5ae76940344f80a165ef19b6594e1bc96b84508812b900f1ce64adb7"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "77e786cd20f869d238bdd1862b35339fa40913abf5c87f872476751a20b4f72a"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "1889124a9c285883252ac29120aa6f74bf52bc5281c8721ce41a19d851b2ce25"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "4ed15c9877cf31f2ffc63d72478a74260f0bd6908c346dc2e6da4e45ff0c7a6b"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "bd63e2481dbf85bcc3861ae5fef4c4a7f2a7b502fd8693d910c3024d1065abc9"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "993542d79870345a737383e8db7c08dc4850957a96511008cb03c5d7555eff35"
+        },
+        {
+          "answer": null,
+          "remaining": 0,
+          "score": [
+            0,
+            0
+          ],
+          "screen_sha256": "65fa1207496071952c6af7af672bb3dddd8ea944a2137c19008c2f41d96323cb"
+        }
+      ],
+      "result": {
+        "goals": [],
+        "score": [
+          0,
+          0
+        ],
+        "shootout": [
+          2,
+          4
+        ]
+      },
+      "publication": {
+        "reloaded": true,
+        "save_sha256": "a061209e9d7d72c08fddace923b30e9e2de0c301795fa852fc02eb0f061608a4",
+        "score_bytes": [
+          0,
+          0
+        ],
+        "venues": [
+          64,
+          129
+        ],
+        "winner": 112
+      },
+      "draw_count": 235623,
+      "draws_sha256": "42d0027fae2d7c0322c782976f09c30c3f2640a5634c13eea388d41ad6f01578"
+    }
+  ]
+}
