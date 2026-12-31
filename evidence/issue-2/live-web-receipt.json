@@ -1,6 +1,6 @@
 {
-  "upstream": "2c9d78738830bba4231544adb20b36a5c2384563",
-  "engine_binary_sha256": "5b6e6613c312a828022c315cb34cd09697d69fab971e3ae293d3aea16727347a",
+  "upstream": "c65c0d184ca5655d20c7515def725a54e4b930a3",
+  "engine_binary_sha256": "4b0632a33998497cc10c87d0cf0555c673551e8ef1fbf3ccb8a9611330f7d064",
   "chromium": "156.0.8078.79",
   "route": "/",
   "fixture": "blackburn-psg",

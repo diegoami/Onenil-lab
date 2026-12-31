@@ -36,11 +36,11 @@ The policy can see only information available to a human in the same mode. No fu
 
 | Mode | Expected behaviour | Required boundary tests |
 | --- | --- | --- |
-| Original default | Derive the original allowance, eligible slots and timing from the engine’s tests. | Prove baseline parity with the option off. Never assume a fixed bench in the bot. |
+| Original 96 | Derive the original allowance, eligible slots and timing from the engine’s tests. | Select the original profile explicitly in desktop comparisons. Never assume a fixed bench in the bot. |
 | Expanded competitive | Five per side across the entire match, including extra time. Only the first six reserves are candidates, subject to eligibility. | Accept the fifth, reject the sixth, and carry the used count into extra time. Test each side independently. |
 | Expanded friendly | No numerical cap. All nine bench positions are available subject to eligibility. | Allow a legal sixth and all remaining eligible reserves. A substituted player cannot return. |
 
-The desktop option is `ONENIL_EXPANDED_SUBSTITUTIONS=1` and must be reapplied on resume. The web adapter must obtain the actual rule profile from the engine, validate it on reconnect and display it. Track eligible identities, pending and completed changes and remaining opportunities. Do not invent extra stoppage limits. Test a reduced bench, injury, red card, cancellation, duplicate acknowledgement and exhausted options. Confirm parity between watched and batch paths. Weigh fatigue, tactical benefit, injury risk and the cost of spending cover. Do not use every substitution by default.
+The upstream desktop launch now defaults to expanded substitutions. Set `ONENIL_EXPANDED_SUBSTITUTIONS=0` when launching or resuming an original-rules desktop comparison. The localhost web fixture explicitly uses original friendly rules. The web adapter must obtain the actual rule profile from the engine, validate it on reconnect and display it. Track eligible identities, pending and completed changes and remaining opportunities. Do not invent extra stoppage limits. Test a reduced bench, injury, red card, cancellation, duplicate acknowledgement and exhausted options. Confirm parity between watched and batch paths. Weigh fatigue, tactical benefit, injury risk and the cost of spending cover. Do not use every substitution by default. [Desktop default change](https://github.com/diegoami/onenil/pull/630) · [Local web fixture](evidence/issue-2/LIVE-WEB.md)
 
 ## How to measure Normal difficulty
 

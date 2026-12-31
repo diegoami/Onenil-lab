@@ -16,17 +16,17 @@ Both matches reached native return `0AB9:EBE2`. Wrong-side and repeated stale su
 
 `http://127.0.0.1:8041/` is the route when launched with `tools/play_live_watched.py`. The Python localhost host owns one shared exhibition and its managed Blackburn side. Rust prepares the first half, stops at the interval, applies the original bench transaction on the same image, and computes the remainder only after Continue. The browser renders reached projections and the effective XI. The earlier complete-match preview remains available through `tools/play_watched.py` and the quick viewer is on port 8040. This test establishes an interactive interval in one local fixture. No hosted route, multi-user sessions, broader tactics, other fixtures or expanded substitution support were verified. The exhibition ends at the match result and has no club week. [Earlier preview comparison](README.md) · [Desktop comparison](DESKTOP.md)
 
-The fixture reads pinned published fresh preparation, period support, interval support and factual club and player names. It uses no private saves or original assets. The host reports the original friendly rule profile and refuses to launch under `ONENIL_EXPANDED_SUBSTITUTIONS=1`. The expanded profile is a separate capability of the live season path. [Substitution rule audit](DESKTOP.md#substitution-profiles)
+The fixture reads pinned published fresh preparation, period support, interval support and factual club and player names. It uses no private saves or original assets. The host reports the original friendly rule profile and refuses to launch under `ONENIL_EXPANDED_SUBSTITUTIONS=1`. Expanded is the default for normal desktop launches since upstream PR #630. The combined revision passed the season tests for both profiles and the native desktop worker check, and reproduced the same Chromium match evidence. [Substitution rule audit](DESKTOP.md#substitution-profiles) · [Desktop default change](https://github.com/diegoami/onenil/pull/630)
 
 ## Reproduction
 
-Use Linux with a compatible Chromium executable, Python 3.12 or newer and Rust. Run the commands from `Onenil-lab` alongside a separate `onenil` checkout at `2c9d78738830bba4231544adb20b36a5c2384563`. The check starts and stops its own loopback server and compares both branches with the real release extension.
+Use Linux with a compatible Chromium executable, Python 3.12 or newer and Rust. Run the commands from `Onenil-lab` alongside a separate `onenil` checkout at `c65c0d184ca5655d20c7515def725a54e4b930a3`. The check starts and stops its own loopback server and compares both branches with the real release extension. [Upstream implementation](https://github.com/diegoami/onenil/pull/631)
 
 ```sh
 lab="$PWD"
 onenil="$(realpath ../onenil)"
 cd "$onenil"
-git checkout --detach 2c9d78738830bba4231544adb20b36a5c2384563
+git checkout --detach c65c0d184ca5655d20c7515def725a54e4b930a3
 python3 -m venv .cache/venv
 . .cache/venv/bin/activate
 python -m pip install maturin==1.16.0 playwright==1.62.0
