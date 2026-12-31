@@ -72,15 +72,17 @@ python headless/run.py scenario headless/debug-scenarios.json --case psg-late-le
   --upstream "$onenil" --debug > late-lead.json
 python headless/run.py scenario headless/debug-scenarios.json --case blackburn-injury \
   --upstream "$onenil" --debug > injury.json
-python headless/run.py scenario headless/debug-scenarios.json --case blackburn-dismissal   --upstream "$onenil" --debug > dismissal.json
-python headless/run.py scenario headless/debug-live.json --case synthetic-keeper-injury   --upstream "$onenil" --debug > keeper-injury.json
+python headless/run.py scenario headless/debug-scenarios.json --case blackburn-dismissal \
+  --upstream "$onenil" --debug > dismissal.json
+python headless/run.py scenario headless/debug-live.json --case synthetic-keeper-injury \
+  --upstream "$onenil" --debug > keeper-injury.json
 ```
 
 The `debug-halftime.json` manifest retains the first bilateral exchange
 checkpoint and its earlier engine pin. The setup, scenario and pilot manifests
 use the later setup and telemetry adapter. The live manifest pins the
-separate native-notice revision. The roles manifest pins the role and
-marking extension.
+separate native-notice revision. The roles manifest pins the role, marking
+and bench selection extension.
 
 Each case declares the fixture, rules and controller for both club IDs.
 A request supplies a unique action ID, club, phase, revision and a decision
@@ -94,6 +96,9 @@ edit into account.
 - `starter` selects the player for a starting slot from the eligible bench.
   The earlier setup manifest covers same-role choices. The roles revision also
   accepts an available outfield reserve into a different outfield role.
+- `reserve` selects an eligible member of the club squad outside the current
+  match bench for one of the allotted bench slots before kickoff. The profile
+  determines the resulting allowance.
 - `role` sets an available starting outfield player's current role before
   kickoff. The native engine rebuilds the shape.
 - `marking` selects an eligible opposing outfield player at setup or halftime.

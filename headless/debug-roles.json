@@ -1,6 +1,6 @@
 {
   "schema": "onenil-lab/debug-manifest/1",
-  "engine": "e693bc11c38882421f7c53752070d55410bae14a",
+  "engine": "81b7775a05001acb49e49cc26bed44594931ee44",
   "cases": [
     {
       "id": "roles-and-marking-130",
@@ -125,6 +125,36 @@
           }
         }
       ]
+    },
+    {
+      "id": "newcastle-reserve-setup",
+      "fixture": "newcastle-blackburn",
+      "rules": "expanded",
+      "start_seed": 18521,
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "requests": [],
+      "setup": [
+        {
+          "id": "match-reserve",
+          "decision": "newcastle-reserve-setup/setup/122",
+          "phase": "setup",
+          "revision": 0,
+          "club": 122,
+          "action": {
+            "type": "reserve",
+            "outgoing": 2437,
+            "incoming": 2431
+          }
+        }
+      ],
+      "expect": {
+        "kind": "selected-reserve",
+        "club": 122,
+        "player": 2431
+      }
     }
   ]
 }

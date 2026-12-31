@@ -181,12 +181,14 @@ class Decision:
 
     def apply(self, club, action):
         kind = action.get('type')
-        if ((kind, self.phase) in {('substitute', PHASE), ('starter', SETUP)} and
+        if ((kind, self.phase) in {('substitute', PHASE), ('starter', SETUP), ('reserve', SETUP)} and
                 set(action) == {'type', 'outgoing', 'incoming'} and
                 all(type(action[k]) is int and 1 <= action[k] <= 3920
                     for k in ('outgoing', 'incoming'))):
-            method = self.session.exchange if kind == 'substitute' else self.session.select_starter
-            return json.loads(method(club, action['outgoing'], action['incoming']))
+            method_name = {'substitute': 'exchange', 'starter': 'select_starter', 'reserve': 'select_reserve'}[kind]
+            method = getattr(self.session, method_name, None)
+            if method is not None:
+                return json.loads(method(club, action['outgoing'], action['incoming']))
         if (kind == 'role' and self.phase == SETUP and set(action) == {'type', 'player', 'role'}
                 and type(action['role']) is int and 1 <= action['role'] <= 13
                 and type(action['player']) is int and 1 <= action['player'] <= 3920
@@ -367,6 +369,16 @@ def verify_scenario(expect, frames, events, kickoff, clubs, readbacks):
     if expect is None:
         return None
     kind = expect['kind']
+    if kind == 'selected-reserve' and readbacks:
+        observed = []
+        for label, teams in (('kickoff', kickoff['teams']), ('first-live', readbacks[0]['teams'])):
+            side = next(t for t in teams if t['club'] == expect['club'])
+            reserve = next((p for p in side['bench'] if p['id'] == expect['player'] and p['eligible']), None)
+            if reserve is None:
+                break
+            observed.append({'phase': label, 'player': reserve, 'remaining': side['remaining']})
+        if len(observed) == 2:
+            return {'kind': kind, 'observed': observed}
     if kind == 'late-lead':
         side = clubs.index(expect['club'])
         for index, frame in enumerate(frames, 1):

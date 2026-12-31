@@ -4,7 +4,7 @@ Build a fair, beatable manager for a live web demo. Measure its decisions before
 
 [Plan and release checks](PLAN.md) · [Tracking issue](https://github.com/diegoami/Onenil-lab/issues/1) · [Goal2 planning prompt](GOAL2-PROMPT.md)
 
-**Phase A.** The [headless runner](headless/README.md) runs and replays the native Blackburn–PSG fixture from a batch manifest. It verifies the headless path against the [desktop baseline](evidence/issue-2/DESKTOP.md). Current work is the [runner and replay checks](https://github.com/diegoami/Onenil-lab/issues/4) and [either-side engine control](https://github.com/diegoami/Onenil-lab/issues/17). The [visible state and legal action contract](https://github.com/diegoami/Onenil-lab/issues/3) remains a dependency for connecting policy code.
+**Phase A.** The [headless runner](headless/README.md) runs and replays watched One-Nil matches from batch manifests. Local debug runs can script either club in the bundled friendly and competitive preparations. The [capability matrix](headless/CAPABILITIES.md) and [paired pilot](evidence/issue-22/README.md) record the verified controls. The [visible state and legal action contract](https://github.com/diegoami/Onenil-lab/issues/3) remains a dependency for connecting policy code.
 
 | Phase | Issue | Depends on |
 | --- | --- | --- |

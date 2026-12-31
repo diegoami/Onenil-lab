@@ -1,0 +1,31 @@
+# Live management verification
+
+The match-grade debug evidence covers original and expanded profiles, both
+clubs at halftime, native outfield injury and dismissal, a matched
+substitution-notice treatment, and a synthetic starting keeper injury.
+The match result is the Rust caller's native return. The defensive cases
+also cover stale, duplicate, unavailable and wrong-side requests, plus no
+re-entry.
+
+The Newcastle competitive fixture admitted five expanded changes on the
+chosen side and refused the sixth. An original-profile Newcastle keeper
+exchange spent the separate keeper allowance. At Blackburn's injury notice
+at frame 3532, the treatment admitted 2596 for 2591 in scene 11. Both runs
+reached the same notice prefix and ended 2–1. Blackburn's allowance dropped
+from seven to six. PSG's allowance remained five.
+
+The production season checks below were also run locally against authorized
+runtime inputs. The four T678 tests passed, including the 33 original
+allowance cases, five expanded competitive changes including the keeper,
+the nine-reserve friendly case and the watched computer benchmarks.
+The extra-time kickoff, kick-order screen and shootout engine tests passed.
+Those protocol tests exercise the production functions separately from
+the debug manifest routes. The input files stayed byte-identical.
+
+```sh
+cargo test --manifest-path season/Cargo.toml --release --locked --test t678_allowance -- --nocapture
+cargo test --manifest-path season/Cargo.toml --release --locked \
+  --test t174_extratime --test t204_order_screen --test t210_shootout
+```
+
+[Live notice and keeper evidence](live.json) · [Other scenarios](scenarios.json) · [Capability matrix](../../headless/CAPABILITIES.md)

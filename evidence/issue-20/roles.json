@@ -1,11 +1,11 @@
 {
   "provenance": {
     "blackburn-psg": {
-      "checkout": "e693bc11c38882421f7c53752070d55410bae14a",
-      "extension_sha256": "c7398d12eec37a094f103c1756e6948136fc10f04ced2ab42d08a9da3cf888ce",
+      "checkout": "81b7775a05001acb49e49cc26bed44594931ee44",
+      "extension_sha256": "f6f8b17e5b55412f3e11467b3e9de94912fd17a8a1de1b8cf5a4884021cd4511",
       "fixture_sha256": "22cb1c248240ea32317714fdf48ccff8146a06a308e2f38a1303a2ffdc2923ce",
       "runner_sha256": {
-        "debug.py": "4c008d27b494cac012ba8f9ba54e1dee5ed790b20774b39aa3fa25c8a50563a4",
+        "debug.py": "94f27ec733abd4228baef0ccf0264ce372221c9697e60e8a3029b17cce192204",
         "run.py": "c269fa74c759051f40b602ee67b6a348731587a6f7f20264843a6da9d556a506"
       },
       "source_files": {
@@ -13,10 +13,24 @@
         "engine/tests/fixtures/fresh_watched/incoming.json": "e47131f606129cdae8491f53465b6e5456da90c835b5402d4bf5d565657995bf",
         "engine/tests/fixtures/halftime_replacement/incoming.json": "7c2b1f6854f639f26f793ab90548f2be111846bd36e49f4f632eb025ac44dda4"
       },
-      "tree": "348ee42fc2012562761db1e559cf3e54e6767c0e"
+      "tree": "6923ecfa64cee681e2512e8882a28099847e34f8"
+    },
+    "newcastle-blackburn": {
+      "checkout": "81b7775a05001acb49e49cc26bed44594931ee44",
+      "extension_sha256": "f6f8b17e5b55412f3e11467b3e9de94912fd17a8a1de1b8cf5a4884021cd4511",
+      "fixture_sha256": "487e927d6153f6ffb1b4ec8553cc0a88f5b64f3ca42d1951a85033043cf972b9",
+      "runner_sha256": {
+        "debug.py": "94f27ec733abd4228baef0ccf0264ce372221c9697e60e8a3029b17cce192204",
+        "run.py": "c269fa74c759051f40b602ee67b6a348731587a6f7f20264843a6da9d556a506"
+      },
+      "source_files": {
+        "engine/tests/fixtures/league_preparation/admission.json": "299043edb15c57bca74b4f38c8deb4b827322b4714cd0ae3ca5a73943d4a6e0a",
+        "engine/tests/fixtures/league_watched/incoming.json": "da7d8e74d1f26d0b2282efff39e823b49fddfbafa33bfba3f788a5de903a74fb"
+      },
+      "tree": "6923ecfa64cee681e2512e8882a28099847e34f8"
     }
   },
-  "outcome_sha256": "06eecd07f257716b45fb9585058b0fd13f4cec02dd9c4e194c412ca2d4a99fcc",
+  "outcome_sha256": "accb973e393fd99da6e565c2cb7d7a842041157a9a408e36f02462a7588c6f8f",
   "cases": [
     {
       "id": "roles-and-marking-130",
@@ -333,7 +347,13 @@
             "revision": 0
           },
           "status": "accepted",
-          "effective": 1
+          "effective": {
+            "before": 2,
+            "club": 130,
+            "effective": 1,
+            "player": 2582,
+            "scene": 2
+          }
         },
         {
           "request": {
@@ -349,7 +369,13 @@
             "revision": 1
           },
           "status": "accepted",
-          "effective": 203
+          "effective": {
+            "before": 75,
+            "club": 130,
+            "effective": 203,
+            "enabled": true,
+            "item": 8
+          }
         },
         {
           "request": {
@@ -365,7 +391,12 @@
             "revision": 2
           },
           "status": "accepted",
-          "effective": 325
+          "effective": {
+            "club": 130,
+            "effective": 325,
+            "player": 2584,
+            "target": 325
+          }
         }
       ]
     },
@@ -704,7 +735,13 @@
             "revision": 0
           },
           "status": "accepted",
-          "effective": 5
+          "effective": {
+            "before": 2,
+            "club": 17,
+            "effective": 5,
+            "player": 323,
+            "scene": 16
+          }
         },
         {
           "request": {
@@ -720,7 +757,13 @@
             "revision": 1
           },
           "status": "accepted",
-          "effective": 97
+          "effective": {
+            "before": 225,
+            "club": 17,
+            "effective": 97,
+            "enabled": false,
+            "item": 8
+          }
         },
         {
           "request": {
@@ -736,7 +779,256 @@
             "revision": 2
           },
           "status": "accepted",
-          "effective": 2585
+          "effective": {
+            "club": 17,
+            "effective": 2585,
+            "player": 324,
+            "target": 2585
+          }
+        }
+      ]
+    },
+    {
+      "id": "newcastle-reserve-setup",
+      "status": "complete",
+      "fixture": "newcastle-blackburn",
+      "rules": {
+        "match_type": "competitive",
+        "profile": "expanded"
+      },
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "club_order": [
+        122,
+        130
+      ],
+      "prefix_sha256": "33f58004eada25fb8a6137d2051063d1b73fe6ddb6eb3b8c4f2d94e93efeea8c",
+      "native_trace_sha256": "44e7f6f3e336b9ab35186a4b8d868f02453ab9bb619e24b7c20857303329b611",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1789,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "first_resumed": {
+        "frame": 1790,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "full_time": {
+        "frame": 3828,
+        "minute": 91,
+        "score": [
+          1,
+          2
+        ]
+      },
+      "before": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "122": 4,
+          "130": 1
+        },
+        "official_on_target_attempts": {
+          "122": 2,
+          "130": 1
+        },
+        "shot_commentary_events": {
+          "122": 4,
+          "130": 1
+        },
+        "substitution_events": [
+          {
+            "club": 122,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 69,
+            "player": 2431,
+            "secondary": 2436,
+            "tick": 2827
+          }
+        ]
+      },
+      "scenario": {
+        "kind": "selected-reserve",
+        "observed": [
+          {
+            "phase": "kickoff",
+            "player": {
+              "club_role": 13,
+              "eligible": true,
+              "fitness": 23,
+              "id": 2431,
+              "instructions": 0,
+              "role": 13,
+              "status": 0
+            },
+            "remaining": 5
+          },
+          {
+            "phase": "first-live",
+            "player": {
+              "club_role": 13,
+              "eligible": true,
+              "fitness": 23,
+              "id": 2431,
+              "instructions": 0,
+              "role": 13,
+              "status": 0
+            },
+            "remaining": 5
+          }
+        ]
+      },
+      "setup_effective": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "setup_actions": [
+        {
+          "request": {
+            "action": {
+              "incoming": 2431,
+              "outgoing": 2437,
+              "type": "reserve"
+            },
+            "club": 122,
+            "decision": "newcastle-reserve-setup/setup/122",
+            "id": "match-reserve",
+            "phase": "setup",
+            "revision": 0
+          },
+          "status": "accepted",
+          "effective": {
+            "club": 122,
+            "incoming": 2431,
+            "outgoing": 2437,
+            "remaining": 5,
+            "slot": 17
+          }
         }
       ]
     }
