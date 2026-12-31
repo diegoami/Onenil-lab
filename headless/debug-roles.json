@@ -1,0 +1,130 @@
+{
+  "schema": "onenil-lab/debug-manifest/1",
+  "engine": "e693bc11c38882421f7c53752070d55410bae14a",
+  "cases": [
+    {
+      "id": "roles-and-marking-130",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "start_seed": 49333,
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "setup": [
+        {
+          "id": "setup-0",
+          "decision": "roles-and-marking-130/setup/130",
+          "phase": "setup",
+          "club": 130,
+          "revision": 0,
+          "action": {
+            "type": "role",
+            "player": 2582,
+            "role": 1
+          }
+        },
+        {
+          "id": "setup-1",
+          "decision": "roles-and-marking-130/setup/130",
+          "phase": "setup",
+          "club": 130,
+          "revision": 1,
+          "action": {
+            "type": "team-instruction",
+            "item": 8,
+            "enabled": true
+          }
+        },
+        {
+          "id": "setup-2",
+          "decision": "roles-and-marking-130/setup/130",
+          "phase": "setup",
+          "club": 130,
+          "revision": 2,
+          "action": {
+            "type": "marking",
+            "player": 2584,
+            "target": 325
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "protect-zone",
+          "decision": "roles-and-marking-130/half-time/130",
+          "phase": "half-time",
+          "club": 130,
+          "revision": 0,
+          "action": {
+            "type": "marking",
+            "player": 2584,
+            "target": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "roles-and-marking-17",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "start_seed": 49333,
+      "controllers": {
+        "130": "native",
+        "17": "script"
+      },
+      "setup": [
+        {
+          "id": "setup-0",
+          "decision": "roles-and-marking-17/setup/17",
+          "phase": "setup",
+          "club": 17,
+          "revision": 0,
+          "action": {
+            "type": "role",
+            "player": 323,
+            "role": 5
+          }
+        },
+        {
+          "id": "setup-1",
+          "decision": "roles-and-marking-17/setup/17",
+          "phase": "setup",
+          "club": 17,
+          "revision": 1,
+          "action": {
+            "type": "team-instruction",
+            "item": 8,
+            "enabled": false
+          }
+        },
+        {
+          "id": "setup-2",
+          "decision": "roles-and-marking-17/setup/17",
+          "phase": "setup",
+          "club": 17,
+          "revision": 2,
+          "action": {
+            "type": "marking",
+            "player": 324,
+            "target": 2585
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "protect-zone",
+          "decision": "roles-and-marking-17/half-time/17",
+          "phase": "half-time",
+          "club": 17,
+          "revision": 0,
+          "action": {
+            "type": "marking",
+            "player": 324,
+            "target": 0
+          }
+        }
+      ]
+    }
+  ]
+}

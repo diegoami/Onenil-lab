@@ -1,0 +1,744 @@
+{
+  "provenance": {
+    "blackburn-psg": {
+      "checkout": "e693bc11c38882421f7c53752070d55410bae14a",
+      "extension_sha256": "c7398d12eec37a094f103c1756e6948136fc10f04ced2ab42d08a9da3cf888ce",
+      "fixture_sha256": "22cb1c248240ea32317714fdf48ccff8146a06a308e2f38a1303a2ffdc2923ce",
+      "runner_sha256": {
+        "debug.py": "4c008d27b494cac012ba8f9ba54e1dee5ed790b20774b39aa3fa25c8a50563a4",
+        "run.py": "c269fa74c759051f40b602ee67b6a348731587a6f7f20264843a6da9d556a506"
+      },
+      "source_files": {
+        "engine/tests/fixtures/fresh_preparation/admission.json": "a8ae81c300a36835d3554687ef7ef87d12f4b563d560ec85f77a6e5abb9ecdad",
+        "engine/tests/fixtures/fresh_watched/incoming.json": "e47131f606129cdae8491f53465b6e5456da90c835b5402d4bf5d565657995bf",
+        "engine/tests/fixtures/halftime_replacement/incoming.json": "7c2b1f6854f639f26f793ab90548f2be111846bd36e49f4f632eb025ac44dda4"
+      },
+      "tree": "348ee42fc2012562761db1e559cf3e54e6767c0e"
+    }
+  },
+  "outcome_sha256": "06eecd07f257716b45fb9585058b0fd13f4cec02dd9c4e194c412ca2d4a99fcc",
+  "cases": [
+    {
+      "id": "roles-and-marking-130",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "89a018f11aa717d5f1185ff877317c594857204da993a67f23dfea2f3b8b7092",
+      "native_trace_sha256": "4da019f8d914c75b2edbb7a4ff94999329f59e5c037c536335aa7504d264c469",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1876,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "first_resumed": {
+        "frame": 1877,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "full_time": {
+        "frame": 3916,
+        "minute": 91,
+        "score": [
+          2,
+          1
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "player": 2584,
+              "target": 0,
+              "type": "marking"
+            },
+            "club": 130,
+            "decision": "roles-and-marking-130/half-time/130",
+            "id": "protect-zone",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 130,
+            "effective": 0,
+            "player": 2584,
+            "target": 0
+          }
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 6,
+          "17": 5
+        },
+        "official_on_target_attempts": {
+          "130": 5,
+          "17": 2
+        },
+        "shot_commentary_events": {
+          "130": 6,
+          "17": 5
+        },
+        "substitution_events": []
+      },
+      "tactical_lifetime": [
+        {
+          "expected": 1,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 1
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 1
+            },
+            {
+              "matches": true,
+              "readback": "frame-1877",
+              "value": 1
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 1
+            }
+          ],
+          "request": "setup-0"
+        },
+        {
+          "expected": 128,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 128
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 128
+            },
+            {
+              "matches": true,
+              "readback": "frame-1877",
+              "value": 128
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 128
+            }
+          ],
+          "request": "setup-1"
+        },
+        {
+          "expected": 325,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 325
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 325
+            },
+            {
+              "matches": false,
+              "readback": "frame-1877",
+              "value": 0
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "setup-2"
+        },
+        {
+          "expected": 0,
+          "phase": "half-time",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1877",
+              "value": 0
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "protect-zone"
+        }
+      ],
+      "setup_effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "setup_actions": [
+        {
+          "request": {
+            "action": {
+              "player": 2582,
+              "role": 1,
+              "type": "role"
+            },
+            "club": 130,
+            "decision": "roles-and-marking-130/setup/130",
+            "id": "setup-0",
+            "phase": "setup",
+            "revision": 0
+          },
+          "status": "accepted",
+          "effective": 1
+        },
+        {
+          "request": {
+            "action": {
+              "enabled": true,
+              "item": 8,
+              "type": "team-instruction"
+            },
+            "club": 130,
+            "decision": "roles-and-marking-130/setup/130",
+            "id": "setup-1",
+            "phase": "setup",
+            "revision": 1
+          },
+          "status": "accepted",
+          "effective": 203
+        },
+        {
+          "request": {
+            "action": {
+              "player": 2584,
+              "target": 325,
+              "type": "marking"
+            },
+            "club": 130,
+            "decision": "roles-and-marking-130/setup/130",
+            "id": "setup-2",
+            "phase": "setup",
+            "revision": 2
+          },
+          "status": "accepted",
+          "effective": 325
+        }
+      ]
+    },
+    {
+      "id": "roles-and-marking-17",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "native",
+        "17": "script"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "97814acb98059da6b2eace2b36453066682803d48b6c42bc8c851b3f2e33811b",
+      "native_trace_sha256": "692162c225bb7df08c2406dd74aeff7a9f971a9290d8a4e359d41580064ed9b5",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1919,
+        "minute": 46,
+        "score": [
+          1,
+          0
+        ]
+      },
+      "first_resumed": {
+        "frame": 1920,
+        "minute": 46,
+        "score": [
+          1,
+          0
+        ]
+      },
+      "full_time": {
+        "frame": 4016,
+        "minute": 92,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            324,
+            325,
+            323,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            324,
+            325,
+            323,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "player": 324,
+              "target": 0,
+              "type": "marking"
+            },
+            "club": 17,
+            "decision": "roles-and-marking-17/half-time/17",
+            "id": "protect-zone",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 17,
+            "effective": 0,
+            "player": 324,
+            "target": 0
+          }
+        }
+      ],
+      "observations": {
+        "booking_events": [
+          {
+            "club": 17,
+            "code": 50,
+            "kind": "booking",
+            "minute": 15,
+            "player": 326,
+            "secondary": 331,
+            "tick": 715
+          }
+        ],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 5,
+          "17": 3
+        },
+        "official_on_target_attempts": {
+          "130": 4,
+          "17": 1
+        },
+        "shot_commentary_events": {
+          "130": 5,
+          "17": 3
+        },
+        "substitution_events": [
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 82,
+            "player": 337,
+            "secondary": 325,
+            "tick": 3521
+          }
+        ]
+      },
+      "tactical_lifetime": [
+        {
+          "expected": 5,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 5
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 5
+            },
+            {
+              "matches": true,
+              "readback": "frame-1920",
+              "value": 5
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 4
+            }
+          ],
+          "request": "setup-0"
+        },
+        {
+          "expected": 0,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 0
+            },
+            {
+              "matches": false,
+              "readback": "half-time",
+              "value": 128
+            },
+            {
+              "matches": false,
+              "readback": "frame-1920",
+              "value": 128
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 128
+            }
+          ],
+          "request": "setup-1"
+        },
+        {
+          "expected": 2585,
+          "phase": "setup",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1",
+              "value": 2585
+            },
+            {
+              "matches": true,
+              "readback": "half-time",
+              "value": 2585
+            },
+            {
+              "matches": false,
+              "readback": "frame-1920",
+              "value": 0
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "setup-2"
+        },
+        {
+          "expected": 0,
+          "phase": "half-time",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1920",
+              "value": 0
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "protect-zone"
+        }
+      ],
+      "setup_effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            324,
+            325,
+            323,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "setup_actions": [
+        {
+          "request": {
+            "action": {
+              "player": 323,
+              "role": 5,
+              "type": "role"
+            },
+            "club": 17,
+            "decision": "roles-and-marking-17/setup/17",
+            "id": "setup-0",
+            "phase": "setup",
+            "revision": 0
+          },
+          "status": "accepted",
+          "effective": 5
+        },
+        {
+          "request": {
+            "action": {
+              "enabled": false,
+              "item": 8,
+              "type": "team-instruction"
+            },
+            "club": 17,
+            "decision": "roles-and-marking-17/setup/17",
+            "id": "setup-1",
+            "phase": "setup",
+            "revision": 1
+          },
+          "status": "accepted",
+          "effective": 97
+        },
+        {
+          "request": {
+            "action": {
+              "player": 324,
+              "target": 2585,
+              "type": "marking"
+            },
+            "club": 17,
+            "decision": "roles-and-marking-17/setup/17",
+            "id": "setup-2",
+            "phase": "setup",
+            "revision": 2
+          },
+          "status": "accepted",
+          "effective": 2585
+        }
+      ]
+    }
+  ]
+}

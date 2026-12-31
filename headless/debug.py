@@ -61,7 +61,7 @@ def validate(manifest):
                     and case['controllers'].get(str(fixed['club'])) == 'script'
                     and fixed['window'] == ['setup', 'native-return']
                     and fixed['stops'] == [SETUP, PHASE]
-                    and fixed['action'].get('type') in {'team-instruction', 'player-instruction'},
+                    and fixed['action'].get('type') in {'team-instruction', 'player-instruction', 'marking'},
                     'Fixed settings require a scripted club, a match window and both supported stops')
 
 
@@ -187,6 +187,16 @@ class Decision:
                     for k in ('outgoing', 'incoming'))):
             method = self.session.exchange if kind == 'substitute' else self.session.select_starter
             return json.loads(method(club, action['outgoing'], action['incoming']))
+        if (kind == 'role' and self.phase == SETUP and set(action) == {'type', 'player', 'role'}
+                and type(action['role']) is int and 1 <= action['role'] <= 13
+                and type(action['player']) is int and 1 <= action['player'] <= 3920
+                and hasattr(self.session, 'set_starting_role')):
+            return json.loads(self.session.set_starting_role(club, action['player'], action['role']))
+        if (kind == 'marking' and set(action) == {'type', 'player', 'target'}
+                and type(action['player']) is int and 1 <= action['player'] <= 3920
+                and (action['target'] is None or type(action['target']) is int and 0 <= action['target'] <= 3920)
+                and hasattr(self.session, 'set_marking')):
+            return json.loads(self.session.set_marking(club, action['player'], action['target']))
         if (kind == 'team-instruction' and
                 set(action) == {'type', 'item', 'enabled'} and
                 type(action['item']) is int and 1 <= action['item'] <= 8 and
@@ -387,14 +397,15 @@ def tactical_lifetime(setup, interval, pause, packet):
         for entry in entries:
             request = entry['request']
             if entry['status'] != 'accepted' or request['action']['type'] not in {
-                'team-instruction', 'player-instruction'
+                'team-instruction', 'player-instruction', 'role', 'marking'
             }:
                 continue
             action = request['action']
             applied = entry['applied']
-            bit = 1 << (action['item'] - 1)
+            bit = 1 << (action.get('item', 1) - 1)
             mask = bit if action['type'] == 'team-instruction' else bit | (bit << 4)
-            expected = applied['effective'] & mask
+            expected = (applied['effective'] if action['type'] in {'role', 'marking'}
+                        else applied['effective'] & mask)
             timeline = []
             if phase == SETUP:
                 timeline += [(f'frame-{r["tick"]}', r['teams']) for r in early]
@@ -408,6 +419,14 @@ def tactical_lifetime(setup, interval, pause, packet):
                 team = next(t for t in teams if t['club'] == request['club'])
                 if action['type'] == 'team-instruction':
                     current = team['team_instructions'] & mask
+                elif action['type'] in {'role', 'marking'}:
+                    player = next((p for p in team['xi'] if p['live_player'] == action['player']), None)
+                    if player is None:
+                        current = None
+                    elif action['type'] == 'role':
+                        current = player['selection']['role']
+                    else:
+                        current = player['marking_target']
                 else:
                     lineup = [p['selection'] for p in team['xi']] + team['bench']
                     player = next((p for p in lineup if p['id'] == action['player']), None)

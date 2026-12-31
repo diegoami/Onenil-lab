@@ -67,6 +67,7 @@ python headless/run.py batch headless/debug-pilot.json --upstream "$onenil" --de
 python headless/run.py replay pilot.json --upstream "$onenil" --debug > replay.json
 python headless/run.py batch headless/debug-setup.json --upstream "$onenil" --debug > setup.json
 python headless/run.py batch headless/debug-live.json --upstream "$onenil" --debug > live.json
+python headless/run.py batch headless/debug-roles.json --upstream "$onenil" --debug > roles.json
 python headless/run.py scenario headless/debug-scenarios.json --case psg-late-lead \
   --upstream "$onenil" --debug > late-lead.json
 python headless/run.py scenario headless/debug-scenarios.json --case blackburn-injury \
@@ -78,7 +79,8 @@ python headless/run.py scenario headless/debug-live.json --case synthetic-keeper
 The `debug-halftime.json` manifest retains the first bilateral exchange
 checkpoint and its earlier engine pin. The setup, scenario and pilot manifests
 use the later setup and telemetry adapter. The live manifest pins the
-separate native-notice revision.
+separate native-notice revision. The roles manifest pins the role and
+marking extension.
 
 Each case declares the fixture, rules and controller for both club IDs.
 A request supplies a unique action ID, club, phase, revision and a decision
@@ -89,7 +91,14 @@ native-controlled club is refused. Requests at a stop are applied in manifest
 order, and each eligible bench and allowance read takes the previous accepted
 edit into account.
 
-- `starter` exchanges two available players of the same role at setup.
+- `starter` selects the player for a starting slot from the eligible bench.
+  The earlier setup manifest covers same-role choices. The roles revision also
+  accepts an available outfield reserve into a different outfield role.
+- `role` sets an available starting outfield player's current role before
+  kickoff. The native engine rebuilds the shape.
+- `marking` selects an eligible opposing outfield player at setup or halftime.
+  A target of zero protects a zone and null follows the team. Team instruction
+  row 8 selects zonal or man-to-man marking.
 - `substitute` exchanges an occupied live slot with a legal reserve at halftime.
 - `team-instruction` takes the native instruction row and an on or off value
   at setup or halftime.
