@@ -1,0 +1,486 @@
+{
+  "schema": "onenil-lab/debug-manifest/1",
+  "engine": "08c9de98fa836da3b679b56cdb852b14d303f2a5",
+  "cases": [
+    {
+      "id": "blackburn-psg-130-hold",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "blackburn-psg-130-hold/half-time/130",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "hold"
+          }
+        }
+      ],
+      "pair": {
+        "club": 130,
+        "arm": "hold"
+      }
+    },
+    {
+      "id": "blackburn-psg-130-personnel",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "blackburn-psg-130-personnel/half-time/130",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2582,
+            "incoming": 2592
+          }
+        }
+      ],
+      "pair": {
+        "club": 130,
+        "arm": "personnel"
+      }
+    },
+    {
+      "id": "blackburn-psg-17-hold",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "native",
+        "17": "script"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "blackburn-psg-17-hold/half-time/17",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 17,
+          "action": {
+            "type": "hold"
+          }
+        }
+      ],
+      "pair": {
+        "club": 17,
+        "arm": "hold"
+      }
+    },
+    {
+      "id": "blackburn-psg-17-personnel",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "native",
+        "17": "script"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "blackburn-psg-17-personnel/half-time/17",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 17,
+          "action": {
+            "type": "substitute",
+            "outgoing": 323,
+            "incoming": 335
+          }
+        }
+      ],
+      "pair": {
+        "club": 17,
+        "arm": "personnel"
+      }
+    },
+    {
+      "id": "newcastle-blackburn-122-hold",
+      "fixture": "newcastle-blackburn",
+      "rules": "expanded",
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "newcastle-blackburn-122-hold/half-time/122",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 122,
+          "action": {
+            "type": "hold"
+          }
+        }
+      ],
+      "pair": {
+        "club": 122,
+        "arm": "hold"
+      }
+    },
+    {
+      "id": "newcastle-blackburn-122-personnel",
+      "fixture": "newcastle-blackburn",
+      "rules": "expanded",
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "newcastle-blackburn-122-personnel/half-time/122",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2435,
+            "incoming": 2423
+          }
+        }
+      ],
+      "pair": {
+        "club": 122,
+        "arm": "personnel"
+      }
+    },
+    {
+      "id": "newcastle-blackburn-130-hold",
+      "fixture": "newcastle-blackburn",
+      "rules": "expanded",
+      "controllers": {
+        "122": "native",
+        "130": "script"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "newcastle-blackburn-130-hold/half-time/130",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "hold"
+          }
+        }
+      ],
+      "pair": {
+        "club": 130,
+        "arm": "hold"
+      }
+    },
+    {
+      "id": "newcastle-blackburn-130-personnel",
+      "fixture": "newcastle-blackburn",
+      "rules": "expanded",
+      "controllers": {
+        "122": "native",
+        "130": "script"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "newcastle-blackburn-130-personnel/half-time/130",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2591,
+            "incoming": 2596
+          }
+        }
+      ],
+      "pair": {
+        "club": 130,
+        "arm": "personnel"
+      }
+    },
+    {
+      "id": "blackburn-psg-130-tactic",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "requests": [
+        {
+          "id": "tactic",
+          "decision": "blackburn-psg-130-tactic/half-time/130",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "player-instruction",
+            "player": 2584,
+            "item": 3,
+            "value": true
+          }
+        }
+      ],
+      "pair": {
+        "club": 130,
+        "arm": "tactic"
+      }
+    },
+    {
+      "id": "blackburn-psg-130-combined",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "requests": [
+        {
+          "id": "tactic",
+          "decision": "blackburn-psg-130-combined/half-time/130",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "player-instruction",
+            "player": 2584,
+            "item": 3,
+            "value": true
+          }
+        },
+        {
+          "id": "personnel",
+          "decision": "blackburn-psg-130-combined/half-time/130",
+          "phase": "half-time",
+          "revision": 1,
+          "club": 130,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2582,
+            "incoming": 2592
+          }
+        }
+      ],
+      "pair": {
+        "club": 130,
+        "arm": "combined"
+      }
+    },
+    {
+      "id": "blackburn-psg-17-tactic",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "native",
+        "17": "script"
+      },
+      "requests": [
+        {
+          "id": "tactic",
+          "decision": "blackburn-psg-17-tactic/half-time/17",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 17,
+          "action": {
+            "type": "player-instruction",
+            "player": 324,
+            "item": 3,
+            "value": true
+          }
+        }
+      ],
+      "pair": {
+        "club": 17,
+        "arm": "tactic"
+      }
+    },
+    {
+      "id": "blackburn-psg-17-combined",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "native",
+        "17": "script"
+      },
+      "requests": [
+        {
+          "id": "tactic",
+          "decision": "blackburn-psg-17-combined/half-time/17",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 17,
+          "action": {
+            "type": "player-instruction",
+            "player": 324,
+            "item": 3,
+            "value": true
+          }
+        },
+        {
+          "id": "personnel",
+          "decision": "blackburn-psg-17-combined/half-time/17",
+          "phase": "half-time",
+          "revision": 1,
+          "club": 17,
+          "action": {
+            "type": "substitute",
+            "outgoing": 323,
+            "incoming": 335
+          }
+        }
+      ],
+      "pair": {
+        "club": 17,
+        "arm": "combined"
+      }
+    },
+    {
+      "id": "newcastle-blackburn-122-tactic",
+      "fixture": "newcastle-blackburn",
+      "rules": "expanded",
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "requests": [
+        {
+          "id": "tactic",
+          "decision": "newcastle-blackburn-122-tactic/half-time/122",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 122,
+          "action": {
+            "type": "player-instruction",
+            "player": 2426,
+            "item": 3,
+            "value": true
+          }
+        }
+      ],
+      "pair": {
+        "club": 122,
+        "arm": "tactic"
+      }
+    },
+    {
+      "id": "newcastle-blackburn-122-combined",
+      "fixture": "newcastle-blackburn",
+      "rules": "expanded",
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "requests": [
+        {
+          "id": "tactic",
+          "decision": "newcastle-blackburn-122-combined/half-time/122",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 122,
+          "action": {
+            "type": "player-instruction",
+            "player": 2426,
+            "item": 3,
+            "value": true
+          }
+        },
+        {
+          "id": "personnel",
+          "decision": "newcastle-blackburn-122-combined/half-time/122",
+          "phase": "half-time",
+          "revision": 1,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2435,
+            "incoming": 2423
+          }
+        }
+      ],
+      "pair": {
+        "club": 122,
+        "arm": "combined"
+      }
+    },
+    {
+      "id": "newcastle-blackburn-130-tactic",
+      "fixture": "newcastle-blackburn",
+      "rules": "expanded",
+      "controllers": {
+        "122": "native",
+        "130": "script"
+      },
+      "requests": [
+        {
+          "id": "tactic",
+          "decision": "newcastle-blackburn-130-tactic/half-time/130",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "player-instruction",
+            "player": 2585,
+            "item": 3,
+            "value": true
+          }
+        }
+      ],
+      "pair": {
+        "club": 130,
+        "arm": "tactic"
+      }
+    },
+    {
+      "id": "newcastle-blackburn-130-combined",
+      "fixture": "newcastle-blackburn",
+      "rules": "expanded",
+      "controllers": {
+        "122": "native",
+        "130": "script"
+      },
+      "requests": [
+        {
+          "id": "tactic",
+          "decision": "newcastle-blackburn-130-combined/half-time/130",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "player-instruction",
+            "player": 2585,
+            "item": 3,
+            "value": true
+          }
+        },
+        {
+          "id": "personnel",
+          "decision": "newcastle-blackburn-130-combined/half-time/130",
+          "phase": "half-time",
+          "revision": 1,
+          "club": 130,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2591,
+            "incoming": 2596
+          }
+        }
+      ],
+      "pair": {
+        "club": 130,
+        "arm": "combined"
+      }
+    }
+  ]
+}

@@ -53,3 +53,58 @@ A case that submits a wrong-side action, wrong phase, stale revision, unavailabl
 - The bundled fixture runs the original friendly profile and admits one verified Blackburn substitution. The runner rejects an unsupported profile before kickoff and a PSG request at the decision boundary. The manifest is an experiment script. The policy-facing contract in #3 and authority for either side in #17 are open. [Lab #3](https://github.com/diegoami/Onenil-lab/issues/3) · [Lab #17](https://github.com/diegoami/Onenil-lab/issues/17)
 - Both sides’ visible event logs are recorded. Shot commentary, bookings and dismissals are marked by native event type. The scripted exchange is recorded in the native interval acknowledgement even when the commentary does not announce it. Official attempts and on-target counts are `null`. The prepared API supplies instruction bytes only for the two managed bench-screen players at halftime.
 - The upstream T678 season allowance tests returned early because no original files were present. Enabling Watch match in the existing synthetic short-match witness stopped in the native driver at `0AB9:7C3F` on a missing data byte before halftime. The upstream dependency tracks a self-contained watched-season fixture, either-side controls and an expanded-rules run. [Upstream #632](https://github.com/diegoami/onenil/issues/632)
+
+## Local debug runs
+
+Use the engine revision from the manifest you select. Build the Python
+extension from that checkout with the same `maturin develop` command above.
+The debug command checks the full commit and the checkout status and hashes
+the fixture inputs and loaded extension. Each case opens a fresh Rust session
+in a separate process.
+
+```sh
+python headless/run.py batch headless/debug-pilot.json --upstream "$onenil" --debug > pilot.json
+python headless/run.py replay pilot.json --upstream "$onenil" --debug > replay.json
+python headless/run.py batch headless/debug-setup.json --upstream "$onenil" --debug > setup.json
+python headless/run.py scenario headless/debug-scenarios.json --case psg-late-lead \
+  --upstream "$onenil" --debug > late-lead.json
+python headless/run.py scenario headless/debug-scenarios.json --case blackburn-injury \
+  --upstream "$onenil" --debug > injury.json
+```
+
+The `debug-halftime.json` manifest retains the first bilateral exchange
+checkpoint and its earlier engine pin. The setup, scenario and pilot manifests
+use the later setup and telemetry adapter.
+
+Each case declares the fixture, rules and controller for both club IDs.
+A request supplies a unique action ID, club, phase, revision and a decision
+ID in the form `case-id/phase/club-id`. Setup and halftime have independent
+revisions starting at zero. Accepted actions advance only that club's
+revision. A hold closes that club's decision. A scripted request targeting a
+native-controlled club is refused. Requests at a stop are applied in manifest
+order, and each eligible bench and allowance read takes the previous accepted
+edit into account.
+
+- `starter` exchanges two available players of the same role at setup.
+- `substitute` exchanges an occupied live slot with a legal reserve at halftime.
+- `team-instruction` takes the native instruction row and an on or off value
+  at setup or halftime.
+- `player-instruction` takes a stable player ID, an instruction row and true,
+  false or null. Null follows the team. The receipt samples the effective
+  setting during play and records where the observed value differs.
+- `fixed` applies a desired setting after explicit requests at each declared
+  legal stop. The engine is free to change the value between those stops.
+
+The timeout defaults to 180 seconds per case. A timed-out process is killed
+and the case remains in the output with status `timeout`. An abnormal exit
+is reported as `worker-lost`. Replay verifies the semantic outcome and
+comparison. To retry a failed case from its pinned start, use the same
+scenario command and write the new receipt to a separate file.
+
+The paired pilot compares the full result in club-relative score order,
+verifies identical reached prefixes and reports the first divergent block of
+128 post-interval draws. Uncertainty uses one mean per fixture start,
+averaging the reversed assignments within that start. A two-start standard
+error is descriptive evidence for the harness.
+
+[Capability matrix](CAPABILITIES.md) · [Halftime evidence](../evidence/issue-17/README.md)

@@ -1,0 +1,141 @@
+{
+  "schema": "onenil-lab/debug-manifest/1",
+  "engine": "08c9de98fa836da3b679b56cdb852b14d303f2a5",
+  "cases": [
+    {
+      "id": "psg-late-lead",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "native",
+        "17": "native"
+      },
+      "requests": [],
+      "expect": {
+        "kind": "late-lead",
+        "minute": 75,
+        "club": 17
+      }
+    },
+    {
+      "id": "blackburn-injury",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "native",
+        "17": "native"
+      },
+      "requests": [],
+      "start_seed": 17,
+      "expect": {
+        "kind": "injury"
+      }
+    },
+    {
+      "id": "original-keeper-cover",
+      "fixture": "newcastle-blackburn",
+      "rules": "original",
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "requests": [
+        {
+          "id": "edit",
+          "decision": "original-keeper-cover/half-time/122",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2438,
+            "incoming": 2421
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded-competitive-limit",
+      "fixture": "newcastle-blackburn",
+      "rules": "expanded",
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "requests": [
+        {
+          "id": "sub-1",
+          "decision": "expanded-competitive-limit/half-time/122",
+          "phase": "half-time",
+          "revision": 0,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2438,
+            "incoming": 2421
+          }
+        },
+        {
+          "id": "sub-2",
+          "decision": "expanded-competitive-limit/half-time/122",
+          "phase": "half-time",
+          "revision": 1,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2435,
+            "incoming": 2423
+          }
+        },
+        {
+          "id": "sub-3",
+          "decision": "expanded-competitive-limit/half-time/122",
+          "phase": "half-time",
+          "revision": 2,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2426,
+            "incoming": 2434
+          }
+        },
+        {
+          "id": "sub-4",
+          "decision": "expanded-competitive-limit/half-time/122",
+          "phase": "half-time",
+          "revision": 3,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2428,
+            "incoming": 2432
+          }
+        },
+        {
+          "id": "sub-5",
+          "decision": "expanded-competitive-limit/half-time/122",
+          "phase": "half-time",
+          "revision": 4,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2429,
+            "incoming": 2433
+          }
+        },
+        {
+          "id": "sub-6",
+          "decision": "expanded-competitive-limit/half-time/122",
+          "phase": "half-time",
+          "revision": 5,
+          "club": 122,
+          "action": {
+            "type": "substitute",
+            "outgoing": 2425,
+            "incoming": 2437
+          }
+        }
+      ]
+    }
+  ]
+}

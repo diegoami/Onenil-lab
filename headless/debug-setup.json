@@ -1,0 +1,144 @@
+{
+  "schema": "onenil-lab/debug-manifest/1",
+  "engine": "08c9de98fa836da3b679b56cdb852b14d303f2a5",
+  "cases": [
+    {
+      "id": "both-native",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "native",
+        "17": "native"
+      },
+      "requests": []
+    },
+    {
+      "id": "setup-130",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "requests": [],
+      "setup": [
+        {
+          "id": "edit",
+          "decision": "setup-130/setup/130",
+          "phase": "setup",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "starter",
+            "outgoing": 2582,
+            "incoming": 2592
+          }
+        }
+      ]
+    },
+    {
+      "id": "setup-17",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "native",
+        "17": "script"
+      },
+      "requests": [],
+      "setup": [
+        {
+          "id": "edit",
+          "decision": "setup-17/setup/17",
+          "phase": "setup",
+          "revision": 0,
+          "club": 17,
+          "action": {
+            "type": "starter",
+            "outgoing": 323,
+            "incoming": 335
+          }
+        }
+      ]
+    },
+    {
+      "id": "both-setup",
+      "fixture": "blackburn-psg",
+      "rules": "original",
+      "controllers": {
+        "130": "script",
+        "17": "script"
+      },
+      "requests": [],
+      "setup": [
+        {
+          "id": "blackburn",
+          "decision": "both-setup/setup/130",
+          "phase": "setup",
+          "revision": 0,
+          "club": 130,
+          "action": {
+            "type": "starter",
+            "outgoing": 2582,
+            "incoming": 2592
+          }
+        },
+        {
+          "id": "wrong-player",
+          "decision": "both-setup/setup/17",
+          "phase": "setup",
+          "revision": 0,
+          "club": 17,
+          "action": {
+            "type": "starter",
+            "outgoing": 323,
+            "incoming": 2592
+          }
+        },
+        {
+          "id": "psg",
+          "decision": "both-setup/setup/17",
+          "phase": "setup",
+          "revision": 0,
+          "club": 17,
+          "action": {
+            "type": "starter",
+            "outgoing": 323,
+            "incoming": 335
+          }
+        },
+        {
+          "id": "psg-team",
+          "decision": "both-setup/setup/17",
+          "phase": "setup",
+          "revision": 1,
+          "club": 17,
+          "action": {
+            "type": "team-instruction",
+            "item": 2,
+            "enabled": true
+          }
+        }
+      ],
+      "fixed": [
+        {
+          "id": "blackburn-passing",
+          "club": 130,
+          "window": [
+            "setup",
+            "native-return"
+          ],
+          "stops": [
+            "setup",
+            "half-time"
+          ],
+          "action": {
+            "type": "player-instruction",
+            "player": 2584,
+            "item": 3,
+            "value": true
+          }
+        }
+      ]
+    }
+  ]
+}

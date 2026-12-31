@@ -1,0 +1,40 @@
+import unittest
+from unittest.mock import Mock
+
+from headless.debug import Decision, PHASE, SETUP
+
+
+class DebugDecisionTests(unittest.TestCase):
+    def setUp(self):
+        self.engine = Mock()
+        self.case = {'id': 'case', 'controllers': {'130': 'native', '17': 'script'}}
+        self.teams = [{'club': 130}, {'club': 17}]
+        self.action = {'type': 'substitute', 'outgoing': 323, 'incoming': 335}
+        self.request = {'id': 'first', 'club': 17, 'decision': 'case/half-time/17',
+                        'phase': PHASE, 'revision': 0, 'action': self.action}
+        self.decision = Decision(self.engine, self.case, self.teams)
+
+    def test_engine_refusal_keeps_revision_and_duplicate_cannot_apply(self):
+        self.engine.exchange.side_effect = [ValueError('unavailable'), '{"scene":14}']
+        self.assertEqual(self.decision.submit(self.request)['reason'], 'unavailable')
+        self.assertEqual(self.decision.revisions[17], 0)
+        self.assertEqual(self.decision.submit(self.request)['revision'], 1)
+        self.assertEqual(self.decision.submit(self.request)['reason'], 'duplicate-action')
+        self.assertEqual(self.engine.exchange.call_count, 2)
+
+    def test_authority_is_bound_to_club_phase_and_decision(self):
+        for changed, expected in [({'club': 130}, 'side-unavailable'),
+                                  ({'phase': SETUP}, 'wrong-phase'),
+                                  ({'decision': 'another/half-time/17'}, 'wrong-decision'),
+                                  ({'revision': False}, 'stale-revision')]:
+            self.assertEqual(self.decision.submit({**self.request, **changed})['reason'], expected)
+        self.engine.exchange.assert_not_called()
+
+    def test_setup_starter_uses_the_setup_operation(self):
+        decision = Decision(self.engine, self.case, self.teams, SETUP)
+        self.engine.select_starter.return_value = '{"scene":14}'
+        request = {**self.request, 'phase': SETUP, 'decision': 'case/setup/17',
+                   'action': {**self.action, 'type': 'starter'}}
+        self.assertEqual(decision.submit(request)['status'], 'accepted')
+        self.engine.select_starter.assert_called_once_with(17, 323, 335)
+        self.engine.exchange.assert_not_called()
