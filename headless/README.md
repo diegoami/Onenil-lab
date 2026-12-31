@@ -66,15 +66,19 @@ in a separate process.
 python headless/run.py batch headless/debug-pilot.json --upstream "$onenil" --debug > pilot.json
 python headless/run.py replay pilot.json --upstream "$onenil" --debug > replay.json
 python headless/run.py batch headless/debug-setup.json --upstream "$onenil" --debug > setup.json
+python headless/run.py batch headless/debug-live.json --upstream "$onenil" --debug > live.json
 python headless/run.py scenario headless/debug-scenarios.json --case psg-late-lead \
   --upstream "$onenil" --debug > late-lead.json
 python headless/run.py scenario headless/debug-scenarios.json --case blackburn-injury \
   --upstream "$onenil" --debug > injury.json
+python headless/run.py scenario headless/debug-scenarios.json --case blackburn-dismissal   --upstream "$onenil" --debug > dismissal.json
+python headless/run.py scenario headless/debug-live.json --case synthetic-keeper-injury   --upstream "$onenil" --debug > keeper-injury.json
 ```
 
 The `debug-halftime.json` manifest retains the first bilateral exchange
 checkpoint and its earlier engine pin. The setup, scenario and pilot manifests
-use the later setup and telemetry adapter.
+use the later setup and telemetry adapter. The live manifest pins the
+separate native-notice revision.
 
 Each case declares the fixture, rules and controller for both club IDs.
 A request supplies a unique action ID, club, phase, revision and a decision
@@ -94,6 +98,11 @@ edit into account.
   setting during play and records where the observed value differs.
 - `fixed` applies a desired setting after explicit requests at each declared
   legal stop. The engine is free to change the value between those stops.
+- `notices` binds a scripted club's exchange to an exact native substitution
+  notice tick. The receipt contains a digest of the reached prefix, the
+  effective state, the first resumed scene and any unreached requests.
+- `keeper_injury` declares an already-injured starting keeper in the bundled
+  Blackburn–PSG fixture. The case must select fit cover at setup.
 
 The timeout defaults to 180 seconds per case. A timed-out process is killed
 and the case remains in the output with status `timeout`. An abnormal exit

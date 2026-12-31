@@ -33,7 +33,7 @@ def validate(manifest):
     for case in manifest['cases']:
         require({'id', 'fixture', 'rules', 'controllers', 'requests'} <= case.keys()
                 and case.keys() <= {'id', 'fixture', 'rules', 'controllers', 'requests', 'pair', 'expect',
-                                    'setup', 'start_seed', 'fixed'},
+                                    'setup', 'start_seed', 'fixed', 'keeper_injury', 'notices'},
                 'Invalid debug case fields')
         identifier = case['id']
         require(isinstance(identifier, str) and identifier and identifier not in ids, 'Case IDs must be unique')
@@ -43,8 +43,15 @@ def validate(manifest):
         require(set(case['controllers']) == set(map(str, clubs))
                 and all(v in {'native', 'script'} for v in case['controllers'].values()),
                 'Assign a native or script controller for both fixture clubs')
-        require(isinstance(case['requests'], list) and isinstance(case.get('setup', []), list),
-                'Expected lists of setup and interval requests')
+        require(all(isinstance(case.get(key, []), list) for key in ('setup', 'requests', 'fixed', 'notices')),
+                'Expected lists of setup, interval, fixed and notice requests')
+        if 'pair' in case:
+            pair = case['pair']
+            require(isinstance(pair, dict) and {'club', 'arm'} <= pair.keys()
+                    and pair.keys() <= {'club', 'arm', 'stop'}
+                    and pair['club'] in clubs and pair['arm'] in {'hold', 'personnel', 'tactic', 'combined'}
+                    and pair.get('stop', PHASE) in {PHASE, 'notice'}, 'Invalid paired arm')
+
         if 'start_seed' in case:
             require(type(case['start_seed']) is int and 0 <= case['start_seed'] <= 65535,
                     'Expected a 16-bit synthetic starting seed')
@@ -57,6 +64,21 @@ def validate(manifest):
                     and fixed['action'].get('type') in {'team-instruction', 'player-instruction'},
                     'Fixed settings require a scripted club, a match window and both supported stops')
 
+
+        if 'keeper_injury' in case:
+            injury = case['keeper_injury']
+            require(isinstance(injury, dict) and set(injury) == {'club', 'player'}
+                    and case['fixture'] == 'blackburn-psg'
+                    and type(injury['club']) is int and injury['club'] in clubs
+                    and type(injury['player']) is int and 1 <= injury['player'] <= 3920,
+                    'Keeper injury requires a bundled Blackburn–PSG club and starting identity')
+        for notice in case.get('notices', []):
+            require(set(notice) == {'club', 'tick', 'outgoing', 'incoming'}
+                    and all(type(value) is int for value in notice.values())
+                    and case['controllers'].get(str(notice['club'])) == 'script'
+                    and 1 <= notice['tick'] <= 10000
+                    and all(1 <= notice[k] <= 3920 for k in ('outgoing', 'incoming')),
+                    'A notice request requires a scripted club, a native tick and two player IDs')
 
     return manifest
 
@@ -193,8 +215,16 @@ def submit_fixed(decision, entries, ledger):
 def run_case(engine, case, ledger):
     native, stock, fixture, names, clubs, club_by_player, project_frames, _ = engine
     session = native.open(fixture, case['fixture'], case['rules'])
+    for field, capability in (('start_seed', 'set_start_seed'), ('keeper_injury', 'set_unfit_starting_keeper'),
+                              ('notices', 'queue_notice_exchange')):
+        require(field not in case or hasattr(session, capability),
+                f'Pinned engine does not expose {field}')
     if 'start_seed' in case:
         session.set_start_seed(case['start_seed'])
+    injury = case.get('keeper_injury')
+    synthetic = json.loads(session.set_unfit_starting_keeper(**injury)) if injury else None
+    for notice in case.get('notices', []):
+        session.queue_notice_exchange(**notice)
     before_setup = json.loads(session.kickoff())
     setup = Decision(session, case, before_setup['teams'], SETUP)
     setup_ledger = []
@@ -236,7 +266,7 @@ def run_case(engine, case, ledger):
     require(any(e['kind'] == PHASE for e in events) and any(e['kind'] == 'full-time' for e in events),
             'Missing native interval or full-time event')
     parity = None
-    if ('start_seed' not in case and case['rules'] == 'original'
+    if ('start_seed' not in case and not injury and not case.get('notices') and case['rules'] == 'original'
             and all(item.get('applied', HOLD) == HOLD for item in setup_ledger + ledger)):
         parity = json.loads(stock(fixture).finish())['ok'] == native_result
         require(parity, 'Stock and debug hold traces differ')
@@ -248,7 +278,10 @@ def run_case(engine, case, ledger):
         info['official_attempts'] = {str(row['club']): row['attempts'] for row in stats}
         info['official_on_target_attempts'] = {str(row['club']): row['on_target'] for row in stats}
     info['instructions'] = 'Native player instruction bytes at setup, live reads, interval and native return'
-    scenario = verify_scenario(case.get('expect'), frames, events, kickoff, clubs, packet.get('readbacks'))
+    readbacks = packet.get('readbacks')
+    scenario = (keeper_scenario(injury, kickoff, readbacks) if injury else
+                verify_scenario(case.get('expect'), frames, events, kickoff, clubs, readbacks))
+    notices = notice_history(packet.get('notice_actions'), native_result)
     lifetime = tactical_lifetime(setup_ledger, ledger, pause, packet)
 
     draws = native_result['draws'][len(history['draws']):]
@@ -257,7 +290,7 @@ def run_case(engine, case, ledger):
     draw_blocks = [{'first': i + 1, 'count': len(draws[i:i + 128]), 'sha256': digest(draws[i:i + 128])}
                    for i in range(0, len(draws), 128)]
 
-    return {
+    receipt = {
         'id': case['id'], 'status': 'complete', 'fixture': case['fixture'],
         'rules': {'profile': case['rules'], 'match_type': FIXTURES[case['fixture']][1]},
         'controllers': case['controllers'], 'pair': case.get('pair'),
@@ -279,6 +312,45 @@ def run_case(engine, case, ledger):
         'observations': info, 'events': events, 'scenario': scenario,
         'post_interval_draw_blocks': draw_blocks,
     }
+    if notices is not None:
+        receipt.update(notice_actions=notices, unreached_notices=packet['unreached_notices'])
+    if synthetic is not None:
+        receipt['synthetic_input'] = synthetic
+    return receipt
+
+
+
+def keeper_scenario(injury, kickoff, readbacks):
+    def team(teams):
+        return next(t for t in teams if t['club'] == injury['club'])
+
+    before = team(kickoff['teams'])
+    unavailable = next(p for p in before['bench'] if p['id'] == injury['player'])
+    cover = before['xi'][0]
+    resumed = team(readbacks[0]['teams'])['xi'][0]
+    require(not unavailable['eligible'] and unavailable['fitness'] == 0
+            and cover['live_player'] == resumed['live_player'] != injury['player']
+            and resumed['selection']['role'] == 0 and resumed['selection']['eligible'],
+            'The synthetic keeper injury did not reach kickoff with legal cover')
+    return {'kind': 'synthetic-keeper-injury', 'unavailable': unavailable, 'cover': resumed}
+
+
+def notice_history(notices, trace):
+    if notices is None:
+        return None
+    for notice in notices:
+        observed = notice['observed']
+        tick = observed['tick']
+        before = {'ticks': trace['ticks'][:tick - 1], 'draws': trace['draws'][:observed['draws']],
+                  'events': (trace['setup_events'] + trace['events'])[:observed['events']]}
+        notice['reached_sha256'] = digest(before)
+        if notice['decision']['status'] == 'accepted':
+            applied = notice['decision']['effective']
+            scene = applied['scene']
+            readback = trace['ticks'][tick - 1]['after']['scenes'][scene - 1]['word14']
+            require(readback == applied['incoming'], 'First frame after the notice differs from the accepted exchange')
+            notice['first_resumed'] = {'frame': tick, 'scene': scene, 'player': readback}
+    return notices
 
 
 def verify_scenario(expect, frames, events, kickoff, clubs, readbacks):
@@ -348,7 +420,10 @@ def tactical_lifetime(setup, interval, pause, packet):
 
 def execute_case(case, upstream, revision):
     ledger = []
-    engine = load(upstream, revision, case['fixture'])
+    try:
+        engine = load(upstream, revision, case['fixture'])
+    except (ValueError, KeyError, ImportError, OSError, subprocess.CalledProcessError) as error:
+        return {'receipt': {'id': case['id'], 'status': 'failed', 'error': str(error), 'decisions': ledger}}
     try:
         receipt = run_case(engine, case, ledger)
         require(all(file_digest(upstream / path) == sha
@@ -401,6 +476,15 @@ def compare(cases):
                 continue
             require(hold['prefix_sha256'] == treatment['prefix_sha256'], f'Mismatched prefix in {fixture}/{club}')
             require(hold['controllers'] == treatment['controllers'], f'Mismatched assignments in {fixture}/{club}')
+            if treatment['pair'].get('stop') == 'notice':
+                held_notice = hold['notice_actions'][0]
+                edited_notice = treatment['notice_actions'][0]
+                require(held_notice['observed'] == edited_notice['observed']
+                        and held_notice['reached_sha256'] == edited_notice['reached_sha256']
+                        and held_notice['decision']['status'] == 'hold'
+                        and edited_notice['decision']['status'] == 'accepted',
+                        f'Mismatched native notice or unconfirmed exchange in {fixture}/{club}')
+
             side = hold['club_order'].index(club)
             differentials = [r['full_time']['score'][side] - r['full_time']['score'][1 - side]
                              for r in (hold, treatment)]

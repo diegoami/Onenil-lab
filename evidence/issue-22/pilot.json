@@ -1,0 +1,3186 @@
+{
+  "provenance": {
+    "blackburn-psg": {
+      "checkout": "08c9de98fa836da3b679b56cdb852b14d303f2a5",
+      "extension_sha256": "8ff0e026386e7392aacd81aec04e1eb303206f9d4bd8bc29758eae10fb7bbb6e",
+      "fixture_sha256": "22cb1c248240ea32317714fdf48ccff8146a06a308e2f38a1303a2ffdc2923ce",
+      "runner_sha256": {
+        "debug.py": "80785848d24db77f6b420aef8cb29996108991d7619b70b915e25c006c973acb",
+        "run.py": "b421cd04ba77dc50c7eb133eabaa9c78cae4eac97992b56cd2e3fbd7e8c99295"
+      },
+      "source_files": {
+        "engine/tests/fixtures/fresh_preparation/admission.json": "a8ae81c300a36835d3554687ef7ef87d12f4b563d560ec85f77a6e5abb9ecdad",
+        "engine/tests/fixtures/fresh_watched/incoming.json": "e47131f606129cdae8491f53465b6e5456da90c835b5402d4bf5d565657995bf",
+        "engine/tests/fixtures/halftime_replacement/incoming.json": "7c2b1f6854f639f26f793ab90548f2be111846bd36e49f4f632eb025ac44dda4"
+      },
+      "tree": "b8b8108d8f70abecae1f300739d468041d19a9b5"
+    },
+    "newcastle-blackburn": {
+      "checkout": "08c9de98fa836da3b679b56cdb852b14d303f2a5",
+      "extension_sha256": "8ff0e026386e7392aacd81aec04e1eb303206f9d4bd8bc29758eae10fb7bbb6e",
+      "fixture_sha256": "487e927d6153f6ffb1b4ec8553cc0a88f5b64f3ca42d1951a85033043cf972b9",
+      "runner_sha256": {
+        "debug.py": "80785848d24db77f6b420aef8cb29996108991d7619b70b915e25c006c973acb",
+        "run.py": "b421cd04ba77dc50c7eb133eabaa9c78cae4eac97992b56cd2e3fbd7e8c99295"
+      },
+      "source_files": {
+        "engine/tests/fixtures/league_preparation/admission.json": "299043edb15c57bca74b4f38c8deb4b827322b4714cd0ae3ca5a73943d4a6e0a",
+        "engine/tests/fixtures/league_watched/incoming.json": "da7d8e74d1f26d0b2282efff39e823b49fddfbafa33bfba3f788a5de903a74fb"
+      },
+      "tree": "b8b8108d8f70abecae1f300739d468041d19a9b5"
+    }
+  },
+  "outcome_sha256": "eab03fe688188034ee63ffc9be43daa2de0d4421bffacbc31d6b383555faa1ba",
+  "comparison": {
+    "statuses": {
+      "complete": 16
+    },
+    "refused_requests": 0,
+    "pairs": [
+      {
+        "fixture": "blackburn-psg",
+        "profile": "original",
+        "club": 130,
+        "arm": "personnel",
+        "hold": "blackburn-psg-130-hold",
+        "treatment": "blackburn-psg-130-personnel",
+        "goal_difference_delta": 2,
+        "first_differing_post_interval_draw_block": 769
+      },
+      {
+        "fixture": "blackburn-psg",
+        "profile": "original",
+        "club": 130,
+        "arm": "tactic",
+        "hold": "blackburn-psg-130-hold",
+        "treatment": "blackburn-psg-130-tactic",
+        "goal_difference_delta": 0,
+        "first_differing_post_interval_draw_block": null
+      },
+      {
+        "fixture": "blackburn-psg",
+        "profile": "original",
+        "club": 130,
+        "arm": "combined",
+        "hold": "blackburn-psg-130-hold",
+        "treatment": "blackburn-psg-130-combined",
+        "goal_difference_delta": 2,
+        "first_differing_post_interval_draw_block": 769
+      },
+      {
+        "fixture": "blackburn-psg",
+        "profile": "original",
+        "club": 17,
+        "arm": "personnel",
+        "hold": "blackburn-psg-17-hold",
+        "treatment": "blackburn-psg-17-personnel",
+        "goal_difference_delta": -3,
+        "first_differing_post_interval_draw_block": 641
+      },
+      {
+        "fixture": "blackburn-psg",
+        "profile": "original",
+        "club": 17,
+        "arm": "tactic",
+        "hold": "blackburn-psg-17-hold",
+        "treatment": "blackburn-psg-17-tactic",
+        "goal_difference_delta": 0,
+        "first_differing_post_interval_draw_block": null
+      },
+      {
+        "fixture": "blackburn-psg",
+        "profile": "original",
+        "club": 17,
+        "arm": "combined",
+        "hold": "blackburn-psg-17-hold",
+        "treatment": "blackburn-psg-17-combined",
+        "goal_difference_delta": -3,
+        "first_differing_post_interval_draw_block": 641
+      },
+      {
+        "fixture": "newcastle-blackburn",
+        "profile": "expanded",
+        "club": 122,
+        "arm": "personnel",
+        "hold": "newcastle-blackburn-122-hold",
+        "treatment": "newcastle-blackburn-122-personnel",
+        "goal_difference_delta": 1,
+        "first_differing_post_interval_draw_block": 641
+      },
+      {
+        "fixture": "newcastle-blackburn",
+        "profile": "expanded",
+        "club": 122,
+        "arm": "tactic",
+        "hold": "newcastle-blackburn-122-hold",
+        "treatment": "newcastle-blackburn-122-tactic",
+        "goal_difference_delta": -1,
+        "first_differing_post_interval_draw_block": 26113
+      },
+      {
+        "fixture": "newcastle-blackburn",
+        "profile": "expanded",
+        "club": 122,
+        "arm": "combined",
+        "hold": "newcastle-blackburn-122-hold",
+        "treatment": "newcastle-blackburn-122-combined",
+        "goal_difference_delta": 1,
+        "first_differing_post_interval_draw_block": 641
+      },
+      {
+        "fixture": "newcastle-blackburn",
+        "profile": "expanded",
+        "club": 130,
+        "arm": "personnel",
+        "hold": "newcastle-blackburn-130-hold",
+        "treatment": "newcastle-blackburn-130-personnel",
+        "goal_difference_delta": 0,
+        "first_differing_post_interval_draw_block": 641
+      },
+      {
+        "fixture": "newcastle-blackburn",
+        "profile": "expanded",
+        "club": 130,
+        "arm": "tactic",
+        "hold": "newcastle-blackburn-130-hold",
+        "treatment": "newcastle-blackburn-130-tactic",
+        "goal_difference_delta": -2,
+        "first_differing_post_interval_draw_block": 21633
+      },
+      {
+        "fixture": "newcastle-blackburn",
+        "profile": "expanded",
+        "club": 130,
+        "arm": "combined",
+        "hold": "newcastle-blackburn-130-hold",
+        "treatment": "newcastle-blackburn-130-combined",
+        "goal_difference_delta": 0,
+        "first_differing_post_interval_draw_block": 641
+      }
+    ],
+    "uncertainty": {
+      "personnel": {
+        "fixture_starts": 2,
+        "mean": 0.0,
+        "range_of_start_means": [
+          -0.5,
+          0.5
+        ],
+        "standard_error": 0.5
+      },
+      "tactic": {
+        "fixture_starts": 2,
+        "mean": -0.75,
+        "range_of_start_means": [
+          -1.5,
+          0
+        ],
+        "standard_error": 0.7499999999999999
+      },
+      "combined": {
+        "fixture_starts": 2,
+        "mean": 0.0,
+        "range_of_start_means": [
+          -0.5,
+          0.5
+        ],
+        "standard_error": 0.5
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "blackburn-psg-130-hold",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "fdae884d179dd8b31e2871f009fd485c3a659e8f5d645695f57cb04d1e460db6",
+      "native_trace_sha256": "3d95677ff22495f090d8b1266d5815ffcb014e6a5bca6d013d93cd88d2d5837f",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": true,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1765,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "first_resumed": {
+        "frame": 1766,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "full_time": {
+        "frame": 3825,
+        "minute": 91,
+        "score": [
+          1,
+          4
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "type": "hold"
+            },
+            "club": 130,
+            "decision": "blackburn-psg-130-hold/half-time/130",
+            "id": "edit",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "type": "hold"
+          }
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 2,
+          "17": 9
+        },
+        "official_on_target_attempts": {
+          "130": 2,
+          "17": 8
+        },
+        "shot_commentary_events": {
+          "130": 2,
+          "17": 9
+        },
+        "substitution_events": []
+      }
+    },
+    {
+      "id": "blackburn-psg-130-personnel",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "fdae884d179dd8b31e2871f009fd485c3a659e8f5d645695f57cb04d1e460db6",
+      "native_trace_sha256": "175c8ba701636899038a24e5742011c4c43bb6b79a2ff9eb2aecd367e8c6eeba",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1765,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "first_resumed": {
+        "frame": 1766,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "full_time": {
+        "frame": 3672,
+        "minute": 91,
+        "score": [
+          1,
+          2
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 6,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "incoming": 2592,
+              "outgoing": 2582,
+              "type": "substitute"
+            },
+            "club": 130,
+            "decision": "blackburn-psg-130-personnel/half-time/130",
+            "id": "edit",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 130,
+            "incoming": 2592,
+            "outgoing": 2582,
+            "scene": 2
+          },
+          "resumed_player": 2592
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 2,
+          "17": 6
+        },
+        "official_on_target_attempts": {
+          "130": 2,
+          "17": 5
+        },
+        "shot_commentary_events": {
+          "130": 2,
+          "17": 6
+        },
+        "substitution_events": []
+      }
+    },
+    {
+      "id": "blackburn-psg-17-hold",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "native",
+        "17": "script"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "fdae884d179dd8b31e2871f009fd485c3a659e8f5d645695f57cb04d1e460db6",
+      "native_trace_sha256": "3d95677ff22495f090d8b1266d5815ffcb014e6a5bca6d013d93cd88d2d5837f",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": true,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1765,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "first_resumed": {
+        "frame": 1766,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "full_time": {
+        "frame": 3825,
+        "minute": 91,
+        "score": [
+          1,
+          4
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "type": "hold"
+            },
+            "club": 17,
+            "decision": "blackburn-psg-17-hold/half-time/17",
+            "id": "edit",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "type": "hold"
+          }
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 2,
+          "17": 9
+        },
+        "official_on_target_attempts": {
+          "130": 2,
+          "17": 8
+        },
+        "shot_commentary_events": {
+          "130": 2,
+          "17": 9
+        },
+        "substitution_events": []
+      }
+    },
+    {
+      "id": "blackburn-psg-17-personnel",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "native",
+        "17": "script"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "fdae884d179dd8b31e2871f009fd485c3a659e8f5d645695f57cb04d1e460db6",
+      "native_trace_sha256": "63d50d3a93428c109f749fde370e192d465552b370abc580eed12946b6c9aa40",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1765,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "first_resumed": {
+        "frame": 1766,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "full_time": {
+        "frame": 3603,
+        "minute": 91,
+        "score": [
+          2,
+          2
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            335,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 6,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "incoming": 335,
+              "outgoing": 323,
+              "type": "substitute"
+            },
+            "club": 17,
+            "decision": "blackburn-psg-17-personnel/half-time/17",
+            "id": "edit",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 17,
+            "incoming": 335,
+            "outgoing": 323,
+            "scene": 14
+          },
+          "resumed_player": 335
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 4,
+          "17": 6
+        },
+        "official_on_target_attempts": {
+          "130": 3,
+          "17": 4
+        },
+        "shot_commentary_events": {
+          "130": 4,
+          "17": 6
+        },
+        "substitution_events": [
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 46,
+            "player": 335,
+            "secondary": 323,
+            "tick": 1765
+          }
+        ]
+      }
+    },
+    {
+      "id": "newcastle-blackburn-122-hold",
+      "status": "complete",
+      "fixture": "newcastle-blackburn",
+      "rules": {
+        "match_type": "competitive",
+        "profile": "expanded"
+      },
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "club_order": [
+        122,
+        130
+      ],
+      "prefix_sha256": "33f58004eada25fb8a6137d2051063d1b73fe6ddb6eb3b8c4f2d94e93efeea8c",
+      "native_trace_sha256": "43c7509b35f04e32165a7a22b7c3ef1270926e2f9b9e7171256e809371525700",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1789,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "first_resumed": {
+        "frame": 1790,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "full_time": {
+        "frame": 3954,
+        "minute": 91,
+        "score": [
+          2,
+          2
+        ]
+      },
+      "before": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "type": "hold"
+            },
+            "club": 122,
+            "decision": "newcastle-blackburn-122-hold/half-time/122",
+            "id": "edit",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "type": "hold"
+          }
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "122": 8,
+          "130": 1
+        },
+        "official_on_target_attempts": {
+          "122": 5,
+          "130": 1
+        },
+        "shot_commentary_events": {
+          "122": 8,
+          "130": 1
+        },
+        "substitution_events": [
+          {
+            "club": 122,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 69,
+            "player": 2433,
+            "secondary": 2436,
+            "tick": 2827
+          }
+        ]
+      }
+    },
+    {
+      "id": "newcastle-blackburn-122-personnel",
+      "status": "complete",
+      "fixture": "newcastle-blackburn",
+      "rules": {
+        "match_type": "competitive",
+        "profile": "expanded"
+      },
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "club_order": [
+        122,
+        130
+      ],
+      "prefix_sha256": "33f58004eada25fb8a6137d2051063d1b73fe6ddb6eb3b8c4f2d94e93efeea8c",
+      "native_trace_sha256": "35707aa05086de48197197ba23bc90e511dab4b6a1c99a89daf7e01479994b56",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1789,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "first_resumed": {
+        "frame": 1790,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "full_time": {
+        "frame": 3702,
+        "minute": 91,
+        "score": [
+          1,
+          0
+        ]
+      },
+      "before": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2423,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 4,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "incoming": 2423,
+              "outgoing": 2435,
+              "type": "substitute"
+            },
+            "club": 122,
+            "decision": "newcastle-blackburn-122-personnel/half-time/122",
+            "id": "edit",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 122,
+            "incoming": 2423,
+            "outgoing": 2435,
+            "scene": 3
+          },
+          "resumed_player": 2423
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "122": 6,
+          "130": 1
+        },
+        "official_on_target_attempts": {
+          "122": 4,
+          "130": 1
+        },
+        "shot_commentary_events": {
+          "122": 6,
+          "130": 1
+        },
+        "substitution_events": [
+          {
+            "club": 122,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 46,
+            "player": 2423,
+            "secondary": 2435,
+            "tick": 1789
+          }
+        ]
+      }
+    },
+    {
+      "id": "newcastle-blackburn-130-hold",
+      "status": "complete",
+      "fixture": "newcastle-blackburn",
+      "rules": {
+        "match_type": "competitive",
+        "profile": "expanded"
+      },
+      "controllers": {
+        "122": "native",
+        "130": "script"
+      },
+      "club_order": [
+        122,
+        130
+      ],
+      "prefix_sha256": "33f58004eada25fb8a6137d2051063d1b73fe6ddb6eb3b8c4f2d94e93efeea8c",
+      "native_trace_sha256": "43c7509b35f04e32165a7a22b7c3ef1270926e2f9b9e7171256e809371525700",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1789,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "first_resumed": {
+        "frame": 1790,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "full_time": {
+        "frame": 3954,
+        "minute": 91,
+        "score": [
+          2,
+          2
+        ]
+      },
+      "before": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "type": "hold"
+            },
+            "club": 130,
+            "decision": "newcastle-blackburn-130-hold/half-time/130",
+            "id": "edit",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "type": "hold"
+          }
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "122": 8,
+          "130": 1
+        },
+        "official_on_target_attempts": {
+          "122": 5,
+          "130": 1
+        },
+        "shot_commentary_events": {
+          "122": 8,
+          "130": 1
+        },
+        "substitution_events": [
+          {
+            "club": 122,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 69,
+            "player": 2433,
+            "secondary": 2436,
+            "tick": 2827
+          }
+        ]
+      }
+    },
+    {
+      "id": "newcastle-blackburn-130-personnel",
+      "status": "complete",
+      "fixture": "newcastle-blackburn",
+      "rules": {
+        "match_type": "competitive",
+        "profile": "expanded"
+      },
+      "controllers": {
+        "122": "native",
+        "130": "script"
+      },
+      "club_order": [
+        122,
+        130
+      ],
+      "prefix_sha256": "33f58004eada25fb8a6137d2051063d1b73fe6ddb6eb3b8c4f2d94e93efeea8c",
+      "native_trace_sha256": "bc869b3fc8622be3ec6ae52b7bfaf1c7f49f514d4fa3863215cfc346fb1945cc",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1789,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "first_resumed": {
+        "frame": 1790,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "full_time": {
+        "frame": 3735,
+        "minute": 92,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "before": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2596
+          ],
+          "remaining": 1,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "incoming": 2596,
+              "outgoing": 2591,
+              "type": "substitute"
+            },
+            "club": 130,
+            "decision": "newcastle-blackburn-130-personnel/half-time/130",
+            "id": "edit",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 130,
+            "incoming": 2596,
+            "outgoing": 2591,
+            "scene": 22
+          },
+          "resumed_player": 2596
+        }
+      ],
+      "observations": {
+        "booking_events": [
+          {
+            "club": 130,
+            "code": 50,
+            "kind": "booking",
+            "minute": 68,
+            "player": 2585,
+            "secondary": 2586,
+            "tick": 2722
+          }
+        ],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "122": 3,
+          "130": 1
+        },
+        "official_on_target_attempts": {
+          "122": 2,
+          "130": 1
+        },
+        "shot_commentary_events": {
+          "122": 3,
+          "130": 1
+        },
+        "substitution_events": []
+      }
+    },
+    {
+      "id": "blackburn-psg-130-tactic",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "fdae884d179dd8b31e2871f009fd485c3a659e8f5d645695f57cb04d1e460db6",
+      "native_trace_sha256": "3d95677ff22495f090d8b1266d5815ffcb014e6a5bca6d013d93cd88d2d5837f",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1765,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "first_resumed": {
+        "frame": 1766,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "full_time": {
+        "frame": 3825,
+        "minute": 91,
+        "score": [
+          1,
+          4
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "item": 3,
+              "player": 2584,
+              "type": "player-instruction",
+              "value": true
+            },
+            "club": 130,
+            "decision": "blackburn-psg-130-tactic/half-time/130",
+            "id": "tactic",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "before": 17,
+            "club": 130,
+            "effective": 85,
+            "item": 3,
+            "player": 2584,
+            "value": true
+          }
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 2,
+          "17": 9
+        },
+        "official_on_target_attempts": {
+          "130": 2,
+          "17": 8
+        },
+        "shot_commentary_events": {
+          "130": 2,
+          "17": 9
+        },
+        "substitution_events": []
+      },
+      "tactical_lifetime": [
+        {
+          "expected": 68,
+          "phase": "half-time",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1766",
+              "value": 68
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 68
+            }
+          ],
+          "request": "tactic"
+        }
+      ]
+    },
+    {
+      "id": "blackburn-psg-130-combined",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "script",
+        "17": "native"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "fdae884d179dd8b31e2871f009fd485c3a659e8f5d645695f57cb04d1e460db6",
+      "native_trace_sha256": "175c8ba701636899038a24e5742011c4c43bb6b79a2ff9eb2aecd367e8c6eeba",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1765,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "first_resumed": {
+        "frame": 1766,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "full_time": {
+        "frame": 3672,
+        "minute": 91,
+        "score": [
+          1,
+          2
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 6,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "item": 3,
+              "player": 2584,
+              "type": "player-instruction",
+              "value": true
+            },
+            "club": 130,
+            "decision": "blackburn-psg-130-combined/half-time/130",
+            "id": "tactic",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "before": 17,
+            "club": 130,
+            "effective": 85,
+            "item": 3,
+            "player": 2584,
+            "value": true
+          }
+        },
+        {
+          "request": {
+            "action": {
+              "incoming": 2592,
+              "outgoing": 2582,
+              "type": "substitute"
+            },
+            "club": 130,
+            "decision": "blackburn-psg-130-combined/half-time/130",
+            "id": "personnel",
+            "phase": "half-time",
+            "revision": 1
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 130,
+            "incoming": 2592,
+            "outgoing": 2582,
+            "scene": 2
+          },
+          "resumed_player": 2592
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 2,
+          "17": 6
+        },
+        "official_on_target_attempts": {
+          "130": 2,
+          "17": 5
+        },
+        "shot_commentary_events": {
+          "130": 2,
+          "17": 6
+        },
+        "substitution_events": []
+      },
+      "tactical_lifetime": [
+        {
+          "expected": 68,
+          "phase": "half-time",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1766",
+              "value": 68
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 68
+            }
+          ],
+          "request": "tactic"
+        }
+      ]
+    },
+    {
+      "id": "blackburn-psg-17-tactic",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "native",
+        "17": "script"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "fdae884d179dd8b31e2871f009fd485c3a659e8f5d645695f57cb04d1e460db6",
+      "native_trace_sha256": "3d95677ff22495f090d8b1266d5815ffcb014e6a5bca6d013d93cd88d2d5837f",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1765,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "first_resumed": {
+        "frame": 1766,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "full_time": {
+        "frame": 3825,
+        "minute": 91,
+        "score": [
+          1,
+          4
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "item": 3,
+              "player": 324,
+              "type": "player-instruction",
+              "value": true
+            },
+            "club": 17,
+            "decision": "blackburn-psg-17-tactic/half-time/17",
+            "id": "tactic",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "before": 17,
+            "club": 17,
+            "effective": 85,
+            "item": 3,
+            "player": 324,
+            "value": true
+          }
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 2,
+          "17": 9
+        },
+        "official_on_target_attempts": {
+          "130": 2,
+          "17": 8
+        },
+        "shot_commentary_events": {
+          "130": 2,
+          "17": 9
+        },
+        "substitution_events": []
+      },
+      "tactical_lifetime": [
+        {
+          "expected": 68,
+          "phase": "half-time",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1766",
+              "value": 68
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "tactic"
+        }
+      ]
+    },
+    {
+      "id": "blackburn-psg-17-combined",
+      "status": "complete",
+      "fixture": "blackburn-psg",
+      "rules": {
+        "match_type": "friendly",
+        "profile": "original"
+      },
+      "controllers": {
+        "130": "native",
+        "17": "script"
+      },
+      "club_order": [
+        130,
+        17
+      ],
+      "prefix_sha256": "fdae884d179dd8b31e2871f009fd485c3a659e8f5d645695f57cb04d1e460db6",
+      "native_trace_sha256": "c8373e690baf337f39f5661b477e8679dbc259ae0f6c0402dc6a9bedc33e6a0e",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1765,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "first_resumed": {
+        "frame": 1766,
+        "minute": 46,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "full_time": {
+        "frame": 3594,
+        "minute": 91,
+        "score": [
+          2,
+          2
+        ]
+      },
+      "before": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "17": {
+          "xi": [
+            321,
+            322,
+            335,
+            324,
+            325,
+            326,
+            327,
+            333,
+            329,
+            330,
+            331
+          ],
+          "remaining": 6,
+          "keeper_bonus": false
+        },
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591
+          ],
+          "remaining": 7,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "item": 3,
+              "player": 324,
+              "type": "player-instruction",
+              "value": true
+            },
+            "club": 17,
+            "decision": "blackburn-psg-17-combined/half-time/17",
+            "id": "tactic",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "before": 17,
+            "club": 17,
+            "effective": 85,
+            "item": 3,
+            "player": 324,
+            "value": true
+          }
+        },
+        {
+          "request": {
+            "action": {
+              "incoming": 335,
+              "outgoing": 323,
+              "type": "substitute"
+            },
+            "club": 17,
+            "decision": "blackburn-psg-17-combined/half-time/17",
+            "id": "personnel",
+            "phase": "half-time",
+            "revision": 1
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 17,
+            "incoming": 335,
+            "outgoing": 323,
+            "scene": 14
+          },
+          "resumed_player": 335
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "130": 4,
+          "17": 6
+        },
+        "official_on_target_attempts": {
+          "130": 3,
+          "17": 4
+        },
+        "shot_commentary_events": {
+          "130": 4,
+          "17": 6
+        },
+        "substitution_events": [
+          {
+            "club": 17,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 46,
+            "player": 335,
+            "secondary": 323,
+            "tick": 1765
+          }
+        ]
+      },
+      "tactical_lifetime": [
+        {
+          "expected": 68,
+          "phase": "half-time",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1766",
+              "value": 68
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "tactic"
+        }
+      ]
+    },
+    {
+      "id": "newcastle-blackburn-122-tactic",
+      "status": "complete",
+      "fixture": "newcastle-blackburn",
+      "rules": {
+        "match_type": "competitive",
+        "profile": "expanded"
+      },
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "club_order": [
+        122,
+        130
+      ],
+      "prefix_sha256": "33f58004eada25fb8a6137d2051063d1b73fe6ddb6eb3b8c4f2d94e93efeea8c",
+      "native_trace_sha256": "28d8a8ecbb770047991a133461cc817b29bd69365e378b2d38cc7ffeb90fdf3f",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1789,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "first_resumed": {
+        "frame": 1790,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "full_time": {
+        "frame": 3749,
+        "minute": 91,
+        "score": [
+          0,
+          1
+        ]
+      },
+      "before": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "item": 3,
+              "player": 2426,
+              "type": "player-instruction",
+              "value": true
+            },
+            "club": 122,
+            "decision": "newcastle-blackburn-122-tactic/half-time/122",
+            "id": "tactic",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "before": 0,
+            "club": 122,
+            "effective": 68,
+            "item": 3,
+            "player": 2426,
+            "value": true
+          }
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "122": 2,
+          "130": 1
+        },
+        "official_on_target_attempts": {
+          "122": 1,
+          "130": 1
+        },
+        "shot_commentary_events": {
+          "122": 2,
+          "130": 1
+        },
+        "substitution_events": []
+      },
+      "tactical_lifetime": [
+        {
+          "expected": 68,
+          "phase": "half-time",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1790",
+              "value": 68
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "tactic"
+        }
+      ]
+    },
+    {
+      "id": "newcastle-blackburn-122-combined",
+      "status": "complete",
+      "fixture": "newcastle-blackburn",
+      "rules": {
+        "match_type": "competitive",
+        "profile": "expanded"
+      },
+      "controllers": {
+        "122": "script",
+        "130": "native"
+      },
+      "club_order": [
+        122,
+        130
+      ],
+      "prefix_sha256": "33f58004eada25fb8a6137d2051063d1b73fe6ddb6eb3b8c4f2d94e93efeea8c",
+      "native_trace_sha256": "35707aa05086de48197197ba23bc90e511dab4b6a1c99a89daf7e01479994b56",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1789,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "first_resumed": {
+        "frame": 1790,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "full_time": {
+        "frame": 3702,
+        "minute": 91,
+        "score": [
+          1,
+          0
+        ]
+      },
+      "before": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2423,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 4,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "item": 3,
+              "player": 2426,
+              "type": "player-instruction",
+              "value": true
+            },
+            "club": 122,
+            "decision": "newcastle-blackburn-122-combined/half-time/122",
+            "id": "tactic",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "before": 0,
+            "club": 122,
+            "effective": 68,
+            "item": 3,
+            "player": 2426,
+            "value": true
+          }
+        },
+        {
+          "request": {
+            "action": {
+              "incoming": 2423,
+              "outgoing": 2435,
+              "type": "substitute"
+            },
+            "club": 122,
+            "decision": "newcastle-blackburn-122-combined/half-time/122",
+            "id": "personnel",
+            "phase": "half-time",
+            "revision": 1
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 122,
+            "incoming": 2423,
+            "outgoing": 2435,
+            "scene": 3
+          },
+          "resumed_player": 2423
+        }
+      ],
+      "observations": {
+        "booking_events": [],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "122": 6,
+          "130": 1
+        },
+        "official_on_target_attempts": {
+          "122": 4,
+          "130": 1
+        },
+        "shot_commentary_events": {
+          "122": 6,
+          "130": 1
+        },
+        "substitution_events": [
+          {
+            "club": 122,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 46,
+            "player": 2423,
+            "secondary": 2435,
+            "tick": 1789
+          }
+        ]
+      },
+      "tactical_lifetime": [
+        {
+          "expected": 68,
+          "phase": "half-time",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1790",
+              "value": 68
+            },
+            {
+              "matches": false,
+              "readback": "native-return",
+              "value": 0
+            }
+          ],
+          "request": "tactic"
+        }
+      ]
+    },
+    {
+      "id": "newcastle-blackburn-130-tactic",
+      "status": "complete",
+      "fixture": "newcastle-blackburn",
+      "rules": {
+        "match_type": "competitive",
+        "profile": "expanded"
+      },
+      "controllers": {
+        "122": "native",
+        "130": "script"
+      },
+      "club_order": [
+        122,
+        130
+      ],
+      "prefix_sha256": "33f58004eada25fb8a6137d2051063d1b73fe6ddb6eb3b8c4f2d94e93efeea8c",
+      "native_trace_sha256": "6cee55527175e4480d25ddd5efbb12227757685369a70ba57dc3a6fabf756abe",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1789,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "first_resumed": {
+        "frame": 1790,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "full_time": {
+        "frame": 4014,
+        "minute": 92,
+        "score": [
+          2,
+          0
+        ]
+      },
+      "before": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "item": 3,
+              "player": 2585,
+              "type": "player-instruction",
+              "value": true
+            },
+            "club": 130,
+            "decision": "newcastle-blackburn-130-tactic/half-time/130",
+            "id": "tactic",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "before": 17,
+            "club": 130,
+            "effective": 85,
+            "item": 3,
+            "player": 2585,
+            "value": true
+          }
+        }
+      ],
+      "observations": {
+        "booking_events": [
+          {
+            "club": 122,
+            "code": 51,
+            "kind": "dismissal",
+            "minute": 65,
+            "player": 2438,
+            "secondary": 2430,
+            "tick": 2604
+          }
+        ],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "122": 5,
+          "130": 1
+        },
+        "official_on_target_attempts": {
+          "122": 3,
+          "130": 0
+        },
+        "shot_commentary_events": {
+          "122": 5,
+          "130": 1
+        },
+        "substitution_events": [
+          {
+            "club": 122,
+            "code": 0,
+            "kind": "substitution",
+            "minute": 65,
+            "player": 2421,
+            "secondary": 2422,
+            "tick": 2604
+          }
+        ]
+      },
+      "tactical_lifetime": [
+        {
+          "expected": 68,
+          "phase": "half-time",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1790",
+              "value": 68
+            },
+            {
+              "matches": true,
+              "readback": "frame-2604",
+              "value": 68
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 68
+            }
+          ],
+          "request": "tactic"
+        }
+      ]
+    },
+    {
+      "id": "newcastle-blackburn-130-combined",
+      "status": "complete",
+      "fixture": "newcastle-blackburn",
+      "rules": {
+        "match_type": "competitive",
+        "profile": "expanded"
+      },
+      "controllers": {
+        "122": "native",
+        "130": "script"
+      },
+      "club_order": [
+        122,
+        130
+      ],
+      "prefix_sha256": "33f58004eada25fb8a6137d2051063d1b73fe6ddb6eb3b8c4f2d94e93efeea8c",
+      "native_trace_sha256": "bc869b3fc8622be3ec6ae52b7bfaf1c7f49f514d4fa3863215cfc346fb1945cc",
+      "native_return": "0AB9:EBE2",
+      "stock_parity": null,
+      "kickoff": {
+        "frame": 0,
+        "minute": 0,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "halftime": {
+        "frame": 1789,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "first_resumed": {
+        "frame": 1790,
+        "minute": 46,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "full_time": {
+        "frame": 3735,
+        "minute": 92,
+        "score": [
+          1,
+          1
+        ]
+      },
+      "before": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2591
+          ],
+          "remaining": 2,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "effective": {
+        "130": {
+          "xi": [
+            2581,
+            2582,
+            2592,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2593,
+            2596
+          ],
+          "remaining": 1,
+          "keeper_bonus": false
+        },
+        "122": {
+          "xi": [
+            2438,
+            2422,
+            2435,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2436
+          ],
+          "remaining": 5,
+          "keeper_bonus": false
+        }
+      },
+      "decisions": [
+        {
+          "request": {
+            "action": {
+              "item": 3,
+              "player": 2585,
+              "type": "player-instruction",
+              "value": true
+            },
+            "club": 130,
+            "decision": "newcastle-blackburn-130-combined/half-time/130",
+            "id": "tactic",
+            "phase": "half-time",
+            "revision": 0
+          },
+          "status": "accepted",
+          "applied": {
+            "before": 17,
+            "club": 130,
+            "effective": 85,
+            "item": 3,
+            "player": 2585,
+            "value": true
+          }
+        },
+        {
+          "request": {
+            "action": {
+              "incoming": 2596,
+              "outgoing": 2591,
+              "type": "substitute"
+            },
+            "club": 130,
+            "decision": "newcastle-blackburn-130-combined/half-time/130",
+            "id": "personnel",
+            "phase": "half-time",
+            "revision": 1
+          },
+          "status": "accepted",
+          "applied": {
+            "club": 130,
+            "incoming": 2596,
+            "outgoing": 2591,
+            "scene": 22
+          },
+          "resumed_player": 2596
+        }
+      ],
+      "observations": {
+        "booking_events": [
+          {
+            "club": 130,
+            "code": 50,
+            "kind": "booking",
+            "minute": 68,
+            "player": 2585,
+            "secondary": 2586,
+            "tick": 2722
+          }
+        ],
+        "instructions": "Native player instruction bytes at setup, live reads, interval and native return",
+        "official_attempts": {
+          "122": 3,
+          "130": 1
+        },
+        "official_on_target_attempts": {
+          "122": 2,
+          "130": 1
+        },
+        "shot_commentary_events": {
+          "122": 3,
+          "130": 1
+        },
+        "substitution_events": []
+      },
+      "tactical_lifetime": [
+        {
+          "expected": 68,
+          "phase": "half-time",
+          "readbacks": [
+            {
+              "matches": true,
+              "readback": "frame-1790",
+              "value": 68
+            },
+            {
+              "matches": true,
+              "readback": "native-return",
+              "value": 68
+            }
+          ],
+          "request": "tactic"
+        }
+      ]
+    }
+  ]
+}

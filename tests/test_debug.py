@@ -38,3 +38,21 @@ class DebugDecisionTests(unittest.TestCase):
         self.assertEqual(decision.submit(request)['status'], 'accepted')
         self.engine.select_starter.assert_called_once_with(17, 323, 335)
         self.engine.exchange.assert_not_called()
+
+
+class WorkerFailureTests(unittest.TestCase):
+    def test_timeout_and_worker_loss_are_retained_as_case_results(self):
+        import subprocess
+        from pathlib import Path
+        from unittest.mock import patch
+
+        from headless.debug import run_manifest
+
+        manifest = {'engine': 'fixture-revision', 'cases': [{'id': 'timeout'}, {'id': 'worker-lost'}]}
+        with patch('headless.debug.subprocess.run', side_effect=[
+            subprocess.TimeoutExpired('worker', 1),
+            subprocess.CompletedProcess('worker', -9, stdout=b'', stderr=b''),
+        ]):
+            result = run_manifest(manifest, Path('/fixture'), timeout=1)
+        self.assertEqual([case['status'] for case in result['cases']], ['timeout', 'worker-lost'])
+        self.assertEqual(result['cases'][1]['exit_code'], -9)

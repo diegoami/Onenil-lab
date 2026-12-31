@@ -20,6 +20,15 @@ jobs:
           fi
 
   live:
+    strategy:
+      matrix:
+        include:
+          - manifest: headless/debug-halftime.json
+            command: scenario
+            case: psg-atomic-rejections
+          - manifest: headless/debug-live.json
+            command: batch
+            case: ''
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -28,9 +37,13 @@ jobs:
         with:
           python-version: "3.12"
       - uses: dtolnay/rust-toolchain@stable
-      - name: Build the pinned Rust engine and replay the PSG negative controls
+      - name: Build the pinned Rust engine and replay the watched cases
+        env:
+          MANIFEST: ${{ matrix.manifest }}
+          RUN_COMMAND: ${{ matrix.command }}
+          CASE: ${{ matrix.case }}
         run: |
-          engine=$(python -c 'import json; print(json.load(open("headless/debug-halftime.json"))["engine"])')
+          engine=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["engine"])' "$MANIFEST")
           upstream="$RUNNER_TEMP/onenil"
           git clone --no-checkout https://github.com/diegoami/onenil.git "$upstream"
           git -C "$upstream" checkout --detach "$engine"
@@ -38,7 +51,11 @@ jobs:
           . "$RUNNER_TEMP/runner/bin/activate"
           python -m pip install maturin==1.16.0
           maturin develop --manifest-path "$upstream/engine/Cargo.toml" --features python --release --locked
-          python headless/run.py scenario headless/debug-halftime.json --case psg-atomic-rejections \
+          options=()
+          if [[ -n "$CASE" ]]; then
+            options+=(--case "$CASE")
+          fi
+          python headless/run.py "$RUN_COMMAND" "$MANIFEST" "${options[@]}" \
             --debug --upstream "$upstream" > "$RUNNER_TEMP/control.json"
           python headless/run.py replay "$RUNNER_TEMP/control.json" \
             --debug --upstream "$upstream" > "$RUNNER_TEMP/replay.json"

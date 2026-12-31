@@ -296,8 +296,8 @@ def main(argv=None):
                 verify_replay(recorded, result)
         json.dump(result, sys.stdout, indent=2, allow_nan=False)
         print()
-        return int(any(case['status'] != 'complete' or (case.get('scenario') or {}).get('unreached')
-                       for case in result['cases']))
+        return int(any(case['status'] != 'complete' or case.get('unreached_notices')
+                       or (case.get('scenario') or {}).get('unreached') for case in result['cases']))
     except (ImportError, OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
         print(f'headless: {error}', file=sys.stderr)
         return 1
