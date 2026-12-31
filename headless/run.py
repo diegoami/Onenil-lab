@@ -268,8 +268,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         source = read_json(args.input)
+        require(isinstance(source, dict), 'Expected a manifest or receipt object')
         recorded = source if args.command == 'replay' else None
         manifest = source if recorded is None else recorded['manifest']
+        require(isinstance(manifest, dict), 'Expected a manifest object')
         cup_mode = manifest.get('schema') == cup.SCHEMA
         require(cup_mode or not (args.originals or args.season_worker),
                 'Originals and season worker options require a cup manifest')
