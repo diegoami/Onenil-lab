@@ -4,11 +4,11 @@ Build a fair, beatable manager for a live web demo. Measure its decisions before
 
 [Plan and release checks](PLAN.md) · [Tracking issue](https://github.com/diegoami/Onenil-lab/issues/1) · [Goal2 planning prompt](GOAL2-PROMPT.md)
 
-**Planning only.** Next session starts with [issue #2](https://github.com/diegoami/Onenil-lab/issues/2). Phase A establishes the engine controls and baselines. Phase B delivers the web opponent. Phase C covers full careers.
+**Phase A.** The [desktop halftime baseline](evidence/issue-2/DESKTOP.md) is verified. The [browser checks](evidence/issue-2/README.md) found that the current previews cannot apply a mid-match change. [Issue #2](https://github.com/diegoami/Onenil-lab/issues/2) remains blocked on the [live web boundary](https://github.com/diegoami/onenil/issues/628).
 
 | Phase | Issue | Depends on |
 | --- | --- | --- |
-| A | [#2 Trace demo ownership and prove one live decision changes play](https://github.com/diegoami/Onenil-lab/issues/2) | Start here |
+| A | [#2 Trace demo ownership and prove one live decision changes play](https://github.com/diegoami/Onenil-lab/issues/2) | [onenil #628](https://github.com/diegoami/onenil/issues/628) |
 | A | [#3 Define the bot’s visible state and legal action contract](https://github.com/diegoami/Onenil-lab/issues/3) | [#2](https://github.com/diegoami/Onenil-lab/issues/2) |
 | A | [#4 Build an engine-backed headless match runner and replay checks](https://github.com/diegoami/Onenil-lab/issues/4) | [#3](https://github.com/diegoami/Onenil-lab/issues/3) |
 | A | [#5 Make bench selection and substitutions rules-aware](https://github.com/diegoami/Onenil-lab/issues/5) | [#3](https://github.com/diegoami/Onenil-lab/issues/3) |
@@ -23,4 +23,4 @@ Build a fair, beatable manager for a live web demo. Measure its decisions before
 
 ## Next-session prompt
 
-> Work in diegoami/Onenil-lab. Read PLAN.md and issue #1, then execute only issue #2. Verify the current demo host and prove an intervention changes live play. Publish reproducible evidence, document any upstream dependency and update the issue. Do not start a new career or tune tactics yet.
+> Read PLAN.md, issues #1 and #2, and the desktop and browser receipts. Resolve the live halftime control boundary in diegoami/onenil#628. Re-run the paired browser experiment on the same first half, verify the applied lineup and the first resumed frame, and publish the pinned evidence in Onenil-lab. Confirm the effective substitution profile and keep #2 open until its browser acceptance checks pass. Leave tactic tuning and new careers for later issues.

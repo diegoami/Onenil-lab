@@ -1,0 +1,198 @@
+{
+  "upstream": "b2248f0eeb8a559253f9e5faee110a68f1384c89",
+  "backend": "software/minifb on Linux X11",
+  "start_sha256": "ee2c410b19ce006abcc42782830bb6016b0de3a5af2f6c14ca38900cba990a3c",
+  "branches": {
+    "hold": {
+      "half_time": {
+        "screen": "HalfTime",
+        "phase": "HalfTime",
+        "frames": 1765,
+        "loaded_frames": 1765,
+        "events": 389,
+        "clock": 46,
+        "score": [
+          1,
+          1
+        ],
+        "scene_2": {
+          "attribute": 9,
+          "label": "0",
+          "player": 2582,
+          "position": {
+            "x": -9,
+            "y": 0
+          },
+          "scene": 2,
+          "selector": 2
+        }
+      },
+      "squad": {
+        "first_team_slot_2": 2582,
+        "bench_slot_12": 2592,
+        "remaining_subs": 7
+      },
+      "same_worker_at_interval_squad_and_resume": true,
+      "first_observed_resumed_view": {
+        "screen": "Pitch",
+        "phase": "SecondHalf",
+        "frames": 1772,
+        "loaded_frames": 3825,
+        "events": 389,
+        "clock": 46,
+        "score": [
+          1,
+          1
+        ],
+        "scene_2": {
+          "attribute": 9,
+          "label": "0",
+          "player": 2582,
+          "position": {
+            "x": -5,
+            "y": -3
+          },
+          "scene": 2,
+          "selector": 2
+        }
+      },
+      "full_time": {
+        "screen": "FullTime",
+        "phase": "FullTime",
+        "frames": 3825,
+        "loaded_frames": 3825,
+        "events": 749,
+        "clock": 91,
+        "score": [
+          1,
+          4
+        ],
+        "scene_2": {
+          "attribute": 9,
+          "label": "0",
+          "player": 2582,
+          "position": {
+            "x": -9,
+            "y": 0
+          },
+          "scene": 2,
+          "selector": 2
+        }
+      },
+      "saved_result": {
+        "score": [
+          1,
+          4
+        ],
+        "first_team_slot_2": 2582,
+        "bench_slot_12": 2592,
+        "revision": 2,
+        "week": 1,
+        "result_input_sha256": "ee2c410b19ce006abcc42782830bb6016b0de3a5af2f6c14ca38900cba990a3c",
+        "save_sha256": "50b45c4e375fe8ed338010ebf2b84e226b6e667aaa2919e039d6efbd9ff890cb"
+      }
+    },
+    "change": {
+      "half_time": {
+        "screen": "HalfTime",
+        "phase": "HalfTime",
+        "frames": 1765,
+        "loaded_frames": 1765,
+        "events": 389,
+        "clock": 46,
+        "score": [
+          1,
+          1
+        ],
+        "scene_2": {
+          "attribute": 9,
+          "label": "0",
+          "player": 2582,
+          "position": {
+            "x": -9,
+            "y": 0
+          },
+          "scene": 2,
+          "selector": 2
+        }
+      },
+      "squad": {
+        "first_team_slot_2": 2582,
+        "bench_slot_12": 2592,
+        "remaining_subs": 7
+      },
+      "same_worker_at_interval_squad_and_resume": true,
+      "first_observed_resumed_view": {
+        "screen": "Pitch",
+        "phase": "SecondHalf",
+        "frames": 1769,
+        "loaded_frames": 3672,
+        "events": 389,
+        "clock": 46,
+        "score": [
+          1,
+          1
+        ],
+        "scene_2": {
+          "attribute": 9,
+          "label": "0",
+          "player": 2592,
+          "position": {
+            "x": -7,
+            "y": -2
+          },
+          "scene": 2,
+          "selector": 2
+        }
+      },
+      "full_time": {
+        "screen": "FullTime",
+        "phase": "FullTime",
+        "frames": 3672,
+        "loaded_frames": 3672,
+        "events": 744,
+        "clock": 91,
+        "score": [
+          1,
+          2
+        ],
+        "scene_2": {
+          "attribute": 9,
+          "label": "0",
+          "player": 2592,
+          "position": {
+            "x": -9,
+            "y": 0
+          },
+          "scene": 2,
+          "selector": 2
+        }
+      },
+      "saved_result": {
+        "score": [
+          1,
+          2
+        ],
+        "first_team_slot_2": 2592,
+        "bench_slot_12": 2582,
+        "revision": 2,
+        "week": 1,
+        "result_input_sha256": "ee2c410b19ce006abcc42782830bb6016b0de3a5af2f6c14ca38900cba990a3c",
+        "save_sha256": "bb25787de159e338a534a23bd61ea79f4c3e1635c69dca23d90451768d011bb5"
+      },
+      "selection": {
+        "out_slot_one_based": 2,
+        "in_slot_one_based": 12
+      }
+    }
+  },
+  "equal_halftime_readbacks": [
+    "campaign",
+    "pitch markers",
+    "squad",
+    "last eight native events",
+    "event count",
+    "clock",
+    "score"
+  ]
+}
