@@ -35,7 +35,7 @@ cargo test --manifest-path season/Cargo.toml --release --locked \
 The required keeper cases pin engine `88e0d397`. All three reached
 Blackburn’s mandatory notice at tick 3532 with 151009 draws. The unanswered
 and invalid cover actions left the snapshot intact. Keeper 2598 took scene
-1 on the resumed frame, charged the allowance from six to five, and
+1 on the resumed frame, charged the allowance from seven to six, and
 Blackburn–PSG finished 3–1 through the native return.
 [Forced keeper receipt](forced-keeper.json)
 
