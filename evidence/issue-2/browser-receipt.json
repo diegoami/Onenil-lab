@@ -1,0 +1,597 @@
+{
+  "upstream": "b2248f0eeb8a559253f9e5faee110a68f1384c89",
+  "engine_binary_sha256": "8496616ba1903919174cd62b785c44faddb28d04a9e2ac088005c71d128829a4",
+  "python": "3.12.14",
+  "playwright": "1.62.0",
+  "chromium": "156.0.8078.79",
+  "previews": {
+    "watched": {
+      "route": "/",
+      "choices": {
+        "lineup": "reference",
+        "seed": "64"
+      },
+      "browser_side_order": [
+        "Blackburn R",
+        "Sheffield Wed"
+      ],
+      "ready_steps": 0,
+      "ready_total_precomputed_frames": 4199,
+      "ready_sha256": "ef68cbb742a56aa667bec456457fa5a773639675835e2b0f145dfc019d2db36e",
+      "identical_pre_action_step_responses": 255,
+      "pre_action_history_sha256": "a7168829eed86326483b62d65c3a94d50308da66081c8b6009aa7327061f2ff4",
+      "halftime": {
+        "steps": 2033,
+        "clock": 46,
+        "score": [
+          2,
+          0
+        ],
+        "roster_scene_player_club": [
+          [
+            1,
+            2661,
+            134
+          ],
+          [
+            2,
+            2662,
+            134
+          ],
+          [
+            3,
+            2675,
+            134
+          ],
+          [
+            4,
+            2664,
+            134
+          ],
+          [
+            5,
+            2665,
+            134
+          ],
+          [
+            6,
+            2666,
+            134
+          ],
+          [
+            7,
+            2667,
+            134
+          ],
+          [
+            8,
+            2673,
+            134
+          ],
+          [
+            9,
+            2669,
+            134
+          ],
+          [
+            10,
+            2670,
+            134
+          ],
+          [
+            11,
+            2676,
+            134
+          ],
+          [
+            12,
+            2581,
+            130
+          ],
+          [
+            13,
+            2582,
+            130
+          ],
+          [
+            14,
+            2583,
+            130
+          ],
+          [
+            15,
+            2584,
+            130
+          ],
+          [
+            16,
+            2585,
+            130
+          ],
+          [
+            17,
+            2586,
+            130
+          ],
+          [
+            18,
+            2587,
+            130
+          ],
+          [
+            19,
+            2588,
+            130
+          ],
+          [
+            20,
+            2589,
+            130
+          ],
+          [
+            21,
+            2590,
+            130
+          ],
+          [
+            22,
+            2591,
+            130
+          ]
+        ],
+        "sha256_in_both_runs_and_after_rejections": "e5ea0bece5e41bde1abbd851ea930018b9214dc2a2f278575f20b6a30766cbc1"
+      },
+      "requests": [
+        {
+          "route": "/api/substitute",
+          "body": {
+            "outgoing": 2590,
+            "incoming": 2593
+          },
+          "status": 400,
+          "response": {
+            "error": "unsupported request"
+          }
+        },
+        {
+          "route": "/api/configure",
+          "body": {
+            "lineup": "reserve",
+            "seed": "64"
+          },
+          "status": 409,
+          "response": {
+            "error": "restart before changing the lineup or seed"
+          }
+        }
+      ],
+      "continue": {
+        "phase": "second-half",
+        "steps": 2033
+      },
+      "next_frame": {
+        "steps": 2041,
+        "sha256_in_both_runs": "d9c4bb9395a440fc2e9fae7e97ad1bb8322e298bc3e9fb653939ca0aad5f1e32",
+        "roster_scene_player_club": [
+          [
+            1,
+            2661,
+            134
+          ],
+          [
+            2,
+            2662,
+            134
+          ],
+          [
+            3,
+            2675,
+            134
+          ],
+          [
+            4,
+            2664,
+            134
+          ],
+          [
+            5,
+            2665,
+            134
+          ],
+          [
+            6,
+            2666,
+            134
+          ],
+          [
+            7,
+            2667,
+            134
+          ],
+          [
+            8,
+            2673,
+            134
+          ],
+          [
+            9,
+            2669,
+            134
+          ],
+          [
+            10,
+            2670,
+            134
+          ],
+          [
+            11,
+            2676,
+            134
+          ],
+          [
+            12,
+            2581,
+            130
+          ],
+          [
+            13,
+            2582,
+            130
+          ],
+          [
+            14,
+            2583,
+            130
+          ],
+          [
+            15,
+            2584,
+            130
+          ],
+          [
+            16,
+            2585,
+            130
+          ],
+          [
+            17,
+            2586,
+            130
+          ],
+          [
+            18,
+            2587,
+            130
+          ],
+          [
+            19,
+            2588,
+            130
+          ],
+          [
+            20,
+            2589,
+            130
+          ],
+          [
+            21,
+            2590,
+            130
+          ],
+          [
+            22,
+            2591,
+            130
+          ]
+        ]
+      },
+      "full_time": {
+        "steps": 4199,
+        "sha256_in_both_runs": "b14a09b8fe38edaa9a75ca9ade27a00806a24d147f462552a1a23f31ba60b969",
+        "score": [
+          2,
+          1
+        ]
+      },
+      "browser_pitch_matches_server_at_ready_halftime_after_rejection_next_frame_and_full_time": true
+    },
+    "quick": {
+      "route": "/",
+      "choices": {
+        "lineup": "reference",
+        "seed": "64"
+      },
+      "browser_side_order": [
+        "Sheffield Wed",
+        "Blackburn R"
+      ],
+      "ready_steps": 0,
+      "ready_total_precomputed_frames": null,
+      "ready_sha256": "3ac8fcdafe4f039fd5dc7947ba7a452e05a7cc6293e7742337c1f4e2d6317f05",
+      "identical_pre_action_step_responses": 46,
+      "pre_action_history_sha256": "186a18057f158e53e5f54d4e9d3acd7fdd229007a31723a8ed0df884a48eef5b",
+      "halftime": {
+        "steps": 46,
+        "clock": {
+          "active": 0,
+          "added": 1,
+          "delay": 32,
+          "elapsed": 46,
+          "kind": 45,
+          "remaining": 45,
+          "zero": 0
+        },
+        "score": [
+          1,
+          2
+        ],
+        "roster_scene_player_club": [
+          [
+            1,
+            2661,
+            134
+          ],
+          [
+            2,
+            2662,
+            134
+          ],
+          [
+            3,
+            2675,
+            134
+          ],
+          [
+            4,
+            2664,
+            134
+          ],
+          [
+            5,
+            2665,
+            134
+          ],
+          [
+            6,
+            2666,
+            134
+          ],
+          [
+            7,
+            2667,
+            134
+          ],
+          [
+            8,
+            2673,
+            134
+          ],
+          [
+            9,
+            2669,
+            134
+          ],
+          [
+            10,
+            2670,
+            134
+          ],
+          [
+            11,
+            2676,
+            134
+          ],
+          [
+            12,
+            2581,
+            130
+          ],
+          [
+            13,
+            2582,
+            130
+          ],
+          [
+            14,
+            2583,
+            130
+          ],
+          [
+            15,
+            2584,
+            130
+          ],
+          [
+            16,
+            2585,
+            130
+          ],
+          [
+            17,
+            2586,
+            130
+          ],
+          [
+            18,
+            2587,
+            130
+          ],
+          [
+            19,
+            2588,
+            130
+          ],
+          [
+            20,
+            2589,
+            130
+          ],
+          [
+            21,
+            2590,
+            130
+          ],
+          [
+            22,
+            2591,
+            130
+          ]
+        ],
+        "sha256_in_both_runs_and_after_rejections": "159865a4d2da0743e693d354f1ff221aa12b54822e0f577619d9e5a527b2fcff"
+      },
+      "requests": [
+        {
+          "route": "/api/substitute",
+          "body": {
+            "outgoing": 2590,
+            "incoming": 2593
+          },
+          "status": 400,
+          "response": {
+            "error": "unsupported request"
+          }
+        },
+        {
+          "route": "/api/configure",
+          "body": {
+            "lineup": "reserve",
+            "seed": "64"
+          },
+          "status": 409,
+          "response": {
+            "error": "restart before changing the lineup or seed"
+          }
+        }
+      ],
+      "continue": {
+        "phase": "second-half",
+        "steps": 46
+      },
+      "next_frame": {
+        "steps": 47,
+        "sha256_in_both_runs": "3a7ee9694880b4811e9dab49f8a6c64dcc6e6a361d133c14f58aea9a6b7a9ee9",
+        "roster_scene_player_club": [
+          [
+            1,
+            2661,
+            134
+          ],
+          [
+            2,
+            2662,
+            134
+          ],
+          [
+            3,
+            2675,
+            134
+          ],
+          [
+            4,
+            2664,
+            134
+          ],
+          [
+            5,
+            2665,
+            134
+          ],
+          [
+            6,
+            2666,
+            134
+          ],
+          [
+            7,
+            2667,
+            134
+          ],
+          [
+            8,
+            2673,
+            134
+          ],
+          [
+            9,
+            2669,
+            134
+          ],
+          [
+            10,
+            2670,
+            134
+          ],
+          [
+            11,
+            2676,
+            134
+          ],
+          [
+            12,
+            2581,
+            130
+          ],
+          [
+            13,
+            2582,
+            130
+          ],
+          [
+            14,
+            2583,
+            130
+          ],
+          [
+            15,
+            2584,
+            130
+          ],
+          [
+            16,
+            2585,
+            130
+          ],
+          [
+            17,
+            2586,
+            130
+          ],
+          [
+            18,
+            2587,
+            130
+          ],
+          [
+            19,
+            2588,
+            130
+          ],
+          [
+            20,
+            2589,
+            130
+          ],
+          [
+            21,
+            2590,
+            130
+          ],
+          [
+            22,
+            2591,
+            130
+          ]
+        ]
+      },
+      "full_time": {
+        "steps": 95,
+        "sha256_in_both_runs": "d7e8c0d8244ff0ee268cefced871854abc27ad0988024752ecc79d9533eab097",
+        "score": [
+          1,
+          3
+        ]
+      },
+      "browser_pitch_matches_server_at_ready_halftime_after_rejection_next_frame_and_full_time": true
+    }
+  }
+}
