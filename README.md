@@ -4,7 +4,7 @@ Build a fair, beatable manager for a live web demo. Measure its decisions before
 
 [Plan and release checks](PLAN.md) · [Tracking issue](https://github.com/diegoami/Onenil-lab/issues/1) · [Goal2 planning prompt](GOAL2-PROMPT.md)
 
-**Phase A.** The [desktop halftime baseline](evidence/issue-2/DESKTOP.md) is verified. The [browser checks](evidence/issue-2/README.md) found that the current previews cannot apply a mid-match change. [Issue #2](https://github.com/diegoami/Onenil-lab/issues/2) remains blocked on the [live web boundary](https://github.com/diegoami/onenil/issues/628).
+**Phase A.** The [live browser test](evidence/issue-2/LIVE-WEB.md) verified one engine-applied halftime intervention in the localhost exhibition. The [desktop baseline](evidence/issue-2/DESKTOP.md) verified the same fixture and exchange. The next lab task is the [visible state and legal action contract](https://github.com/diegoami/Onenil-lab/issues/3).
 
 | Phase | Issue | Depends on |
 | --- | --- | --- |
@@ -23,4 +23,4 @@ Build a fair, beatable manager for a live web demo. Measure its decisions before
 
 ## Next-session prompt
 
-> Read PLAN.md, issues #1 and #2, and the desktop and browser receipts. Resolve the live halftime control boundary in diegoami/onenil#628. Re-run the paired browser experiment on the same first half, verify the applied lineup and the first resumed frame, and publish the pinned evidence in Onenil-lab. Confirm the effective substitution profile and keep #2 open until its browser acceptance checks pass. Leave tactic tuning and new careers for later issues.
+> Work in diegoami/Onenil-lab. Read PLAN.md, issues #1 through #3 and the live browser receipt. Execute #3 only. Define a reusable side-scoped decision contract over human-visible data and the engine’s effective action readback. Test ownership, revision handling, and that hidden data cannot affect a choice. Publish the contract, examples and tests. Leave tactic tuning and careers for later issues.

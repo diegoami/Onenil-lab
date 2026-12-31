@@ -4,13 +4,13 @@
 
 A visitor should be able to choose a side, set up a team, play a complete match against the bot and reach the official result. The opponent should be competent enough to punish an exposed flank and fallible enough to be outplayed. Start with one **Normal** difficulty. A replay, a desktop-only controller or a strong batch score cannot satisfy this goal.
 
-This repository contains planning only. The first implementation session starts with #2. Keep the existing careers intact. No new arena run is scheduled.
+Phase A starts with the intervention proof in #2. Keep the existing careers intact. No new arena run is scheduled.
 
 ## What we know
 
 The planning reference is [onenil b2248f0](https://github.com/diegoami/onenil/tree/b2248f0eeb8a559253f9e5faee110a68f1384c89). Recheck the live head before implementation.
 
-* The [watched web preview](https://github.com/diegoami/onenil/blob/b2248f0eeb8a559253f9e5faee110a68f1384c89/tools/play_watched.py#L192-L240) prepares match frames in advance. It exposes two lineup choices and two seed choices. These make useful smoke cases. They cannot establish general playing strength. Inspect the [other preview](https://github.com/diegoami/onenil/blob/b2248f0eeb8a559253f9e5faee110a68f1384c89/tools/play_match.py) too. The eventual web host and route are still to be confirmed.
+* The [watched web preview](https://github.com/diegoami/onenil/blob/b2248f0eeb8a559253f9e5faee110a68f1384c89/tools/play_watched.py#L192-L240) prepares match frames in advance. It exposes two lineup choices and two seed choices. These make useful smoke cases. They cannot establish general playing strength. Inspect the [other preview](https://github.com/diegoami/onenil/blob/b2248f0eeb8a559253f9e5faee110a68f1384c89/tools/play_match.py) too. The intended deployed host is still to be confirmed. The [local live exhibition](evidence/issue-2/LIVE-WEB.md) now supports a verified halftime choice in one bundled fixture.
 * [Expanded substitutions](https://github.com/diegoami/onenil/pull/627) already merged upstream. The [launch instructions](https://github.com/diegoami/onenil/blob/b2248f0eeb8a559253f9e5faee110a68f1384c89/README.md#L44-L48) describe an opt-in desktop rule. Web support is unverified.
 * The [Palace](https://github.com/diegoami/onenil-arena/tree/main/crystal-palace/season7) and [Juventus](https://github.com/diegoami/onenil-arena/tree/main/juventus/season1) reports are failure cases. There is no compulsory formation, sweeper or marking scheme. No shape has been shown superior by controlled tests.
 
