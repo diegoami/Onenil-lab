@@ -49,3 +49,16 @@ agreed with the native result after reload.
 
 The [runner commands](../../headless/README.md) regenerate the full
 receipts and compare their replays byte-for-byte.
+
+## Extra-time exchanges
+
+The extra-time batch compares original and expanded hold to an outfield
+exchange before the first extra-time half. Original Blackburn replaced
+2582 with 2585, used its last outfield change and advanced 3–2 on penalties
+after a 1–1 draw. Expanded Blackburn replaced 2582 with 2595, went from
+five remaining changes to four and lost 0–1 in extra time. Both pairs
+matched from kickoff through regulation and at entry to the native team
+screen. The incoming player appeared in the first resumed tick and the
+outgoing player stayed off through extra time. The native cup advancement
+rule selected the same winner after reloading each of the four season
+images. [Extra-time evidence](watch-cup-extra.json)

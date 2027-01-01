@@ -174,3 +174,24 @@ expanded case by itself. Each paired batch compares the entire native
 match prefix through both extra-time halves, then sends the kick-order
 keys for the human club. The receipt checks the published score and
 advancing club after the disposable season image is reloaded.
+
+### Extra-time team screen
+
+Use `debug-cup-extra.json` with the cup build and the local originals
+described above. The manifest pairs native hold with a first-extra-time
+exchange in each profile. Slots count from one in the native squad list.
+The early original and expanded benches admit different reserve slots.
+
+```sh
+python headless/run.py batch headless/debug-cup-extra.json --debug --upstream "$CUP_CHECKOUT" \
+  --originals "$ONENIL_ORIGINALS" --season-worker "$CUP_WORKER" --jobs 4 > cup-extra.json
+python headless/run.py replay cup-extra.json --debug --upstream "$CUP_CHECKOUT" \
+  --originals "$ONENIL_ORIGINALS" --season-worker "$CUP_WORKER" --jobs 4 > cup-extra-replay.json
+cmp cup-extra.json cup-extra-replay.json
+```
+
+The pair matches through regulation and reaches the same first extra-time
+team screen. The worker verifies allowance carryover, charges the change,
+and reads the new XI in the first tick of extra time. It checks the
+calendar winner after a reload whether the tie is settled in play or on
+penalties.
