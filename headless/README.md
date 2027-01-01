@@ -195,3 +195,24 @@ team screen. The worker verifies allowance carryover, charges the change,
 and reads the new XI in the first tick of extra time. It checks the
 calendar winner after a reload whether the tie is settled in play or on
 penalties.
+
+### Second extra-time team screen
+
+Use `debug-cup-second-extra.json` with the cup build and local originals.
+The original-rules batch pairs a change saved for the second extra-time
+screen with native hold. A second pair spends the last outfield change
+at the first screen, then compares attempting an outfield pick at the
+second screen with holding. Each pair matches through the first half of
+extra time and reaches the same second-screen state.
+
+```sh
+python headless/run.py batch headless/debug-cup-second-extra.json --debug --upstream "$CUP_CHECKOUT" \
+  --originals "$ONENIL_ORIGINALS" --season-worker "$CUP_WORKER" --jobs 4 > cup-second-extra.json
+python headless/run.py replay cup-second-extra.json --debug --upstream "$CUP_CHECKOUT" \
+  --originals "$ONENIL_ORIGINALS" --season-worker "$CUP_WORKER" --jobs 4 > cup-second-extra-replay.json
+cmp cup-second-extra.json cup-second-extra-replay.json
+```
+
+The refused pick leaves the native XI and both allowances unchanged.
+The runner also compares the full play trace, random draws, and published
+result against the matching hold arm.

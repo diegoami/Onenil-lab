@@ -25,7 +25,7 @@ def validate(manifest):
     ids = set()
     for case in cases:
         require(isinstance(case, dict) and {'id', 'rules', 'order'} <= case.keys()
-                and case.keys() <= {'id', 'rules', 'order', 'extra_exchange'},
+                and case.keys() <= {'id', 'rules', 'order', 'extra_exchange', 'second_extra_exchange', 'expect_exhausted'},
                 'Invalid cup case fields')
         identifier = case['id']
         require(isinstance(identifier, str) and identifier and identifier not in ids,
@@ -35,8 +35,13 @@ def validate(manifest):
         order = case['order']
         require(isinstance(order, list) and len(order) <= 32 and all(key in KEYS for key in order),
                 'Invalid cup penalty-order keys')
-        if 'extra_exchange' in case:
-            slots = case['extra_exchange']
+        require('expect_exhausted' not in case or
+                (case['expect_exhausted'] is True and 'second_extra_exchange' in case),
+                'An exhausted attempt must specify the second extra-time exchange')
+        for field in ('extra_exchange', 'second_extra_exchange'):
+            if field not in case:
+                continue
+            slots = case[field]
             require(not order and isinstance(slots, list) and len(slots) == 2
                     and all(type(slot) is int for slot in slots)
                     and 2 <= slots[0] <= 11 and 12 <= slots[1] <= 17,
@@ -60,8 +65,12 @@ def run_manifest(manifest, upstream, originals, binary, timeout, jobs):
         order = ','.join(case['order']) or 'native'
         exchange = case.get('extra_exchange')
         command = [binary, '--debug', originals, case['rules'], order]
+        second = case.get('second_extra_exchange')
         if exchange:
             command.append(':'.join(map(str, exchange)))
+        if second:
+            phase = 'second-exhausted' if case.get('expect_exhausted') else 'second'
+            command.append(':'.join([phase, *map(str, second)]))
         try:
             result = subprocess.run(command, capture_output=True, timeout=timeout)
             if result.returncode:
@@ -75,7 +84,12 @@ def run_manifest(manifest, upstream, originals, binary, timeout, jobs):
             if exchange:
                 require(data['extra_players'] and data['extra_first_tick']
                         and data['pre_extra_sha256'], 'Missing confirmed extra-time exchange or restart')
-            else:
+            if second:
+                require(data['second_extra_players'] and data['second_extra_first_tick']
+                        and data['pre_second_extra_sha256']
+                        and data['second_extra_quota_refused'] == case.get('expect_exhausted', False),
+                        'Missing second extra-time exchange or native quota refusal')
+            if not (exchange or second):
                 require('ShootOut' in parts and data['pre_shootout_sha256'],
                         'Missing native shootout')
             order_reads = data['order']
@@ -94,14 +108,21 @@ def run_manifest(manifest, upstream, originals, binary, timeout, jobs):
     require(file_digest(binary) == worker_digest, 'Cup worker changed')
 
     comparison = []
-    holds = [result for case, result in zip(manifest['cases'], cases)
-             if result['status'] == 'complete' and not (case.get('extra_exchange') or case['order'])]
+    holds = [(case, result) for case, result in zip(manifest['cases'], cases)
+             if result['status'] == 'complete' and not (case.get('second_extra_exchange') or case['order'])]
     for case, treatment in zip(manifest['cases'], cases):
-        if treatment['status'] != 'complete' or not (case.get('extra_exchange') or case['order']):
+        second = case.get('second_extra_exchange')
+        if treatment['status'] != 'complete' or not (second or case.get('extra_exchange') or case['order']):
             continue
-        prefix = 'pre_extra_sha256' if case.get('extra_exchange') else 'pre_shootout_sha256'
-        for hold in holds:
-            if hold['rules'] != treatment['rules']:
+        if second:
+            prefix, phase = 'pre_second_extra_sha256', 'ExtraSecond'
+        elif case.get('extra_exchange'):
+            prefix, phase = 'pre_extra_sha256', 'ExtraFirst'
+        else:
+            prefix, phase = 'pre_shootout_sha256', None
+        first = case.get('extra_exchange') if second else None
+        for hold_case, hold in holds:
+            if hold['rules'] != treatment['rules'] or hold_case.get('extra_exchange') != first:
                 continue
             for field in ('start_sha256', prefix):
                 require(hold[field] == treatment[field], f'Cup cases differ in {field}')
@@ -109,11 +130,16 @@ def run_manifest(manifest, upstream, originals, binary, timeout, jobs):
                       'prefix_sha256': hold[prefix],
                       'shootouts': [case['result']['shootout'] for case in (hold, treatment)],
                       'published_winners': [case['publication']['winner'] for case in (hold, treatment)]}
-            if case.get('extra_exchange'):
+            if phase:
                 reached = lambda run: next(mark for mark in run['extra_boundaries']
-                                          if mark['phase'] == 'ExtraFirst' and mark['edge'] == 'before')
+                                          if mark['phase'] == phase and mark['edge'] == 'before')
                 require(reached(hold) == reached(treatment), 'Cup cases reached different extra-time stops')
-                paired['exchange'] = treatment['extra_players']
+                paired['exchange'] = treatment['second_extra_players' if second else 'extra_players']
+                if second:
+                    paired['quota_refused'] = treatment['second_extra_quota_refused']
+                    if paired['quota_refused']:
+                        for field in ('trace_sha256', 'draws_sha256', 'publication'):
+                            require(hold[field] == treatment[field], f'Refused exchange changed {field}')
             comparison.append(paired)
     return {'schema': RECEIPT, 'mode': 'local-debug', 'manifest': manifest,
             'provenance': {'worker_sha256': worker_digest, 'sources_unchanged': True},

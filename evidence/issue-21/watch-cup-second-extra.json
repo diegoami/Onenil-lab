@@ -1,0 +1,695 @@
+{
+  "manifest": {
+    "schema": "onenil-lab/cup-debug-manifest/1",
+    "engine": "7ac15b7e92d811b9116dd6c239ff51b9ec5ff46d",
+    "fixture": "t210-week-41",
+    "cases": [
+      {
+        "id": "second-hold",
+        "rules": "original",
+        "order": []
+      },
+      {
+        "id": "second-exchange",
+        "rules": "original",
+        "order": [],
+        "second_extra_exchange": [
+          9,
+          14
+        ]
+      },
+      {
+        "id": "spent-hold",
+        "rules": "original",
+        "order": [],
+        "extra_exchange": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": "spent-refusal",
+        "rules": "original",
+        "order": [],
+        "extra_exchange": [
+          2,
+          13
+        ],
+        "second_extra_exchange": [
+          9,
+          14
+        ],
+        "expect_exhausted": true
+      }
+    ]
+  },
+  "provenance": {
+    "worker_sha256": "4da478bccbe8133b138f13a09c75371d4644432dfa79904c2d90314d303261ef",
+    "sources_unchanged": true
+  },
+  "outcome_sha256": "4f51776d63c805cda3184d89a70bb3df31ba42d1a5094aa6033cbb5440d69f46",
+  "comparison": [
+    {
+      "profile": "original",
+      "hold": "second-hold",
+      "script": "second-exchange",
+      "prefix_sha256": "16c07ad28754bec44d56f2362381219ee92aacc8530845dc956674cf85de70bb",
+      "shootouts": [
+        [
+          2,
+          4
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      "published_winners": [
+        112,
+        130
+      ],
+      "exchange": [
+        2590,
+        2591
+      ],
+      "quota_refused": false
+    },
+    {
+      "profile": "original",
+      "hold": "second-hold",
+      "script": "spent-hold",
+      "prefix_sha256": "4e7228ff392a74270ce2dc70956120f0603e7db4bb836426a8c447ea690d9768",
+      "shootouts": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "published_winners": [
+        112,
+        130
+      ],
+      "exchange": [
+        2582,
+        2585
+      ]
+    },
+    {
+      "profile": "original",
+      "hold": "spent-hold",
+      "script": "spent-refusal",
+      "prefix_sha256": "1f80a18302ffe94695006a082ba0878415c2e56e7ff6bf99e751ef78f63bc3d2",
+      "shootouts": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "published_winners": [
+        130,
+        130
+      ],
+      "exchange": [
+        2590,
+        2591
+      ],
+      "quota_refused": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "second-hold",
+      "trace_sha256": "94eb37eda2cf8c8228c5d1d5d3c8be46852620195812e99e5459c9e5f4a94a34",
+      "draws_sha256": "a2f69acf0075f127bf3a04e157f724b0fe2a3140000332d5dc862d3756c6757e",
+      "extra_players": null,
+      "pre_second_extra_sha256": "16c07ad28754bec44d56f2362381219ee92aacc8530845dc956674cf85de70bb",
+      "second_extra_players": null,
+      "second_extra_first_tick": {
+        "pitch": [
+          2238,
+          2222,
+          2235,
+          2237,
+          2226,
+          2227,
+          2228,
+          2229,
+          2234,
+          2236,
+          2223,
+          2581,
+          2582,
+          2592,
+          2594,
+          2586,
+          2587,
+          2588,
+          2589,
+          2590,
+          2593,
+          2583
+        ],
+        "tick": 1
+      },
+      "second_extra_quota_refused": false,
+      "result": {
+        "goals": [],
+        "score": [
+          0,
+          0
+        ],
+        "shootout": [
+          2,
+          4
+        ]
+      },
+      "publication": {
+        "reloaded": true,
+        "save_sha256": "be9cc13481e44a9cfd420e983a608d9f8ccea82c755bda54cb5dac64650dc696",
+        "score_bytes": [
+          0,
+          0
+        ],
+        "venues": [
+          64,
+          129
+        ],
+        "winner": 112
+      },
+      "second_screen": [
+        {
+          "edge": "before",
+          "remaining": [
+            1,
+            0
+          ],
+          "keeper_used": [
+            0,
+            0
+          ],
+          "pitch": [
+            2238,
+            2222,
+            2235,
+            2237,
+            2226,
+            2227,
+            2228,
+            2229,
+            2234,
+            2236,
+            2223,
+            2581,
+            2582,
+            2592,
+            2594,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2593,
+            2583
+          ]
+        },
+        {
+          "edge": "after",
+          "remaining": [
+            1,
+            0
+          ],
+          "keeper_used": [
+            0,
+            0
+          ],
+          "pitch": [
+            2238,
+            2222,
+            2235,
+            2237,
+            2226,
+            2227,
+            2228,
+            2229,
+            2234,
+            2236,
+            2223,
+            2581,
+            2582,
+            2592,
+            2594,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2593,
+            2583
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-exchange",
+      "trace_sha256": "ee8450f4a9774b59b78bff1d00d6ccf3c8dfb14724b55849d67d54525201e04b",
+      "draws_sha256": "ca88f870ddc1b947c7187d9455907d2db0b01af76cb957508758a2a7c0a1a316",
+      "extra_players": null,
+      "pre_second_extra_sha256": "16c07ad28754bec44d56f2362381219ee92aacc8530845dc956674cf85de70bb",
+      "second_extra_players": [
+        2590,
+        2591
+      ],
+      "second_extra_first_tick": {
+        "pitch": [
+          2238,
+          2222,
+          2235,
+          2237,
+          2226,
+          2227,
+          2228,
+          2229,
+          2234,
+          2236,
+          2223,
+          2581,
+          2582,
+          2592,
+          2594,
+          2586,
+          2587,
+          2588,
+          2589,
+          2593,
+          2591,
+          2583
+        ],
+        "tick": 1
+      },
+      "second_extra_quota_refused": false,
+      "result": {
+        "goals": [],
+        "score": [
+          0,
+          0
+        ],
+        "shootout": [
+          8,
+          7
+        ]
+      },
+      "publication": {
+        "reloaded": true,
+        "save_sha256": "caae1aaeb004c9bf14f97b90779f42aea3344078f30ae36d7dd877361a59305a",
+        "score_bytes": [
+          0,
+          0
+        ],
+        "venues": [
+          128,
+          65
+        ],
+        "winner": 130
+      },
+      "second_screen": [
+        {
+          "edge": "before",
+          "remaining": [
+            1,
+            0
+          ],
+          "keeper_used": [
+            0,
+            0
+          ],
+          "pitch": [
+            2238,
+            2222,
+            2235,
+            2237,
+            2226,
+            2227,
+            2228,
+            2229,
+            2234,
+            2236,
+            2223,
+            2581,
+            2582,
+            2592,
+            2594,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2593,
+            2583
+          ]
+        },
+        {
+          "edge": "after",
+          "remaining": [
+            0,
+            0
+          ],
+          "keeper_used": [
+            0,
+            0
+          ],
+          "pitch": [
+            2238,
+            2222,
+            2235,
+            2237,
+            2226,
+            2227,
+            2228,
+            2229,
+            2234,
+            2236,
+            2223,
+            2581,
+            2582,
+            2592,
+            2594,
+            2586,
+            2587,
+            2588,
+            2589,
+            2593,
+            2591,
+            2583
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spent-hold",
+      "trace_sha256": "9361098a349197b4468be1e950e92e13795c473a82e9d03d4b276388780062dc",
+      "draws_sha256": "fa3b890548f90475108080268e0ead6110cdde0f6c73981bbc85ec5d77bad838",
+      "extra_players": [
+        2582,
+        2585
+      ],
+      "pre_second_extra_sha256": "1f80a18302ffe94695006a082ba0878415c2e56e7ff6bf99e751ef78f63bc3d2",
+      "second_extra_players": null,
+      "second_extra_first_tick": {
+        "pitch": [
+          2238,
+          2222,
+          2235,
+          2237,
+          2226,
+          2227,
+          2228,
+          2229,
+          2234,
+          2236,
+          2223,
+          2581,
+          2592,
+          2585,
+          2594,
+          2586,
+          2587,
+          2588,
+          2589,
+          2590,
+          2593,
+          2583
+        ],
+        "tick": 1
+      },
+      "second_extra_quota_refused": false,
+      "result": {
+        "goals": [
+          {
+            "flagged": false,
+            "minute": 111,
+            "player": 2593,
+            "side": 0
+          },
+          {
+            "flagged": false,
+            "minute": 103,
+            "player": 2234,
+            "side": 1
+          }
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "shootout": [
+          3,
+          2
+        ]
+      },
+      "publication": {
+        "reloaded": true,
+        "save_sha256": "503f9351549ac33b87cee6f847a19707df45f2e7d9bde0443fbea51ca9d8ac0f",
+        "score_bytes": [
+          17,
+          17
+        ],
+        "venues": [
+          128,
+          65
+        ],
+        "winner": 130
+      },
+      "second_screen": [
+        {
+          "edge": "before",
+          "remaining": [
+            0,
+            0
+          ],
+          "keeper_used": [
+            0,
+            0
+          ],
+          "pitch": [
+            2238,
+            2222,
+            2235,
+            2237,
+            2226,
+            2227,
+            2228,
+            2229,
+            2234,
+            2236,
+            2223,
+            2581,
+            2592,
+            2585,
+            2594,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2593,
+            2583
+          ]
+        },
+        {
+          "edge": "after",
+          "remaining": [
+            0,
+            0
+          ],
+          "keeper_used": [
+            0,
+            0
+          ],
+          "pitch": [
+            2238,
+            2222,
+            2235,
+            2237,
+            2226,
+            2227,
+            2228,
+            2229,
+            2234,
+            2236,
+            2223,
+            2581,
+            2592,
+            2585,
+            2594,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2593,
+            2583
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spent-refusal",
+      "trace_sha256": "9361098a349197b4468be1e950e92e13795c473a82e9d03d4b276388780062dc",
+      "draws_sha256": "fa3b890548f90475108080268e0ead6110cdde0f6c73981bbc85ec5d77bad838",
+      "extra_players": [
+        2582,
+        2585
+      ],
+      "pre_second_extra_sha256": "1f80a18302ffe94695006a082ba0878415c2e56e7ff6bf99e751ef78f63bc3d2",
+      "second_extra_players": [
+        2590,
+        2591
+      ],
+      "second_extra_first_tick": {
+        "pitch": [
+          2238,
+          2222,
+          2235,
+          2237,
+          2226,
+          2227,
+          2228,
+          2229,
+          2234,
+          2236,
+          2223,
+          2581,
+          2592,
+          2585,
+          2594,
+          2586,
+          2587,
+          2588,
+          2589,
+          2590,
+          2593,
+          2583
+        ],
+        "tick": 1
+      },
+      "second_extra_quota_refused": true,
+      "result": {
+        "goals": [
+          {
+            "flagged": false,
+            "minute": 111,
+            "player": 2593,
+            "side": 0
+          },
+          {
+            "flagged": false,
+            "minute": 103,
+            "player": 2234,
+            "side": 1
+          }
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "shootout": [
+          3,
+          2
+        ]
+      },
+      "publication": {
+        "reloaded": true,
+        "save_sha256": "503f9351549ac33b87cee6f847a19707df45f2e7d9bde0443fbea51ca9d8ac0f",
+        "score_bytes": [
+          17,
+          17
+        ],
+        "venues": [
+          128,
+          65
+        ],
+        "winner": 130
+      },
+      "second_screen": [
+        {
+          "edge": "before",
+          "remaining": [
+            0,
+            0
+          ],
+          "keeper_used": [
+            0,
+            0
+          ],
+          "pitch": [
+            2238,
+            2222,
+            2235,
+            2237,
+            2226,
+            2227,
+            2228,
+            2229,
+            2234,
+            2236,
+            2223,
+            2581,
+            2592,
+            2585,
+            2594,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2593,
+            2583
+          ]
+        },
+        {
+          "edge": "after",
+          "remaining": [
+            0,
+            0
+          ],
+          "keeper_used": [
+            0,
+            0
+          ],
+          "pitch": [
+            2238,
+            2222,
+            2235,
+            2237,
+            2226,
+            2227,
+            2228,
+            2229,
+            2234,
+            2236,
+            2223,
+            2581,
+            2592,
+            2585,
+            2594,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2593,
+            2583
+          ]
+        }
+      ]
+    }
+  ]
+}

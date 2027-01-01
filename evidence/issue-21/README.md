@@ -82,3 +82,14 @@ ONENIL_ORIGINALS="$ORIGINALS_PARENT" cargo test --manifest-path season/Cargo.tom
 a dismissal witness. The distinct natural keeper injury is still open.
 
 [Engine test and fixture revision](https://github.com/diegoami/onenil/blob/3dc743a660478271961aadc141e9f5aafd269f08/season/tests/t252_new_game_watched.rs)
+
+## Second extra-time exchanges and quota refusal
+
+With one outfield change saved, Blackburn replaced 2590 with 2591 at
+the second screen and advanced 8–7 on penalties. In both of the spent
+arms, Blackburn used its last outfield change at the first screen.
+When the script tried an outfield pick at the second screen, the native
+quota message appeared and the XI and both allowances stayed intact.
+The pair produced the same full match trace, draw trace and published
+season image. Each pair matched through the first half of extra time.
+[Second-screen evidence](watch-cup-second-extra.json)
