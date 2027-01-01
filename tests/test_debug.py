@@ -70,3 +70,13 @@ class CupManifestTests(unittest.TestCase):
         for edit in ({'id': 'hold'}, {'order': ['invalid']}, {'rules': 'unknown'}):
             with self.subTest(edit=edit), self.assertRaises(ValueError):
                 cup.validate({**manifest, 'cases': [hold, {**trial, **edit}]})
+
+    def test_extra_time_exchange_has_slot_bounds_and_its_own_arm(self):
+        from headless import cup
+
+        case = {'id': 'trial', 'rules': 'expanded', 'order': [], 'extra_exchange': [2, 15]}
+        manifest = {'schema': cup.SCHEMA, 'engine': 'a' * 40, 'fixture': 't210-week-41', 'cases': [case]}
+        self.assertEqual(cup.validate(manifest), manifest)
+        for edit in ({'extra_exchange': [1, 15]}, {'extra_exchange': [2, 11]}, {'order': ['return']}):
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                cup.validate({**manifest, 'cases': [{**case, **edit}]})

@@ -1,0 +1,690 @@
+{
+  "manifest": {
+    "schema": "onenil-lab/cup-debug-manifest/1",
+    "engine": "90bcdffe42041f12131be9c9ceebee510645bdce",
+    "fixture": "t210-week-41",
+    "cases": [
+      {
+        "id": "original-extra-hold",
+        "rules": "original",
+        "order": []
+      },
+      {
+        "id": "original-extra-exchange",
+        "rules": "original",
+        "order": [],
+        "extra_exchange": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": "expanded-extra-hold",
+        "rules": "expanded",
+        "order": []
+      },
+      {
+        "id": "expanded-extra-exchange",
+        "rules": "expanded",
+        "order": [],
+        "extra_exchange": [
+          2,
+          15
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "worker_sha256": "0095e75a30782227039159f50a6a0c15eaf7acc0696a4177fc6759cb07fd3311",
+    "sources_unchanged": true
+  },
+  "outcome_sha256": "ce020dbb573d547d3f6a6552d467b760ab7c040c304c1bc93c059efb5bb6ece7",
+  "comparison": [
+    {
+      "profile": "original",
+      "hold": "original-extra-hold",
+      "script": "original-extra-exchange",
+      "prefix_sha256": "4e7228ff392a74270ce2dc70956120f0603e7db4bb836426a8c447ea690d9768",
+      "shootouts": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "published_winners": [
+        112,
+        130
+      ],
+      "exchange": [
+        2582,
+        2585
+      ]
+    },
+    {
+      "profile": "expanded",
+      "hold": "expanded-extra-hold",
+      "script": "expanded-extra-exchange",
+      "prefix_sha256": "ea389056c5cde1ff9f7be9bea93616866e55888a494c2525ef037c5ccff144d7",
+      "shootouts": [
+        [
+          3,
+          2
+        ],
+        null
+      ],
+      "published_winners": [
+        130,
+        112
+      ],
+      "exchange": [
+        2582,
+        2595
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "original-extra-hold",
+      "rules": "original",
+      "extra_players": null,
+      "pre_extra_sha256": "4e7228ff392a74270ce2dc70956120f0603e7db4bb836426a8c447ea690d9768",
+      "extra_first_tick": {
+        "pitch": [
+          2238,
+          2222,
+          2235,
+          2237,
+          2226,
+          2227,
+          2228,
+          2229,
+          2234,
+          2236,
+          2223,
+          2581,
+          2582,
+          2592,
+          2594,
+          2586,
+          2587,
+          2588,
+          2589,
+          2590,
+          2593,
+          2583
+        ],
+        "tick": 1
+      },
+      "result": {
+        "goals": [],
+        "score": [
+          0,
+          0
+        ],
+        "shootout": [
+          2,
+          4
+        ]
+      },
+      "publication": {
+        "reloaded": true,
+        "save_sha256": "be9cc13481e44a9cfd420e983a608d9f8ccea82c755bda54cb5dac64650dc696",
+        "score_bytes": [
+          0,
+          0
+        ],
+        "venues": [
+          64,
+          129
+        ],
+        "winner": 112
+      },
+      "boundaries": [
+        {
+          "phase": "SecondHalf",
+          "edge": "after",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            1,
+            0
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "ExtraFirst",
+          "edge": "before",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            1,
+            0
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "ExtraFirst",
+          "edge": "after",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            1,
+            0
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "ExtraSecond",
+          "edge": "before",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            1,
+            0
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "ExtraSecond",
+          "edge": "after",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            1,
+            0
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "original-extra-exchange",
+      "rules": "original",
+      "extra_players": [
+        2582,
+        2585
+      ],
+      "pre_extra_sha256": "4e7228ff392a74270ce2dc70956120f0603e7db4bb836426a8c447ea690d9768",
+      "extra_first_tick": {
+        "pitch": [
+          2238,
+          2222,
+          2235,
+          2237,
+          2226,
+          2227,
+          2228,
+          2229,
+          2234,
+          2236,
+          2223,
+          2581,
+          2592,
+          2585,
+          2594,
+          2586,
+          2587,
+          2588,
+          2589,
+          2590,
+          2593,
+          2583
+        ],
+        "tick": 1
+      },
+      "result": {
+        "goals": [
+          {
+            "flagged": false,
+            "minute": 111,
+            "player": 2593,
+            "side": 0
+          },
+          {
+            "flagged": false,
+            "minute": 103,
+            "player": 2234,
+            "side": 1
+          }
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "shootout": [
+          3,
+          2
+        ]
+      },
+      "publication": {
+        "reloaded": true,
+        "save_sha256": "503f9351549ac33b87cee6f847a19707df45f2e7d9bde0443fbea51ca9d8ac0f",
+        "score_bytes": [
+          17,
+          17
+        ],
+        "venues": [
+          128,
+          65
+        ],
+        "winner": 130
+      },
+      "boundaries": [
+        {
+          "phase": "SecondHalf",
+          "edge": "after",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            1,
+            0
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "ExtraFirst",
+          "edge": "before",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            1,
+            0
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "ExtraFirst",
+          "edge": "after",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            0,
+            0
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "ExtraSecond",
+          "edge": "before",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            0,
+            0
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "ExtraSecond",
+          "edge": "after",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            0,
+            0
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expanded-extra-hold",
+      "rules": "expanded",
+      "extra_players": null,
+      "pre_extra_sha256": "ea389056c5cde1ff9f7be9bea93616866e55888a494c2525ef037c5ccff144d7",
+      "extra_first_tick": {
+        "pitch": [
+          2238,
+          2222,
+          2235,
+          2223,
+          2237,
+          2226,
+          2227,
+          2228,
+          2225,
+          2230,
+          2236,
+          2581,
+          2582,
+          2592,
+          2594,
+          2586,
+          2587,
+          2588,
+          2589,
+          2590,
+          2593,
+          2583
+        ],
+        "tick": 1
+      },
+      "result": {
+        "goals": [],
+        "score": [
+          0,
+          0
+        ],
+        "shootout": [
+          3,
+          2
+        ]
+      },
+      "publication": {
+        "reloaded": true,
+        "save_sha256": "c2c6872d9394d2d484110f22f1671c7d8db21344a28a7c2aad65e1cd5e70e68a",
+        "score_bytes": [
+          0,
+          0
+        ],
+        "venues": [
+          128,
+          65
+        ],
+        "winner": 130
+      },
+      "boundaries": [
+        {
+          "phase": "SecondHalf",
+          "edge": "after",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            5,
+            3
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            1,
+            1
+          ]
+        },
+        {
+          "phase": "ExtraFirst",
+          "edge": "before",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            5,
+            3
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            1,
+            1
+          ]
+        },
+        {
+          "phase": "ExtraFirst",
+          "edge": "after",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            5,
+            3
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            1,
+            1
+          ]
+        },
+        {
+          "phase": "ExtraSecond",
+          "edge": "before",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            5,
+            3
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            1,
+            1
+          ]
+        },
+        {
+          "phase": "ExtraSecond",
+          "edge": "after",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            5,
+            3
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expanded-extra-exchange",
+      "rules": "expanded",
+      "extra_players": [
+        2582,
+        2595
+      ],
+      "pre_extra_sha256": "ea389056c5cde1ff9f7be9bea93616866e55888a494c2525ef037c5ccff144d7",
+      "extra_first_tick": {
+        "pitch": [
+          2238,
+          2222,
+          2235,
+          2223,
+          2237,
+          2226,
+          2227,
+          2228,
+          2225,
+          2230,
+          2236,
+          2581,
+          2595,
+          2592,
+          2594,
+          2586,
+          2587,
+          2588,
+          2589,
+          2590,
+          2593,
+          2583
+        ],
+        "tick": 1
+      },
+      "result": {
+        "goals": [
+          {
+            "flagged": false,
+            "minute": 99,
+            "player": 2237,
+            "side": 1
+          }
+        ],
+        "score": [
+          0,
+          1
+        ],
+        "shootout": null
+      },
+      "publication": {
+        "reloaded": true,
+        "save_sha256": "982ace6a44530e795fe3144899978dd150660f2db59e4d173d6a2019f8fc3c08",
+        "score_bytes": [
+          16,
+          1
+        ],
+        "venues": [
+          64,
+          65
+        ],
+        "winner": 112
+      },
+      "boundaries": [
+        {
+          "phase": "SecondHalf",
+          "edge": "after",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            5,
+            3
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            1,
+            1
+          ]
+        },
+        {
+          "phase": "ExtraFirst",
+          "edge": "before",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            5,
+            3
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            1,
+            1
+          ]
+        },
+        {
+          "phase": "ExtraFirst",
+          "edge": "after",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            4,
+            3
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            1,
+            1
+          ]
+        },
+        {
+          "phase": "ExtraSecond",
+          "edge": "before",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            4,
+            3
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            1,
+            1
+          ]
+        },
+        {
+          "phase": "ExtraSecond",
+          "edge": "after",
+          "clubs": [
+            130,
+            112
+          ],
+          "remaining": [
+            4,
+            3
+          ],
+          "separate_keeper": true,
+          "keeper_used": [
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

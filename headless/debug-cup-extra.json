@@ -1,0 +1,11 @@
+{
+  "schema": "onenil-lab/cup-debug-manifest/1",
+  "engine": "90bcdffe42041f12131be9c9ceebee510645bdce",
+  "fixture": "t210-week-41",
+  "cases": [
+    {"id": "original-extra-hold", "rules": "original", "order": []},
+    {"id": "original-extra-exchange", "rules": "original", "order": [], "extra_exchange": [2, 13]},
+    {"id": "expanded-extra-hold", "rules": "expanded", "order": []},
+    {"id": "expanded-extra-exchange", "rules": "expanded", "order": [], "extra_exchange": [2, 15]}
+  ]
+}
