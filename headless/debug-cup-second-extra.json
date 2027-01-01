@@ -1,0 +1,11 @@
+{
+  "schema": "onenil-lab/cup-debug-manifest/1",
+  "engine": "7ac15b7e92d811b9116dd6c239ff51b9ec5ff46d",
+  "fixture": "t210-week-41",
+  "cases": [
+    {"id": "second-hold", "rules": "original", "order": []},
+    {"id": "second-exchange", "rules": "original", "order": [], "second_extra_exchange": [9, 14]},
+    {"id": "spent-hold", "rules": "original", "order": [], "extra_exchange": [2, 13]},
+    {"id": "spent-refusal", "rules": "original", "order": [], "extra_exchange": [2, 13], "second_extra_exchange": [9, 14], "expect_exhausted": true}
+  ]
+}

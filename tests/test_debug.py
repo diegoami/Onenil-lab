@@ -80,3 +80,13 @@ class CupManifestTests(unittest.TestCase):
         for edit in ({'extra_exchange': [1, 15]}, {'extra_exchange': [2, 11]}, {'order': ['return']}):
             with self.subTest(edit=edit), self.assertRaises(ValueError):
                 cup.validate({**manifest, 'cases': [{**case, **edit}]})
+
+    def test_second_extra_time_can_pair_a_refusal_with_a_first_half_exchange(self):
+        from headless import cup
+
+        case = {'id': 'exhausted', 'rules': 'original', 'order': [], 'extra_exchange': [2, 13],
+                'second_extra_exchange': [9, 14], 'expect_exhausted': True}
+        manifest = {'schema': cup.SCHEMA, 'engine': 'a' * 40, 'fixture': 't210-week-41', 'cases': [case]}
+        self.assertEqual(cup.validate(manifest), manifest)
+        with self.assertRaises(ValueError):
+            cup.validate({**manifest, 'cases': [{k: v for k, v in case.items() if k != 'second_extra_exchange'}]})
