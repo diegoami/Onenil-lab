@@ -62,3 +62,23 @@ screen. The incoming player appeared in the first resumed tick and the
 outgoing player stayed off through extra time. The native cup advancement
 rule selected the same winner after reloading each of the four season
 images. [Extra-time evidence](watch-cup-extra.json)
+
+## Natural keeper dismissal
+
+The T252 new-game fixture reaches week 12 from clocks `(12, 3)` and
+`(10, 3)` with club 4 managed. At minute 67, native event `0x33` sends
+keeper 61 off. The ten-second required offer appears on tick 1062.
+The native team screen moves fit player 62 from position 1 to keeper
+when the script enters Space, Home, R, Escape, and Return. Player
+62 occupies the keeper's scene in the first resumed tick. Player 61
+stays off and the watched match completes week 12.
+
+```sh
+ONENIL_ORIGINALS="$ORIGINALS_PARENT" cargo test --manifest-path season/Cargo.toml --release --locked \
+  --test t252_new_game_watched the_managed_side_can_finish_after_its_keeper_is_sent_off
+```
+
+`ORIGINALS_PARENT` contains the authorized `One-Nil96` directory. This is
+a dismissal witness. The distinct natural keeper injury is still open.
+
+[Engine test and fixture revision](https://github.com/diegoami/onenil/blob/3dc743a660478271961aadc141e9f5aafd269f08/season/tests/t252_new_game_watched.rs)
